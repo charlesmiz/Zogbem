@@ -1,5 +1,5 @@
 export const BRAND_CONFIG = {
-  name: 'ZOGBEM',
+  name: 'GBEMIDEBE',
   shortTagline: 'Ilorin Okada Marketplace',
   description:
     'Ilorin hyperlocal okada ride-request marketplace with verified landmarks and mutual fare agreement.',

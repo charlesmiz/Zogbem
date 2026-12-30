@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Welcome — ZOGBEM',
+  title: 'Welcome — GBEMIDEBE',
   description: 'Ilorin okada ride requests with mutual fare agreement and offline cash settlement.',
 };
 
@@ -16,9 +16,11 @@ export default function WelcomePage() {
       <div className="zog-kente" aria-hidden="true" />
       <div className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-5 py-8 sm:px-8">
         <header className="flex items-center justify-between gap-3">
-          <span className="flex items-center gap-2.5">
-            <img src="/images/logo.png" alt="" className="h-11 w-11 rounded-2xl" />
-            <span className="text-lg font-black tracking-wide">ZOGBEM</span>
+          <span className="flex items-center gap-2 sm:gap-2.5">
+            <img src="/images/logo-cream.png" alt="" className="h-10 w-10 rounded-2xl sm:h-11 sm:w-11" />
+            <span className="font-display text-base font-black tracking-wide whitespace-nowrap sm:text-lg">
+              GBEMIDEBE
+            </span>
           </span>
           <span className="zog-glass rounded-full px-3.5 py-1.5 text-xs font-bold text-brand-navy">
             Ilorin · Okada only

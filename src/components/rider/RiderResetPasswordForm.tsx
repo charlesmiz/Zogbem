@@ -206,7 +206,7 @@ export function RiderResetPasswordForm({
                 }
                 description={
                   successMessage
-                    ? 'You can now sign in to the ZOGBEM Rider Portal with your new password.'
+                    ? 'You can now sign in to the GBEMIDEBE Rider Portal with your new password.'
                     : sessionState.status === 'ready'
                       ? `Enter and confirm a new password (${RIDER_PASSWORD_MIN_LENGTH}–${RIDER_PASSWORD_MAX_LENGTH} characters).`
                       : 'A verified, unexpired password recovery session is required before updating your password.'

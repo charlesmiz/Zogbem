@@ -11,7 +11,7 @@ export const INITIAL_PILOT_ZONE_PRESET = {
   code: 'tanke',
   pilotAreaCode: 'tanke-pilot-1',
   description:
-    "ZOGBEM's initial Tanke urban-core pilot service area. Excludes the extended Tanke–Oke-Odo settlements.",
+    "GBEMIDEBE's initial Tanke urban-core pilot service area. Excludes the extended Tanke–Oke-Odo settlements.",
   viewportCenter: [8.4881, 4.6069] as readonly [number, number],
   viewportZoom: 15,
 } as const;

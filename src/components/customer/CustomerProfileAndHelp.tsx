@@ -189,7 +189,7 @@ export function CustomerProfileView({
             </div>
           </SurfaceCard>
 
-          <SurfaceCard kicker="Ride With ZOGBEM" title="Are you an okada rider?">
+          <SurfaceCard kicker="Ride With GBEMIDEBE" title="Are you an okada rider?">
             <p className="text-sm leading-relaxed text-ink-muted">
               Approved riders sign in or apply for verification through the dedicated Rider Portal.
             </p>
@@ -228,7 +228,7 @@ export function CustomerHelpView() {
     {
       icon: Bike,
       title: 'Okada-only Ilorin pilot',
-      body: `ZOGBEM Phase 1 serves verified motorcycle (okada) journeys within the ${BRAND_CONFIG.pilotArea.city} pilot service area.`,
+      body: `GBEMIDEBE Phase 1 serves verified motorcycle (okada) journeys within the ${BRAND_CONFIG.pilotArea.city} pilot service area.`,
     },
     {
       icon: ShieldCheck,
@@ -243,7 +243,7 @@ export function CustomerHelpView() {
     {
       icon: Wallet,
       title: 'Offline cash settlement only',
-      body: 'ZOGBEM does not hold wallets, charge commissions, or process online payments. Pay your rider directly in cash at the end of the trip.',
+      body: 'GBEMIDEBE does not hold wallets, charge commissions, or process online payments. Pay your rider directly in cash at the end of the trip.',
     },
   ];
 
@@ -254,7 +254,7 @@ export function CustomerHelpView() {
           Help &amp; Support
         </p>
         <h1 className="mt-1 text-2xl font-black tracking-tight text-ink">
-          How ZOGBEM works in {BRAND_CONFIG.pilotArea.city}
+          How GBEMIDEBE works in {BRAND_CONFIG.pilotArea.city}
         </h1>
         <p className="mt-1 text-sm text-ink-muted">
           Core safety, pricing, and privacy rules that govern every okada ride request.

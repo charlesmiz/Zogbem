@@ -128,7 +128,7 @@ export async function POST(request: NextRequest) {
     expiredReason: autoMarkedUnavailable
       ? inServiceArea
         ? `${config.riderFreeDurationMinutes}-minute Free window expired. Renew Free manually.`
-        : 'Moved outside active ZOGBEM service zones. Marked Offline automatically.'
+        : 'Moved outside active GBEMIDEBE service zones. Marked Offline automatically.'
       : null,
     autoMarkedUnavailable,
     freeDurationMinutes: config.riderFreeDurationMinutes,

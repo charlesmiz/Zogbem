@@ -53,7 +53,7 @@ export function AdminSignInScreen({
             {BRAND_CONFIG.pilotArea.city} Okada Operations Governance
           </p>
           <h1 className="mt-3 text-3xl font-black tracking-tight text-balance sm:text-5xl">
-            Verified operations control for ZOGBEM.
+            Verified operations control for GBEMIDEBE.
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-white/80 sm:text-base">
             Review rider applications, approve verified okada operators, maintain Ilorin service zones and directional fare guidance, and audit privileged actions.
@@ -80,7 +80,7 @@ export function AdminSignInScreen({
         />
 
         <p className="text-xs text-white/60">
-          Authorized ZOGBEM administrators only · Isolated from customer and rider portals
+          Authorized GBEMIDEBE administrators only · Isolated from customer and rider portals
         </p>
       </section>
 
@@ -112,7 +112,7 @@ export function AdminSignInScreen({
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@zogbem.example"
+                placeholder="admin@example.com"
                 leftSlot={<Mail className="h-4.5 w-4.5" aria-hidden="true" />}
               />
 

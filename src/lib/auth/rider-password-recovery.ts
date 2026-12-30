@@ -360,7 +360,7 @@ export function evaluateRiderRecoverySession(input: {
       status: 'invalid',
       reason: 'non_rider_account',
       message:
-        'This password reset flow is only available for ZOGBEM rider accounts.',
+        'This password reset flow is only available for GBEMIDEBE rider accounts.',
     };
   }
 

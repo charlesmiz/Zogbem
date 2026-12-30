@@ -483,8 +483,8 @@ export function CustomerDiscoveryFlow({
               onLocateError={setGpsError}
               caption={
                 hasActiveCoverage
-                  ? 'Shaded boundaries show currently active ZOGBEM service zones. Tap or drag to place your pickup pin inside an active zone.'
-                  : 'No active ZOGBEM service zones are currently live on the map.'
+                  ? 'Shaded boundaries show currently active GBEMIDEBE service zones. Tap or drag to place your pickup pin inside an active zone.'
+                  : 'No active GBEMIDEBE service zones are currently live on the map.'
               }
             />
             {activeZones.length > 0 && (
@@ -551,7 +551,7 @@ export function CustomerDiscoveryFlow({
 
               {dbConfigured && !hasActiveCoverage && (
                 <NoticeBanner tone="warning" title="No active service coverage right now">
-                  There are currently no active ZOGBEM service zones live in the database. Active service boundaries will appear on the map automatically once an administrator activates a service zone.
+                  There are currently no active GBEMIDEBE service zones live in the database. Active service boundaries will appear on the map automatically once an administrator activates a service zone.
                 </NoticeBanner>
               )}
 
@@ -635,7 +635,7 @@ export function CustomerDiscoveryFlow({
                     </Button>
                   }
                 >
-                  You can set up your display name and phone number in Profile, or send a request directly and ZOGBEM will initialize your private guest session automatically.
+                  You can set up your display name and phone number in Profile, or send a request directly and GBEMIDEBE will initialize your private guest session automatically.
                 </NoticeBanner>
               )}
 
@@ -679,7 +679,7 @@ export function CustomerDiscoveryFlow({
 
         {dbConfigured && !hasActiveCoverage && (
           <NoticeBanner tone="warning" title="No active service coverage right now">
-            No ZOGBEM service zones are currently active. Pickup validation requires an active service zone.
+            No GBEMIDEBE service zones are currently active. Pickup validation requires an active service zone.
           </NoticeBanner>
         )}
 
@@ -690,7 +690,7 @@ export function CustomerDiscoveryFlow({
                 id="customer-pickup-search"
                 label="Search pickup place or landmark"
                 placeholder="Search e.g. UNILORIN Gate, street, or junction..."
-                helperText="Searches verified ZOGBEM landmarks first, then Ilorin addresses. You can also tap or drag the pin on the map."
+                helperText="Searches verified GBEMIDEBE landmarks first, then Ilorin addresses. You can also tap or drag the pin on the map."
                 verifiedDestinations={verifiedDestinations}
                 selectedPlaceName={trimmedPickupPlaceName}
                 accentTone="navy"
@@ -731,7 +731,7 @@ export function CustomerDiscoveryFlow({
                 pinLabel="Pickup point"
                 showLocateControl
                 onLocateError={setGpsError}
-                caption="Shaded boundaries show currently active ZOGBEM service zones. Search above, tap anywhere on the map to drop your pickup pin, or drag an existing pin to refine."
+                caption="Shaded boundaries show currently active GBEMIDEBE service zones. Search above, tap anywhere on the map to drop your pickup pin, or drag an existing pin to refine."
               />
               {activeZones.length > 0 && (
                 <div
@@ -1641,7 +1641,7 @@ export function CustomerDiscoveryFlow({
             }}
             placeholder="Enter whole amount"
             guidanceLabel="Whole Naira · Offline cash"
-            helperText="Check your amount before sending. ZOGBEM does not charge in-app wallets or online payments."
+            helperText="Check your amount before sending. GBEMIDEBE does not charge in-app wallets or online payments."
             error={fareError ?? undefined}
           />
 
@@ -1686,7 +1686,7 @@ export function CustomerDiscoveryFlow({
           </NoticeBanner>
 
           <NoticeBanner tone="info" title="Offline cash settlement">
-            ZOGBEM does not process payments, wallets, or commissions. Arrange cash payment directly with your rider at the end of the trip.
+            GBEMIDEBE does not process payments, wallets, or commissions. Arrange cash payment directly with your rider at the end of the trip.
           </NoticeBanner>
 
           <div className="flex flex-col-reverse gap-2.5 border-t border-hairline pt-4 sm:flex-row sm:justify-between">

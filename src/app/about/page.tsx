@@ -22,7 +22,7 @@ import {
 export const metadata: Metadata = {
   title: `About ${BRAND_CONFIG.name} — Ilorin Hyperlocal Okada Ride-Request Marketplace`,
   description:
-    'Learn how ZOGBEM connects commuters and verified okada riders in Ilorin, Kwara State, Nigeria through verified landmarks, mutual fare agreement, manual rider approval, and offline cash settlement.',
+    'Learn how GBEMIDEBE connects commuters and verified okada riders in Ilorin, Kwara State, Nigeria through verified landmarks, mutual fare agreement, manual rider approval, and offline cash settlement.',
   openGraph: {
     title: `About ${BRAND_CONFIG.name} — Ilorin Okada Ride-Request Marketplace`,
     description:
@@ -41,7 +41,7 @@ const RIDE_STEPS = [
   {
     number: '02',
     title: 'Propose your fare with directional guidance',
-    body: 'Where directional route or zone fare guidance is configured for your trip, ZOGBEM shows an advisory Nigerian Naira (₦) range. You propose the fare you are willing to pay.',
+    body: 'Where directional route or zone fare guidance is configured for your trip, GBEMIDEBE shows an advisory Nigerian Naira (₦) range. You propose the fare you are willing to pay.',
     icon: Compass,
   },
   {
@@ -53,7 +53,7 @@ const RIDE_STEPS = [
   {
     number: '04',
     title: 'Ride and settle directly in cash',
-    body: 'ZOGBEM is a ride-coordination marketplace, not a payment processor. Fares are paid directly in cash between the customer and the rider after the ride—no in-app wallets, cards, or hidden platform fees.',
+    body: 'GBEMIDEBE is a ride-coordination marketplace, not a payment processor. Fares are paid directly in cash between the customer and the rider after the ride—no in-app wallets, cards, or hidden platform fees.',
     icon: Wallet,
   },
 ] as const;
@@ -75,7 +75,7 @@ const RIDER_LIFECYCLE = [
     stage: 'Stage 3',
     title: 'Contact check and manual review',
     detail:
-      'Email or Google account ownership is confirmed through authentication. ZOGBEM administrators then manually review rider identity and motorcycle operating eligibility—there are no automated government KYC lookups.',
+      'Email or Google account ownership is confirmed through authentication. GBEMIDEBE administrators then manually review rider identity and motorcycle operating eligibility—there are no automated government KYC lookups.',
   },
   {
     stage: 'Stage 4',
@@ -190,7 +190,7 @@ export default function AboutPage() {
       </section>
       <div className="zog-kente" aria-hidden="true" />
 
-      {/* How ZOGBEM Works — Numbered Editorial Progression */}
+      {/* How GBEMIDEBE Works — Numbered Editorial Progression */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3">
           <p className="inline-flex rounded-full bg-brand-navy px-3.5 py-1.5 text-xs font-extrabold tracking-widest text-brand-cream uppercase">
@@ -383,7 +383,7 @@ export default function AboutPage() {
               <p className="mt-1.5">
                 Verification in the current pilot combines account contact verification
                 (email link or Google sign-in) with manual administrative review of rider
-                identity and motorcycle details. ZOGBEM does not run automated national
+                identity and motorcycle details. GBEMIDEBE does not run automated national
                 ID or criminal background checks.
               </p>
             </div>

@@ -11,11 +11,11 @@ import {
 export const metadata: Metadata = {
   title: `Terms of Service — ${BRAND_CONFIG.name}`,
   description:
-    'Terms governing use of the ZOGBEM Ilorin okada ride-request marketplace, including mutual fare agreement, offline cash settlement, rider verification and approval, pilot limitations, and conduct standards.',
+    'Terms governing use of the GBEMIDEBE Ilorin okada ride-request marketplace, including mutual fare agreement, offline cash settlement, rider verification and approval, pilot limitations, and conduct standards.',
   openGraph: {
     title: `Terms of Service — ${BRAND_CONFIG.name}`,
     description:
-      'Service rules and responsibilities for customers and okada riders using ZOGBEM in Ilorin, Kwara State, Nigeria.',
+      'Service rules and responsibilities for customers and okada riders using GBEMIDEBE in Ilorin, Kwara State, Nigeria.',
     type: 'article',
   },
 };

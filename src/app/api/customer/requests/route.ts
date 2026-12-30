@@ -354,7 +354,7 @@ export async function POST(request: NextRequest) {
 
   if (zonesRes.error) {
     return NextResponse.json(
-      { error: 'Unable to load active ZOGBEM service zones.' },
+      { error: 'Unable to load active GBEMIDEBE service zones.' },
       { status: 500 }
     );
   }
@@ -474,7 +474,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         error:
-          'Pickup location is outside active ZOGBEM service zones. Move the pin inside an active service zone to request a ride.',
+          'Pickup location is outside active GBEMIDEBE service zones. Move the pin inside an active service zone to request a ride.',
       },
       { status: 422 }
     );

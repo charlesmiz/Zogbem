@@ -405,7 +405,7 @@ export function RiderAuthScreens({
                 {BRAND_CONFIG.pilotArea.city} Rider Portal · Okada Only
               </p>
               <h1 className="mt-3 text-3xl font-black tracking-tight text-balance sm:text-4xl">
-                Sign in to your ZOGBEM rider account.
+                Sign in to your GBEMIDEBE rider account.
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-white/80">
                 Approved okada riders manage availability, respond to customer fare proposals, and complete confirmed journeys from this portal.
@@ -436,7 +436,7 @@ export function RiderAuthScreens({
             <SurfaceCard
               kicker="Rider Sign In"
               title="Welcome back"
-              description="Continue with Google or enter the email address and password for your registered ZOGBEM rider account."
+              description="Continue with Google or enter the email address and password for your registered GBEMIDEBE rider account."
               className="zog-auth-card h-full p-5 sm:p-8"
             >
               {authToggle('R04')}
@@ -572,7 +572,7 @@ export function RiderAuthScreens({
               </div>
 
               <div className="mt-6 border-t border-hairline pt-4 text-center text-sm text-ink-muted">
-                <span>New to ZOGBEM in {BRAND_CONFIG.pilotArea.city}? </span>
+                <span>New to GBEMIDEBE in {BRAND_CONFIG.pilotArea.city}? </span>
                 <button
                   type="button"
                   onClick={() => {
@@ -581,7 +581,7 @@ export function RiderAuthScreens({
                   }}
                   className="font-semibold text-brand-navy underline-offset-4 hover:underline"
                 >
-                  Apply to ride with ZOGBEM
+                  Apply to ride with GBEMIDEBE
                 </button>
               </div>
             </SurfaceCard>
@@ -760,7 +760,7 @@ export function RiderAuthScreens({
                   className="mt-1 h-4 w-4 rounded border-hairline accent-brand-navy"
                 />
                 <span>
-                  I operate an okada motorcycle within the {BRAND_CONFIG.pilotArea.city} pilot service area and agree to ZOGBEM&apos;s mutual fare agreement rules.
+                  I operate an okada motorcycle within the {BRAND_CONFIG.pilotArea.city} pilot service area and agree to GBEMIDEBE&apos;s mutual fare agreement rules.
                 </span>
               </label>
               <label className="flex min-h-[44px] cursor-pointer items-start gap-3 text-sm text-ink">
@@ -837,7 +837,7 @@ export function RiderAuthScreens({
           Open Rider Application · {BRAND_CONFIG.pilotArea.city} Pilot
         </p>
         <h1 className="mt-3 text-3xl font-black tracking-tight text-balance sm:text-4xl">
-          Apply to ride with ZOGBEM.
+          Apply to ride with GBEMIDEBE.
         </h1>
         <p className="mt-1.5 text-sm leading-relaxed text-white/80">
           Public rider registration is open without an invitation code. Verify your email or Google account first, then complete your phone number and okada details for administrator review.

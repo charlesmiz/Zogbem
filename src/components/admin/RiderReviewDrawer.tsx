@@ -664,7 +664,7 @@ export function RiderReviewDrawer({
                   Manual administrative verification checklist
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                  Identity and motorcycle/operating eligibility checks are manual administrative checks performed by ZOGBEM staff (not external KYC or government database checks).
+                  Identity and motorcycle/operating eligibility checks are manual administrative checks performed by GBEMIDEBE staff (not external KYC or government database checks).
                 </p>
               </div>
 

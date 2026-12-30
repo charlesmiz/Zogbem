@@ -1,17 +1,15 @@
 import Link from 'next/link';
 import { BRAND_CONFIG } from '@/config/brand';
 
-interface ZogbemLogoMarkProps {
+interface GbemidebeLogoMarkProps {
   inverted?: boolean;
   className?: string;
 }
 
-export function ZogbemLogoMark({
+export function GbemidebeLogoMark({
   inverted = false,
   className = 'h-7 w-7 shrink-0',
-}: ZogbemLogoMarkProps) {
-  // Ribbon Z mark (picked 2026-12-30). Binary asset: public/images/logo.png
-  // (inverted surfaces use the cream variant). See PORT-NOTES.md.
+}: GbemidebeLogoMarkProps) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -32,11 +30,11 @@ export function BrandWordmark({ href = '/', inverted = false }: BrandWordmarkPro
   return (
     <Link
       href={href}
-      className={`inline-flex items-center gap-2.5 font-display text-lg font-black tracking-wide whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber ${
+      className={`inline-flex items-center gap-2 font-display text-base font-black tracking-wide whitespace-nowrap shrink-0 sm:gap-2.5 sm:text-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber ${
         inverted ? 'text-white' : 'text-brand-navy'
       }`}
     >
-      <ZogbemLogoMark inverted={inverted} className="h-9 w-9 shrink-0" />
+      <GbemidebeLogoMark inverted={inverted} className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
       <span>{BRAND_CONFIG.name}</span>
     </Link>
   );

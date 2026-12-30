@@ -325,7 +325,7 @@ export function CustomerLocationSearch({
           {localResults.length > 0 && (
             <div className="mb-1">
               <p className="px-3 py-1 text-[10px] font-bold tracking-wider text-brand-teal-deep uppercase">
-                Verified ZOGBEM Landmarks
+                Verified GBEMIDEBE Landmarks
               </p>
               <div className="space-y-0.5">
                 {localResults.map((place, idx) => {

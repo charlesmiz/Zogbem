@@ -446,7 +446,7 @@ export function RiderShell({
         if (snapshot.autoMarkedUnavailable) {
           setAvailabilityError(
             snapshot.expiredReason ||
-              'Moved outside active ZOGBEM service coverage. Status changed to Offline.'
+              'Moved outside active GBEMIDEBE service coverage. Status changed to Offline.'
           );
         } else if (!silent) {
           setAvailabilityNotice(
@@ -968,7 +968,7 @@ export function RiderShell({
                   : initialState.accountStatus &&
                       initialState.accountStatus !== 'active'
                     ? 'Your account is not active and cannot access the rider portal.'
-                    : 'Your signed-in account belongs to a different ZOGBEM role and cannot be converted into a rider account.'
+                    : 'Your signed-in account belongs to a different GBEMIDEBE role and cannot be converted into a rider account.'
               }
             >
               <div className="space-y-4">

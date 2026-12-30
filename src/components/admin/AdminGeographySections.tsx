@@ -152,7 +152,7 @@ export function AdminLandmarksSection({
       setBanner({
         tone: 'danger',
         title: 'Service zone required',
-        message: 'Create and select a ZOGBEM service zone before saving a landmark.',
+        message: 'Create and select a GBEMIDEBE service zone before saving a landmark.',
       });
       return;
     }
@@ -447,7 +447,7 @@ export function AdminLandmarksSection({
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
         title={editingLandmark ? 'Edit landmark' : 'Add verified landmark'}
-        subtitle="Coordinates must fall within an active ZOGBEM service zone to be verified"
+        subtitle="Coordinates must fall within an active GBEMIDEBE service zone to be verified"
       >
         <form onSubmit={handleSaveLandmark} className="space-y-4">
           <div className="space-y-1.5">
@@ -583,8 +583,8 @@ function slugifyZoneCode(input: string): string {
 
 /**
  * A06 — Hierarchical Geography Catalogue & Service Zones Management (Batch 2A + 2B).
- * Hierarchy: Nigeria -> State -> LGA -> Electoral/Operational Ward -> ZOGBEM Service Zone.
- * Reference geography is strictly read-only administrative context; only ZOGBEM service
+ * Hierarchy: Nigeria -> State -> LGA -> Electoral/Operational Ward -> GBEMIDEBE Service Zone.
+ * Reference geography is strictly read-only administrative context; only GBEMIDEBE service
  * zones carry operational boundaries and independent activation switches.
  */
 export function AdminZonesSection({
@@ -841,7 +841,7 @@ export function AdminZonesSection({
   }
 
   /**
-   * Option A: Create an inactive ZOGBEM service zone draft starting from a selected ward polygon.
+   * Option A: Create an inactive GBEMIDEBE service zone draft starting from a selected ward polygon.
    */
   function startCreateZoneFromWardBoundary(ward: AdminGeoWardSummary) {
     setBanner(null);
@@ -864,7 +864,7 @@ export function AdminZonesSection({
       distinctActivePilotAreas[0] ?? INITIAL_PILOT_ZONE_PRESET.pilotAreaCode
     );
     setZoneDescription(
-      `Operational ZOGBEM service zone created from reference ward ${ward.name} (${ward.wardCode}).`
+      `Operational GBEMIDEBE service zone created from reference ward ${ward.name} (${ward.wardCode}).`
     );
     setSelectedWardIdsForZone([ward.id]);
     setVertices(geoJsonPolygonToLatLngVertices(extracted.polygon));
@@ -1215,7 +1215,7 @@ export function AdminZonesSection({
     setBanner({
       tone: 'success',
       title: 'Reference geography imported',
-      message: `Processed ${result.totalWardsProcessed} wards (${result.wardsCreated} new, ${result.wardsUpdated} updated), ${result.lgasCreated + result.lgasUpdated} LGAs, and ${result.statesCreated + result.statesUpdated} state(s). No ZOGBEM service zones were created or activated automatically.`,
+      message: `Processed ${result.totalWardsProcessed} wards (${result.wardsCreated} new, ${result.wardsUpdated} updated), ${result.lgasCreated + result.lgasUpdated} LGAs, and ${result.statesCreated + result.statesUpdated} state(s). No GBEMIDEBE service zones were created or activated automatically.`,
     });
   }
 
@@ -1253,7 +1253,7 @@ export function AdminZonesSection({
             Service Zones Management
           </h1>
           <p className="mt-1 text-sm text-ink-muted">
-            Browse Nigeria &rarr; State &rarr; LGA &rarr; Operational Ward reference boundaries, create neighbourhood ZOGBEM service zones (via ward boundary, polygon draw, or centre &amp; radius), and activate each zone independently.
+            Browse Nigeria &rarr; State &rarr; LGA &rarr; Operational Ward reference boundaries, create neighbourhood GBEMIDEBE service zones (via ward boundary, polygon draw, or centre &amp; radius), and activate each zone independently.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
@@ -1303,7 +1303,7 @@ export function AdminZonesSection({
           icon={<Globe2 className="h-4 w-4 text-blue-600" aria-hidden="true" />}
         />
         <KpiMetricCard
-          label="ZOGBEM Service Zones"
+          label="GBEMIDEBE Service Zones"
           value={zones.length || zonesCount}
           detail={`${validBoundariesCount} valid GeoJSON polygons`}
           icon={<Compass className="h-4 w-4 text-brand-navy" aria-hidden="true" />}
@@ -1346,7 +1346,7 @@ export function AdminZonesSection({
       <SurfaceCard
         kicker="Reference Geography Catalogue (Non-Operational)"
         title="Nigeria → State → LGA → Operational Ward Explorer"
-        description="States, LGAs, and electoral/operational wards provide administrative context and map outlines only. Selecting a ward never activates rides — create and activate a ZOGBEM Service Zone explicitly."
+        description="States, LGAs, and electoral/operational wards provide administrative context and map outlines only. Selecting a ward never activates rides — create and activate a GBEMIDEBE Service Zone explicitly."
       >
         {!catalogue.migrationReady ? (
           <NoticeBanner tone="info" title="Geographical catalogue migration pending">
@@ -1553,7 +1553,7 @@ export function AdminZonesSection({
                     {/* Three explicit service-zone creation options from this ward */}
                     <div className="space-y-2">
                       <p className="text-xs font-semibold text-ink">
-                        Create a ZOGBEM Service Zone in or around this ward:
+                        Create a GBEMIDEBE Service Zone in or around this ward:
                       </p>
                       <div className="flex flex-wrap gap-2">
                         <Button
@@ -1592,7 +1592,7 @@ export function AdminZonesSection({
                     {/* Service zones linked to this ward */}
                     <div className="border-t border-blue-200/70 pt-3">
                       <p className="text-xs font-semibold text-ink">
-                        ZOGBEM Service Zones linked to {selectedWard.name} (
+                        GBEMIDEBE Service Zones linked to {selectedWard.name} (
                         {zonesLinkedToSelectedWard.length})
                       </p>
                       {zonesLinkedToSelectedWard.length === 0 ? (
@@ -1656,7 +1656,7 @@ export function AdminZonesSection({
                       Select a ward from the list or click a dotted ward boundary on the map
                     </p>
                     <p className="mt-1">
-                      Once a ward is selected, you can inspect its administrative hierarchy, see every ZOGBEM service zone inside it, and create new neighbourhood service zones using Option A (ward boundary), Option B (custom polygon), or Option C (centre &amp; radius).
+                      Once a ward is selected, you can inspect its administrative hierarchy, see every GBEMIDEBE service zone inside it, and create new neighbourhood service zones using Option A (ward boundary), Option B (custom polygon), or Option C (centre &amp; radius).
                     </p>
                   </div>
                 )}
@@ -1869,7 +1869,7 @@ export function AdminZonesSection({
         <div className="xl:col-span-7">
           <SurfaceCard
             kicker="Configured Operational Zones"
-            title={`ZOGBEM Service Zones (${zones.length})`}
+            title={`GBEMIDEBE Service Zones (${zones.length})`}
             description="Each service zone is activated and deactivated independently. Multiple service zones may exist inside the same ward and may share or use distinct pilot area codes."
           >
             {zones.length === 0 ? (

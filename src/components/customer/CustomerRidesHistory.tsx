@@ -229,7 +229,7 @@ function RideHistoryDetailBody({ ride }: { ride: CustomerRideHistoryItem }) {
       </dl>
 
       <NoticeBanner tone="info" title="Offline settlement">
-        Customer and rider settle agreed fares directly in cash. ZOGBEM does not process payments.
+        Customer and rider settle agreed fares directly in cash. GBEMIDEBE does not process payments.
       </NoticeBanner>
     </div>
   );

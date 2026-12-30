@@ -11,11 +11,11 @@ import {
 export const metadata: Metadata = {
   title: `Privacy Policy — ${BRAND_CONFIG.name}`,
   description:
-    'How ZOGBEM collects, stores, uses, and protects personal data for customers, okada riders, and administrators across its Ilorin pilot marketplace, including Supabase storage and Google Sign-In.',
+    'How GBEMIDEBE collects, stores, uses, and protects personal data for customers, okada riders, and administrators across its Ilorin pilot marketplace, including Supabase storage and Google Sign-In.',
   openGraph: {
     title: `Privacy Policy — ${BRAND_CONFIG.name}`,
     description:
-      'Transparent data practices for ZOGBEM customers, okada riders, and administrators in Ilorin, Nigeria.',
+      'Transparent data practices for GBEMIDEBE customers, okada riders, and administrators in Ilorin, Nigeria.',
     type: 'article',
   },
 };

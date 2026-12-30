@@ -115,7 +115,7 @@ export function RiderForgotPasswordForm({
                   {BRAND_CONFIG.pilotArea.city} Rider Portal · Account Recovery
                 </p>
                 <h1 className="mt-2.5 text-2xl font-black tracking-tight text-balance sm:text-3xl">
-                  Reset your ZOGBEM rider password.
+                  Reset your GBEMIDEBE rider password.
                 </h1>
                 <p className="mt-3 text-sm leading-relaxed text-white/80">
                   Enter the email address linked to your rider account. We will send a one-time recovery link so you can choose a new password securely.
@@ -184,7 +184,7 @@ export function RiderForgotPasswordForm({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="rider@example.com"
-                    helperText="Use the email address associated with your ZOGBEM rider account."
+                    helperText="Use the email address associated with your GBEMIDEBE rider account."
                     disabled={submitting || !dbConfigured}
                   />
 

@@ -264,7 +264,7 @@ export function mapRiderApplicationDbError(error: {
       status: 403,
       code: 'incompatible_role',
       message:
-        'This account is already registered for a different ZOGBEM role and cannot be converted into a rider account.',
+        'This account is already registered for a different GBEMIDEBE role and cannot be converted into a rider account.',
     };
   }
 
@@ -332,7 +332,7 @@ export function mapRiderApplicationDbError(error: {
       status: 409,
       code: 'duplicate_contact_or_plate',
       message:
-        'That phone number or motorcycle plate number is already registered with another ZOGBEM account.',
+        'That phone number or motorcycle plate number is already registered with another GBEMIDEBE account.',
     };
   }
 
@@ -380,7 +380,7 @@ export function mapContactSyncDbError(error: {
       status: 409,
       code: 'verified_contact_lost',
       message:
-        'Your verified rider account no longer has an active verified Auth contact channel. Contact a ZOGBEM administrator to review and update your verification state.',
+        'Your verified rider account no longer has an active verified Auth contact channel. Contact a GBEMIDEBE administrator to review and update your verification state.',
     };
   }
 

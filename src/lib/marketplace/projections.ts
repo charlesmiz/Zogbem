@@ -205,7 +205,7 @@ export function projectRiderRidePostAgreement(params: {
     dropoffNote: source.dropoffNote,
     proposedFareNgn: source.proposedFareNgn,
     agreedFareNgn: source.agreedFareNgn ?? source.proposedFareNgn,
-    customerDisplayName: source.customerDisplayName || 'ZOGBEM Customer',
+    customerDisplayName: source.customerDisplayName || 'GBEMIDEBE Customer',
     customerPhone: source.customerPhone,
     customerAgreedAt: source.customerAgreedAt,
     riderAgreedAt: source.riderAgreedAt,

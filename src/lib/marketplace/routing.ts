@@ -151,7 +151,7 @@ async function queryValhallaMotorcycleRoute(params: {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     Accept: 'application/json',
-    'User-Agent': 'ZOGBEM-Routing/1.0',
+    'User-Agent': 'GBEMIDEBE-Routing/1.0',
   };
   if (params.apiKey) {
     headers['Authorization'] = `Bearer ${params.apiKey}`;
@@ -258,7 +258,7 @@ async function queryOsrmDrivingRoute(params: {
         method: 'GET',
         headers: {
           Accept: 'application/json',
-          'User-Agent': 'ZOGBEM-Routing/1.0',
+          'User-Agent': 'GBEMIDEBE-Routing/1.0',
         },
       },
       params.timeoutMs

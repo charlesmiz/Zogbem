@@ -615,7 +615,7 @@ export function AdminRideMonitoringSection({
             )}
 
             <NoticeBanner tone="info" title="Offline cash settlement">
-              ZOGBEM does not process or verify customer-to-rider payments.
+              GBEMIDEBE does not process or verify customer-to-rider payments.
             </NoticeBanner>
           </div>
         )}
@@ -720,7 +720,7 @@ export function AdminSettingsSection({ onNavigate }: AdminSettingsSectionProps) 
           Application Settings
         </h1>
         <p className="mt-1 text-sm text-ink-muted">
-          Core ZOGBEM Phase 1 operational invariants and links to pilot area configuration.
+          Core GBEMIDEBE Phase 1 operational invariants and links to pilot area configuration.
         </p>
       </div>
 
@@ -895,7 +895,7 @@ export function AdminAuditActivitySection({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'zogbem-audit-activity.csv';
+    a.download = 'gbemidebe-audit-activity.csv';
     a.click();
     URL.revokeObjectURL(url);
   }

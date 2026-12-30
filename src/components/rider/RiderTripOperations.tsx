@@ -480,7 +480,7 @@ export function RiderTripOperations({
 
             {reportSubmitted && (
               <NoticeBanner tone="success" title="Private problem report submitted">
-                Your incident report has been logged privately for ZOGBEM operations review.
+                Your incident report has been logged privately for GBEMIDEBE operations review.
               </NoticeBanner>
             )}
 
@@ -500,7 +500,7 @@ export function RiderTripOperations({
                     Private trip problem report
                   </p>
                   <p className="text-xs text-ink-muted">
-                    Visible only to you and ZOGBEM administrators.
+                    Visible only to you and GBEMIDEBE administrators.
                   </p>
                   <select
                     aria-label="Problem category"
@@ -637,7 +637,7 @@ export function RiderTripOperations({
           </dl>
 
           <NoticeBanner tone="warning" title="Payment is settled offline">
-            The customer and rider arrange cash payment directly. ZOGBEM does not process or verify payment.
+            The customer and rider arrange cash payment directly. GBEMIDEBE does not process or verify payment.
           </NoticeBanner>
 
           {!ride.hasSubmittedFeedback && (

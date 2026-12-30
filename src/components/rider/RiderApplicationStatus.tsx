@@ -93,7 +93,7 @@ export function RiderApplicationStatus({
     {
       id: 'submitted',
       label: 'Application submitted',
-      description: 'Your rider account record is registered in ZOGBEM.',
+      description: 'Your rider account record is registered in GBEMIDEBE.',
       state: 'complete',
     },
     {

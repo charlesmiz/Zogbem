@@ -25,7 +25,7 @@ function formatExpiredReason(
     case 'stale_location':
       return `GPS signal exceeded ${staleMinutes}-minute freshness limit. Refresh location to go Free.`;
     case 'outside_service_zone':
-      return 'Your last recorded GPS location is outside an active ZOGBEM service zone.';
+      return 'Your last recorded GPS location is outside an active GBEMIDEBE service zone.';
     case 'verification_required':
       return 'Completed rider operational verification is required before going Free.';
     default:
@@ -215,7 +215,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           error:
-            'Your current GPS location is outside active ZOGBEM service zones. Move inside an active service zone to go Free.',
+            'Your current GPS location is outside active GBEMIDEBE service zones. Move inside an active service zone to go Free.',
         },
         { status: 422 }
       );

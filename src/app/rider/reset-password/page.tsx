@@ -15,7 +15,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: `Reset Password — ${BRAND_CONFIG.name} Rider Portal`,
   description:
-    'Set a new password for your ZOGBEM okada rider account after verifying your recovery email link.',
+    'Set a new password for your GBEMIDEBE okada rider account after verifying your recovery email link.',
 };
 
 const ALLOWED_CALLBACK_ERRORS = new Set([

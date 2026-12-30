@@ -330,7 +330,7 @@ export function GeographyImportPanel({
     <SurfaceCard
       kicker="Reference Geography Importer"
       title="Import Nigerian States, LGAs & Operational Wards"
-      description="Import state-level operational ward boundaries directly from the official GRID3 NGA Operational Wards v4.0 service (recommended), or upload a GeoJSON file manually. Imported wards are administrative reference context only and never create or activate ZOGBEM service zones."
+      description="Import state-level operational ward boundaries directly from the official GRID3 NGA Operational Wards v4.0 service (recommended), or upload a GeoJSON file manually. Imported wards are administrative reference context only and never create or activate GBEMIDEBE service zones."
       action={
         <Button type="button" size="sm" variant="ghost" onClick={onClose}>
           <X className="h-4 w-4" aria-hidden="true" />
@@ -438,7 +438,7 @@ export function GeographyImportPanel({
                     {commitSummary.datasetVersion
                       ? ` · ${commitSummary.datasetVersion}`
                       : ''}
-                    . No ZOGBEM service zones were created or activated automatically.
+                    . No GBEMIDEBE service zones were created or activated automatically.
                   </p>
                 </div>
               </div>
@@ -628,7 +628,7 @@ export function GeographyImportPanel({
         {importMethod === 'manual_geojson' && !commitSummary && (
           <div className="space-y-4">
             <NoticeBanner tone="info" title="Manual GeoJSON upload fallback">
-              Upload a GeoJSON FeatureCollection exported from GRID3 or a compatible Nigerian administrative ward source (max 10 MB / 2,000 features per upload). Re-importing updates reference records idempotently by stable codes without touching existing ZOGBEM service zones.
+              Upload a GeoJSON FeatureCollection exported from GRID3 or a compatible Nigerian administrative ward source (max 10 MB / 2,000 features per upload). Re-importing updates reference records idempotently by stable codes without touching existing GBEMIDEBE service zones.
             </NoticeBanner>
 
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -837,7 +837,7 @@ export function GeographyImportPanel({
                   Internal identifier scheme (GRID3 v4.0)
                 </p>
                 <p className="mt-0.5">
-                  GRID3 v4.0 does not publish official INEC or GRID3 ward/LGA codes. ZOGBEM stores deterministic internal keys (
+                  GRID3 v4.0 does not publish official INEC or GRID3 ward/LGA codes. GBEMIDEBE stores deterministic internal keys (
                   <span className="font-mono text-ink">INT-LGA-&lt;STATE&gt;-...</span> and{' '}
                   <span className="font-mono text-ink">INT-G3V4-&lt;STATE&gt;-OID-&lt;OBJECTID&gt;</span>
                   ), preserves the source <span className="font-mono text-ink">OBJECTID</span> in{' '}
@@ -871,7 +871,7 @@ export function GeographyImportPanel({
                     className="mt-0.5 h-4 w-4 rounded border-hairline"
                   />
                   <span>
-                    I confirm this dataset contains reference Nigerian administrative boundaries. Importing will idempotently upsert states, LGAs, and wards into the reference catalogue and will <strong>not</strong> create or activate any ZOGBEM service zones.
+                    I confirm this dataset contains reference Nigerian administrative boundaries. Importing will idempotently upsert states, LGAs, and wards into the reference catalogue and will <strong>not</strong> create or activate any GBEMIDEBE service zones.
                   </span>
                 </label>
 

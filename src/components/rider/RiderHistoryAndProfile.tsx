@@ -321,7 +321,7 @@ export function RiderProfileView({
           setSignOutDialogOpen(false);
           onSignOut();
         }}
-        title="Sign out of ZOGBEM?"
+        title="Sign out of GBEMIDEBE?"
         description="You'll need to sign in again to access your rider account."
         confirmLabel="Sign out"
         cancelLabel="Stay signed in"

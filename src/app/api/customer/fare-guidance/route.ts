@@ -266,7 +266,7 @@ export async function POST(request: NextRequest) {
         {
           inServiceArea: false,
           error:
-            'Your pickup location is outside active ZOGBEM service zones. Move your pickup pin inside a shaded active service zone.',
+            'Your pickup location is outside active GBEMIDEBE service zones. Move your pickup pin inside a shaded active service zone.',
         },
         { status: 422 }
       );

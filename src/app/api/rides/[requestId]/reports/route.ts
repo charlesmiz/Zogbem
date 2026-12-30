@@ -89,7 +89,7 @@ export async function POST(
       {
         report: data,
         message:
-          'Your report has been logged privately for ZOGBEM administrator review.',
+          'Your report has been logged privately for GBEMIDEBE administrator review.',
       },
       { status: 201 }
     );
@@ -139,7 +139,7 @@ export async function POST(
       {
         report: data,
         message:
-          'Your report has been logged privately for ZOGBEM administrator review.',
+          'Your report has been logged privately for GBEMIDEBE administrator review.',
       },
       { status: 201 }
     );
@@ -198,7 +198,7 @@ export async function POST(
       {
         report: data,
         message:
-          'Your report has been logged privately for ZOGBEM administrator review.',
+          'Your report has been logged privately for GBEMIDEBE administrator review.',
       },
       { status: 201 }
     );
@@ -229,7 +229,7 @@ export async function POST(
       {
         report: data,
         message:
-          'Your report has been logged privately for ZOGBEM administrator review.',
+          'Your report has been logged privately for GBEMIDEBE administrator review.',
       },
       { status: 201 }
     );

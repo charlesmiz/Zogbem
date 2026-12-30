@@ -390,8 +390,8 @@ export function RiderDashboard({
               fitActiveZones
               caption={
                 hasActiveCoverage
-                  ? 'Shaded boundaries show currently active ZOGBEM service zones. Stay inside an active zone with fresh GPS to receive ride requests. Exact customer pickup points remain masked until fare agreement.'
-                  : 'No active ZOGBEM service zones are currently live on the map.'
+                  ? 'Shaded boundaries show currently active GBEMIDEBE service zones. Stay inside an active zone with fresh GPS to receive ride requests. Exact customer pickup points remain masked until fare agreement.'
+                  : 'No active GBEMIDEBE service zones are currently live on the map.'
               }
             />
 
@@ -421,7 +421,7 @@ export function RiderDashboard({
               dbConfigured && (
                 <div className="mt-3">
                   <NoticeBanner tone="warning" title="No active service coverage right now">
-                    There are currently no active ZOGBEM service zones live in the database. Active service boundaries will appear here automatically once an administrator activates a service zone.
+                    There are currently no active GBEMIDEBE service zones live in the database. Active service boundaries will appear here automatically once an administrator activates a service zone.
                   </NoticeBanner>
                 </div>
               )

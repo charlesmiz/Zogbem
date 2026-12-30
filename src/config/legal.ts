@@ -1,8 +1,8 @@
 /**
- * ZOGBEM Public Website & Legal Document Configuration
+ * GBEMIDEBE Public Website & Legal Document Configuration
  *
  * IMPORTANT: Replace every bracketed placeholder below with verified legal,
- * operational, and contact details before submitting ZOGBEM for Google OAuth
+ * operational, and contact details before submitting GBEMIDEBE for Google OAuth
  * branding verification or publishing legal notices to the public.
  */
 
@@ -32,7 +32,7 @@ export const OUTSTANDING_LEGAL_PLACEHOLDERS: readonly LegalPlaceholderDescriptor
     placeholder: LEGAL_PLACEHOLDERS.operatorName,
     usedOn: ['/about', '/privacy', '/terms'],
     description:
-      'Full legal name of the operator or registered business entity operating ZOGBEM.',
+      'Full legal name of the operator or registered business entity operating GBEMIDEBE.',
   },
   {
     key: 'operatingAddress',

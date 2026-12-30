@@ -2,7 +2,7 @@
 @import "leaflet/dist/leaflet.css";
 
 /*
- * ZOGBEM redesign tokens (2026-12-30).
+ * GBEMIDEBE redesign tokens (2026-12-30).
  * Colour template sampled from the approved Ilorin landmark/okada
  * illustrations: orange #FF6A0D, teal #08847B / #24A997 / deep #084D50,
  * ink #001231, cream #FFF6E9, sand #F3E3C8, tan #B28A4A.
@@ -53,30 +53,30 @@
 :root {
   --font-inter: 'Inter';
   --font-archivo: 'Archivo';
-  --zogbem-navy: #001231;
-  --zogbem-amber: #ff6a0d;
-  --zogbem-orange: #ff6a0d;
-  --zogbem-teal: #08847b;
-  --zogbem-teal-deep: #084d50;
-  --zogbem-cream: #fff6e9;
-  --zogbem-success: #08847b;
-  --zogbem-warning: #9a5b00;
-  --zogbem-danger: #c93c3c;
-  --zogbem-bg: #fff6e9;
-  --zogbem-surface: #ffffff;
-  --zogbem-text: #001231;
+  --gbemidebe-navy: #001231;
+  --gbemidebe-amber: #ff6a0d;
+  --gbemidebe-orange: #ff6a0d;
+  --gbemidebe-teal: #08847b;
+  --gbemidebe-teal-deep: #084d50;
+  --gbemidebe-cream: #fff6e9;
+  --gbemidebe-success: #08847b;
+  --gbemidebe-warning: #9a5b00;
+  --gbemidebe-danger: #c93c3c;
+  --gbemidebe-bg: #fff6e9;
+  --gbemidebe-surface: #ffffff;
+  --gbemidebe-text: #001231;
 }
 
 html {
-  background-color: var(--zogbem-bg);
-  color: var(--zogbem-text);
+  background-color: var(--gbemidebe-bg);
+  color: var(--gbemidebe-text);
   scroll-behavior: smooth;
   overflow-x: clip;
 }
 
 body {
-  background-color: var(--zogbem-bg);
-  color: var(--zogbem-text);
+  background-color: var(--gbemidebe-bg);
+  color: var(--gbemidebe-text);
   font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

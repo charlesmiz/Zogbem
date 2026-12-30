@@ -538,7 +538,7 @@ export function CustomerActiveRideFlow({
             </dl>
 
             <NoticeBanner tone="info" title="Offline cash payment">
-              Arrange payment directly at the end of the trip. ZOGBEM does not process or verify payments.
+              Arrange payment directly at the end of the trip. GBEMIDEBE does not process or verify payments.
             </NoticeBanner>
 
             <div className="flex flex-col gap-2.5 sm:flex-row sm:justify-between">
@@ -833,7 +833,7 @@ export function CustomerActiveRideFlow({
 
             {reportSubmitted && (
               <NoticeBanner tone="success" title="Private problem report submitted">
-                Your incident report has been recorded privately for ZOGBEM operations review.
+                Your incident report has been recorded privately for GBEMIDEBE operations review.
               </NoticeBanner>
             )}
 
@@ -853,7 +853,7 @@ export function CustomerActiveRideFlow({
                     Private trip problem report
                   </p>
                   <p className="text-xs text-ink-muted">
-                    Visible only to you and ZOGBEM administrators. Not shared publicly.
+                    Visible only to you and GBEMIDEBE administrators. Not shared publicly.
                   </p>
                   <select
                     aria-label="Problem category"
@@ -958,7 +958,7 @@ export function CustomerActiveRideFlow({
             </dl>
 
             <NoticeBanner tone="warning" title="Payment is settled offline">
-              Arrange cash payment directly with your rider. ZOGBEM does not process, hold, or verify payments.
+              Arrange cash payment directly with your rider. GBEMIDEBE does not process, hold, or verify payments.
             </NoticeBanner>
 
             <div className="flex flex-col gap-2.5 pt-2 sm:flex-row sm:justify-between">

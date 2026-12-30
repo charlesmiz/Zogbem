@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: `Forgot Password — ${BRAND_CONFIG.name} Rider Portal`,
   description:
-    'Request a password reset email for your ZOGBEM okada rider account in Ilorin.',
+    'Request a password reset email for your GBEMIDEBE okada rider account in Ilorin.',
 };
 
 export default function RiderForgotPasswordPage() {
