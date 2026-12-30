@@ -56,7 +56,7 @@ export function ConfirmDialog({
         onClick={() => !busy && onClose()}
         className="fixed inset-0 bg-brand-navy/50 backdrop-blur-[2px]"
       />
-      <div className="relative z-10 w-full rounded-t-3xl border border-hairline bg-surface p-5 shadow-xl sm:max-w-lg sm:rounded-2xl sm:p-6">
+      <div className="relative z-10 w-full rounded-t-3xl border border-hairline bg-surface p-5 shadow-xl sm:max-w-lg sm:rounded-3xl sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <h2

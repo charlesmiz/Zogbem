@@ -1,41 +1,70 @@
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
+/*
+ * ZOGBEM redesign tokens (2026-12-30).
+ * Colour template sampled from the approved Ilorin landmark/okada
+ * illustrations: orange #FF6A0D, teal #08847B / #24A997 / deep #084D50,
+ * ink #001231, cream #FFF6E9, sand #F3E3C8, tan #B28A4A.
+ *
+ * Existing token names (brand-navy, brand-amber, canvas, surface, ink,
+ * hairline, status-*) are kept so every component re-skins through this
+ * file alone; their values now carry the new template. New named tokens
+ * (brand-orange, brand-teal, brand-cream, ...) are available for new work.
+ */
 @theme {
-  --color-brand-navy: #0F2A43;
-  --color-brand-navy-hover: #16395B;
-  --color-brand-navy-soft: #EBF0F5;
-  --color-brand-navy-border: #C5D4E2;
-  --color-brand-amber: #F5A524;
-  --color-brand-amber-hover: #DE9318;
-  --color-status-success: #1E9E5A;
-  --color-status-success-soft: #EBF7F0;
-  --color-status-success-border: #BCE3CC;
-  --color-status-warning: #B26A00;
-  --color-status-warning-soft: #FEF6E6;
-  --color-status-warning-border: #F6D79A;
-  --color-status-danger: #C93C3C;
-  --color-status-danger-soft: #FDEEEE;
-  --color-status-danger-border: #F5C2C2;
-  --color-canvas: #F4F6F8;
-  --color-surface: #FFFFFF;
-  --color-ink: #1B2430;
-  --color-ink-muted: #526071;
-  --color-hairline: #DCE3EA;
+  --color-brand-navy: #001231;
+  --color-brand-navy-hover: #0f2a43;
+  --color-brand-navy-soft: #f3e3c8;
+  --color-brand-navy-border: #e3cf9f;
+  --color-brand-amber: #ff6a0d;
+  --color-brand-amber-hover: #e2540a;
+  --color-status-success: #08847b;
+  --color-status-success-soft: #ddf3ec;
+  --color-status-success-border: #a9d8d0;
+  --color-status-warning: #9a5b00;
+  --color-status-warning-soft: #fdebd2;
+  --color-status-warning-border: #f0c98a;
+  --color-status-danger: #c93c3c;
+  --color-status-danger-soft: #fdeeee;
+  --color-status-danger-border: #f5c2c2;
+  --color-canvas: #fff6e9;
+  --color-surface: #ffffff;
+  --color-ink: #001231;
+  --color-ink-muted: #5b6b7a;
+  --color-hairline: #e8dcc8;
+
+  --color-brand-orange: #ff6a0d;
+  --color-brand-orange-deep: #e2540a;
+  --color-brand-teal: #08847b;
+  --color-brand-teal-bright: #24a997;
+  --color-brand-teal-deep: #084d50;
+  --color-brand-ink: #001231;
+  --color-brand-navy-deep: #0f2a43;
+  --color-brand-cream: #fff6e9;
+  --color-brand-sand: #f3e3c8;
+  --color-brand-tan: #b28a4a;
+  --color-brand-amber-accent: #f5a524;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-archivo), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
   --font-inter: 'Inter';
-  --zogbem-navy: #0F2A43;
-  --zogbem-amber: #F5A524;
-  --zogbem-success: #1E9E5A;
-  --zogbem-warning: #B26A00;
-  --zogbem-danger: #C93C3C;
-  --zogbem-bg: #F4F6F8;
-  --zogbem-surface: #FFFFFF;
-  --zogbem-text: #1B2430;
+  --font-archivo: 'Archivo';
+  --zogbem-navy: #001231;
+  --zogbem-amber: #ff6a0d;
+  --zogbem-orange: #ff6a0d;
+  --zogbem-teal: #08847b;
+  --zogbem-teal-deep: #084d50;
+  --zogbem-cream: #fff6e9;
+  --zogbem-success: #08847b;
+  --zogbem-warning: #9a5b00;
+  --zogbem-danger: #c93c3c;
+  --zogbem-bg: #fff6e9;
+  --zogbem-surface: #ffffff;
+  --zogbem-text: #001231;
 }
 
 html {
@@ -54,8 +83,92 @@ body {
   overflow-x: clip;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-archivo), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Clean hero treatment: plain solid base colour, no pattern, no gradient. */
+.zog-pattern {
+  background-image: none;
+}
+
+/* Rope border strip from the illustration frames. */
+.zog-rope {
+  height: 10px;
+  background: repeating-linear-gradient(45deg, #fff6e9 0 8px, #084d50 8px 16px);
+}
+
+/* Kente-style triangle strip. */
+.zog-kente {
+  height: 14px;
+  background:
+    repeating-linear-gradient(45deg, #084d50 0 10px, transparent 10px 20px),
+    repeating-linear-gradient(-45deg, #f5a524 0 10px, transparent 10px 20px),
+    linear-gradient(#ff6a0d, #ff6a0d);
+}
+
+.zog-glass { background: rgba(255,246,233,0.92); backdrop-filter: blur(10px); box-shadow: 0 12px 32px rgba(0,18,49,0.22); }
+.zog-tile { border-radius: 1.5rem; box-shadow: 0 10px 24px rgba(0,18,49,0.08); }
+.zog-hero-shadow { box-shadow: 0 20px 44px rgba(0,18,49,0.22); }
+
+/* Modern auth: floating form card + segmented toggle. */
+.zog-auth-card {
+  border-radius: 2rem;
+  border: 1px solid rgba(0, 18, 49, 0.06);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 28px 64px rgba(0, 18, 49, 0.18);
+}
+.zog-auth-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #f3e3c8;
+}
+.zog-auth-toggle button {
+  min-height: 44px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #084d50;
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+.zog-auth-toggle button[aria-pressed='true'] {
+  background: #001231;
+  color: #fff6e9;
+  box-shadow: 0 8px 20px rgba(0, 18, 49, 0.28);
+}
+.zog-auth-toggle button:focus-visible {
+  outline: 2px solid #ff6a0d;
+  outline-offset: 2px;
+}
+
+/* Hand-drawn marker ring around one headline word (intro/landing). */
+.zog-ring {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.12em;
+}
+.zog-ring::after {
+  content: '';
+  position: absolute;
+  inset: -4% -2%;
+  border: 5px solid #084d50;
+  border-radius: 50%;
+  transform: rotate(-3deg);
+  pointer-events: none;
+}
+.zog-ring-light::after {
+  border-color: #ff6a0d;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -64,7 +177,24 @@ body {
   }
 }
 
+/* Map: dark teal Ilorin styling over OSM tiles. */
 .leaflet-container {
   font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   z-index: 1;
+  background: #0e4442;
+}
+.leaflet-tile-pane {
+  filter: invert(0.92) hue-rotate(150deg) saturate(0.55) brightness(0.82) contrast(1.05);
+}
+.leaflet-control-attribution {
+  background: rgba(0, 18, 49, 0.72) !important;
+  color: rgba(255, 246, 233, 0.75) !important;
+}
+.leaflet-control-attribution a {
+  color: rgba(255, 246, 233, 0.9) !important;
+}
+.leaflet-bar a {
+  background: rgba(255, 246, 233, 0.95);
+  color: #001231;
+  border-bottom-color: #e8dcc8;
 }

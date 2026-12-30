@@ -264,7 +264,7 @@ export function AdminRiderManagementSection({
           <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
             Rider Directory
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">
+          <h1 className="mt-1 text-2xl font-black tracking-tight text-ink">
             Rider Management &amp; Approval
           </h1>
           <p className="mt-1 text-sm text-ink-muted">
@@ -674,7 +674,7 @@ export function AdminApplicationsSection({
           <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
             Open Rider Registration · Migration 0011
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">
+          <h1 className="mt-1 text-2xl font-black tracking-tight text-ink">
             Rider Applications &amp; Verification
           </h1>
           <p className="mt-1 text-sm text-ink-muted">
@@ -807,7 +807,7 @@ export function AdminApplicationsSection({
                     setPilotArea(e.target.value);
                     setPage(1);
                   }}
-                  className="min-h-[38px] rounded-xl border border-hairline bg-surface px-2.5 text-xs text-ink"
+                  className="min-h-[38px] rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-2.5 text-xs text-ink"
                 >
                   <option value="">All pilot areas</option>
                   {pilotAreas.map((area) => (

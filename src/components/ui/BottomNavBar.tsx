@@ -17,7 +17,7 @@ interface BottomNavBarProps<T extends string> {
 }
 
 /**
- * Mobile fixed bottom tab bar (60px height + safe-area inset; strictly <= 15% mobile viewport cap).
+ * Floating pill bottom nav (dark ink pill, orange expanded active item with label; 60px + safe-area).
  * Every item guarantees >= 44x44px touch target and single-line labels.
  */
 export function BottomNavBar<T extends string>({
@@ -32,9 +32,9 @@ export function BottomNavBar<T extends string>({
   return (
     <nav
       aria-label={ariaLabel}
-      className="fixed right-0 bottom-0 left-0 z-40 border-t border-hairline bg-surface/95 backdrop-blur-md pb-safe md:hidden"
+      className="fixed right-4 bottom-4 left-4 z-40 rounded-full bg-brand-navy shadow-[0_16px_36px_rgba(0,18,49,0.35)] pb-safe md:hidden"
     >
-      <div className={`grid h-[60px] items-center ${gridColsClass}`}>
+      <div className={`grid h-[60px] items-center gap-1 p-1.5 ${gridColsClass}`}>
         {items.map(({ id, label, Icon }) => {
           const active = activeId === id;
           return (
@@ -43,18 +43,12 @@ export function BottomNavBar<T extends string>({
               type="button"
               onClick={() => onSelect(id)}
               aria-current={active ? 'page' : undefined}
-              className={`relative flex min-h-[48px] flex-col items-center justify-center gap-0.5 px-1 text-[11px] font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-amber ${
-                active ? 'text-brand-navy font-semibold' : 'text-ink-muted hover:text-ink'
+              className={`relative flex min-h-[48px] items-center justify-center gap-1.5 rounded-full px-2 text-[12px] font-bold whitespace-nowrap transition-all focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-amber ${
+                active ? 'bg-brand-amber text-white' : 'text-white/60 hover:text-white'
               }`}
             >
-              {active && (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-0 left-1/2 h-0.5 w-8 -translate-x-1/2 rounded-full bg-brand-amber"
-                />
-              )}
               <Icon className="h-5 w-5 shrink-0" aria-hidden={true} />
-              <span className="truncate">{label}</span>
+              {active && <span className="truncate">{label}</span>}
             </button>
           );
         })}

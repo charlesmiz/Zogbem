@@ -217,7 +217,7 @@ export function ZoneBoundaryEditor({
         <div className="space-y-2.5">
           {/* Primary mode toggle: Polygon Draw vs Centre & Radius */}
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex rounded-xl border border-hairline bg-canvas p-0.5">
+            <div className="inline-flex rounded-3xl border border-hairline bg-canvas p-0.5">
               <button
                 type="button"
                 onClick={() => {
@@ -345,7 +345,7 @@ export function ZoneBoundaryEditor({
 
           {/* Option C Centre & Radius controls */}
           {editorMode === 'radius' && (
-            <div className="rounded-xl border border-hairline bg-canvas/80 p-3 space-y-2.5">
+            <div className="rounded-3xl border border-hairline bg-canvas/80 p-3 space-y-2.5">
               <div className="flex flex-wrap items-end gap-3">
                 <div>
                   <label
@@ -458,7 +458,7 @@ export function ZoneBoundaryEditor({
           />
         ) : (
           <div
-            className={`flex w-full items-center justify-center rounded-xl border border-hairline bg-canvas text-sm text-ink-muted ${heightClass}`}
+            className={`flex w-full items-center justify-center rounded-3xl border border-hairline bg-canvas text-sm text-ink-muted ${heightClass}`}
           >
             Loading OpenStreetMap boundary editor...
           </div>
@@ -466,7 +466,7 @@ export function ZoneBoundaryEditor({
       </div>
 
       {/* Legend + Status */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-hairline bg-canvas/60 px-3.5 py-2.5 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-3xl border border-hairline bg-canvas/60 px-3.5 py-2.5 text-xs">
         <div className="flex flex-wrap items-center gap-3 text-ink-muted">
           <span className="inline-flex items-center gap-1.5">
             <span

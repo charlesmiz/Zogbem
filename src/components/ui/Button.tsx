@@ -19,17 +19,17 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-brand-navy text-white hover:bg-brand-navy-hover active:scale-[0.99] border border-transparent',
+    'bg-brand-navy text-white hover:bg-brand-navy-hover active:scale-[0.97] border border-transparent',
   accent:
-    'bg-brand-amber text-brand-navy hover:bg-brand-amber-hover active:scale-[0.99] border border-transparent font-semibold',
+    'bg-brand-amber text-white shadow-[0_10px_24px_rgba(255,106,13,0.35)] hover:bg-brand-amber-hover active:scale-[0.97] border border-transparent font-bold',
   secondary:
-    'bg-surface text-brand-navy border border-hairline hover:bg-canvas active:scale-[0.99]',
+    'bg-surface text-brand-navy border border-hairline hover:bg-canvas active:scale-[0.97]',
   danger:
-    'bg-status-danger text-white hover:opacity-95 active:scale-[0.99] border border-transparent',
+    'bg-status-danger text-white hover:opacity-95 active:scale-[0.97] border border-transparent',
   'outline-danger':
-    'bg-surface text-status-danger border border-status-danger-border hover:bg-status-danger-soft active:scale-[0.99]',
+    'bg-surface text-status-danger border border-status-danger-border hover:bg-status-danger-soft active:scale-[0.97]',
   success:
-    'bg-status-success text-white hover:opacity-95 active:scale-[0.99] border border-transparent',
+    'bg-status-success text-white hover:opacity-95 active:scale-[0.97] border border-transparent',
   ghost:
     'bg-transparent text-brand-navy hover:bg-brand-navy/5 border border-transparent',
 };
@@ -54,7 +54,7 @@ export function Button({
     <button
       type={type}
       disabled={disabled}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg font-medium whitespace-nowrap shrink-0 transition-[background-color,transform,opacity] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber disabled:cursor-not-allowed disabled:opacity-50 ${
+      className={`inline-flex items-center justify-center gap-2 rounded-full font-bold whitespace-nowrap shrink-0 transition-[background-color,transform,opacity] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber disabled:cursor-not-allowed disabled:opacity-50 ${
         VARIANT_CLASSES[variant]
       } ${SIZE_CLASSES[size]} ${fullWidth ? 'w-full' : ''} ${className}`}
       {...rest}

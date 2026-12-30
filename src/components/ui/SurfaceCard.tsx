@@ -24,7 +24,7 @@ export function SurfaceCard({
   return (
     <section
       id={id}
-      className={`rounded-2xl border border-hairline bg-surface ${
+      className={`rounded-3xl border border-hairline bg-surface shadow-[0_12px_30px_rgba(0,18,49,0.07)] ${
         padded ? 'p-4 sm:p-6' : ''
       } ${className}`}
     >
@@ -36,12 +36,12 @@ export function SurfaceCard({
         >
           <div className="min-w-0">
             {kicker && (
-              <p className="mb-1 text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
+              <p className="mb-1 text-[11px] font-extrabold tracking-wider text-brand-teal uppercase">
                 {kicker}
               </p>
             )}
             {title && (
-              <h2 className="text-base font-semibold tracking-tight text-ink sm:text-lg">
+              <h2 className="font-display text-base font-extrabold tracking-tight text-ink sm:text-lg">
                 {title}
               </h2>
             )}

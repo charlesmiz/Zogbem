@@ -848,7 +848,7 @@ export function RiderShell({
       }`}
     >
       {/* Top Bar: 3-zone contract; NEVER links to /admin */}
-      <header className="sticky top-0 z-30 border-b border-hairline bg-surface/95 backdrop-blur-sm">
+      <header className="zog-pattern sticky top-0 z-30 border-b-2 border-brand-orange/30 bg-brand-cream/95 backdrop-blur-sm">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-6 px-4 sm:h-16 sm:px-6 lg:px-8">
           <BrandWordmark href="/rider" />
 
@@ -867,7 +867,7 @@ export function RiderShell({
                     aria-current={active ? 'page' : undefined}
                     className={`shrink-0 whitespace-nowrap border-b-2 py-1 transition-colors ${
                       active
-                        ? 'border-brand-amber font-semibold text-brand-navy'
+                        ? 'border-brand-amber font-extrabold text-brand-orange-deep'
                         : 'border-transparent hover:text-brand-navy'
                     }`}
                   >

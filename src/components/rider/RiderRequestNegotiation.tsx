@@ -83,7 +83,7 @@ export function RiderRequestNegotiation({
           <span>Back to incoming queue</span>
         </button>
 
-        <section className="rounded-2xl bg-brand-navy p-5 text-white sm:p-6">
+        <section className="zog-pattern zog-hero-shadow rounded-[2rem] bg-brand-teal-deep p-5 text-white sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-[11px] font-semibold tracking-wider text-brand-amber uppercase">
               New Request · Ready for Review
@@ -94,7 +94,7 @@ export function RiderRequestNegotiation({
                 : 'Nearby'}
             </StatusTag>
           </div>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight">
+          <h1 className="mt-2 text-2xl font-black tracking-tight">
             A ride request came in.
           </h1>
           <p className="mt-1.5 text-sm text-white/80">
@@ -139,7 +139,7 @@ export function RiderRequestNegotiation({
             />
 
             <div className="space-y-3">
-              <div className="flex items-start gap-3 rounded-xl border border-hairline bg-canvas/50 p-3.5">
+              <div className="flex items-start gap-3 rounded-3xl border border-hairline bg-canvas/50 p-3.5">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-navy text-xs font-bold text-white tabular-nums">
                   01
                 </span>
@@ -156,7 +156,7 @@ export function RiderRequestNegotiation({
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 rounded-xl border border-hairline bg-canvas/50 p-3.5">
+              <div className="flex items-start gap-3 rounded-3xl border border-hairline bg-canvas/50 p-3.5">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-amber text-xs font-bold text-brand-navy tabular-nums">
                   02
                 </span>
@@ -191,7 +191,7 @@ export function RiderRequestNegotiation({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-status-warning-border bg-status-warning-soft p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 zog-pattern rounded-[1.75rem] bg-brand-orange p-4 text-white shadow-[0_16px_36px_rgba(255,106,13,0.35)]">
               <div>
                 <p className="text-[11px] font-semibold tracking-wider text-status-warning uppercase">
                   Customer&apos;s Proposed Fare
@@ -202,7 +202,7 @@ export function RiderRequestNegotiation({
                     : 'Offline cash settlement'}
                 </p>
               </div>
-              <p className="text-2xl font-bold text-brand-navy tabular-nums">
+              <p className="text-2xl font-black text-brand-navy tabular-nums">
                 {formatRiderNaira(ride.customerProposedFareNgn)}
               </p>
             </div>
@@ -243,7 +243,7 @@ export function RiderRequestNegotiation({
           <p className="mt-2 text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
             Your Decision
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">
+          <h1 className="mt-1 text-2xl font-black tracking-tight text-ink">
             How would you like to respond?
           </h1>
           <p className="mt-1 text-sm text-ink-muted">
@@ -263,11 +263,11 @@ export function RiderRequestNegotiation({
           action={<StatusTag tone="navy">Original</StatusTag>}
         >
           <div className="space-y-4">
-            <div className="flex items-baseline justify-between rounded-xl border border-hairline bg-canvas/50 p-4">
+            <div className="flex items-baseline justify-between rounded-3xl border border-hairline bg-canvas/50 p-4">
               <span className="text-xs font-medium text-ink-muted">
                 Proposed before trip begins
               </span>
-              <span className="text-2xl font-bold text-brand-navy tabular-nums">
+              <span className="text-2xl font-black text-brand-navy tabular-nums">
                 {formatRiderNaira(ride.customerProposedFareNgn)}
               </span>
             </div>
@@ -335,7 +335,7 @@ export function RiderRequestNegotiation({
                   value={counterNote}
                   onChange={(e) => setCounterNote(e.target.value)}
                   placeholder="e.g. Heavy traffic along Taiwo road"
-                  className="min-h-[42px] w-full rounded-xl border border-hairline bg-surface px-3 text-sm text-ink"
+                  className="min-h-[42px] w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 text-sm text-ink"
                 />
               </div>
 
@@ -384,7 +384,7 @@ export function RiderRequestNegotiation({
             </span>
             <StatusTag tone="warning">Waiting</StatusTag>
           </div>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-ink">
+          <h1 className="mt-2 text-2xl font-black tracking-tight text-ink">
             Waiting on the customer&apos;s decision.
           </h1>
           <p className="mt-1.5 text-sm text-ink-muted">
@@ -394,11 +394,11 @@ export function RiderRequestNegotiation({
 
         <SurfaceCard kicker="Fare Offers" title="Same ride request">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="rounded-xl border border-hairline bg-canvas/60 p-4">
+            <div className="rounded-3xl border border-hairline bg-canvas/60 p-4">
               <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
                 Their offer · Original
               </p>
-              <p className="mt-2 text-2xl font-bold text-ink tabular-nums">
+              <p className="mt-2 text-2xl font-black text-ink tabular-nums">
                 {formatRiderNaira(ride.customerProposedFareNgn)}
               </p>
             </div>
@@ -406,7 +406,7 @@ export function RiderRequestNegotiation({
               <p className="text-[11px] font-semibold tracking-wider text-brand-navy uppercase">
                 Your counteroffer · Sent
               </p>
-              <p className="mt-2 text-2xl font-bold text-brand-navy tabular-nums">
+              <p className="mt-2 text-2xl font-black text-brand-navy tabular-nums">
                 {ride.riderCounterofferFareNgn !== null
                   ? formatRiderNaira(ride.riderCounterofferFareNgn)
                   : '—'}
@@ -467,7 +467,7 @@ export function RiderRequestNegotiation({
           </span>
           <StatusTag tone="success">Confirmed</StatusTag>
         </div>
-        <h1 className="mt-2 text-2xl font-bold tracking-tight">
+        <h1 className="mt-2 text-2xl font-black tracking-tight">
           It&apos;s a confirmed ride.
         </h1>
         <p className="mt-1.5 text-sm text-white/90">
@@ -515,7 +515,7 @@ export function RiderRequestNegotiation({
             <span>YOU</span>
           </div>
 
-          <div className="flex items-baseline justify-between rounded-xl border border-hairline bg-canvas/50 p-4">
+          <div className="flex items-baseline justify-between rounded-3xl border border-hairline bg-canvas/50 p-4">
             <div>
               <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
                 Agreed fare
@@ -524,7 +524,7 @@ export function RiderRequestNegotiation({
                 Payment is settled offline in cash at trip end
               </p>
             </div>
-            <p className="text-3xl font-bold text-brand-navy tabular-nums">
+            <p className="text-3xl font-black text-brand-navy tabular-nums">
               {ride.agreedFareNgn !== null ? formatRiderNaira(ride.agreedFareNgn) : '—'}
             </p>
           </div>
@@ -655,7 +655,7 @@ export function RiderRequestNegotiation({
             }}
             placeholder="e.g. Bike issue, unable to reach pickup"
             maxLength={240}
-            className="min-h-[42px] w-full rounded-xl border border-hairline bg-surface px-3 text-sm text-ink"
+            className="min-h-[42px] w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 text-sm text-ink"
           />
           {cancelReasonError && (
             <p className="text-xs font-medium text-status-danger">{cancelReasonError}</p>

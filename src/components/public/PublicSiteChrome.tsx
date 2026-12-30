@@ -57,7 +57,7 @@ export function PublicSiteChrome({ activePage, children }: PublicSiteChromeProps
           <div className="flex items-center gap-3 shrink-0">
             <Link
               href={PUBLIC_ROUTES.customerPortal}
-              className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-lg bg-brand-navy px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber"
+              className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-amber px-5 shadow-[0_10px_24px_rgba(255,106,13,0.35)] text-sm font-semibold text-white transition-colors hover:bg-brand-amber-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber"
             >
               <span>Request a Ride</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -93,7 +93,8 @@ export function PublicSiteChrome({ activePage, children }: PublicSiteChromeProps
       <main className="flex-1">{children}</main>
 
       {/* Quiet Footer */}
-      <footer className="border-t border-hairline bg-brand-navy text-white">
+      <div className="zog-rope" aria-hidden="true" />
+      <footer className="bg-brand-navy text-white">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
             <div className="space-y-3 md:col-span-5">

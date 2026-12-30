@@ -23,28 +23,28 @@ export function FormField({
     <div className="space-y-1.5">
       <label
         htmlFor={id}
-        className="block text-sm font-medium text-ink"
+        className="block text-[13px] font-semibold tracking-wide text-ink"
       >
         {label}
       </label>
       <div className="relative flex items-center">
         {leftSlot && (
-          <div className="pointer-events-none absolute left-3.5 flex items-center text-ink-muted">
+          <div className="pointer-events-none absolute left-4 flex items-center text-brand-teal">
             {leftSlot}
           </div>
         )}
         <input
           id={id}
           aria-invalid={Boolean(error)}
-          className={`min-h-[44px] w-full rounded-xl border bg-surface py-2.5 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-amber disabled:cursor-not-allowed disabled:bg-canvas disabled:text-ink-muted ${
-            leftSlot ? 'pl-10' : 'px-3.5'
-          } ${rightSlot ? 'pr-11' : 'pr-3.5'} ${
-            error ? 'border-status-danger' : 'border-hairline focus:border-brand-navy'
+          className={`min-h-[52px] w-full rounded-full border-2 bg-canvas/60 py-3 text-[15px] text-ink placeholder:text-ink-muted/70 transition-[border-color,background-color,box-shadow] focus:bg-surface focus:shadow-[0_0_0_4px_rgba(8,132,123,0.16)] focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-canvas disabled:text-ink-muted ${
+            leftSlot ? 'pl-11' : 'px-5'
+          } ${rightSlot ? 'pr-12' : 'pr-5'} ${
+            error ? 'border-status-danger' : 'border-transparent focus:border-brand-teal'
           } ${className}`}
           {...rest}
         />
         {rightSlot && (
-          <div className="absolute right-1.5 flex items-center">
+          <div className="absolute right-2 flex items-center">
             {rightSlot}
           </div>
         )}

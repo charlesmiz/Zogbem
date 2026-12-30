@@ -349,7 +349,7 @@ export function GeographyImportPanel({
         <div
           role="tablist"
           aria-label="Geography import method"
-          className="grid grid-cols-1 gap-2 rounded-xl border border-hairline bg-canvas/70 p-1.5 sm:grid-cols-2"
+          className="grid grid-cols-1 gap-2 rounded-3xl border border-hairline bg-canvas/70 p-1.5 sm:grid-cols-2"
         >
           <button
             type="button"
@@ -522,7 +522,7 @@ export function GeographyImportPanel({
               </NoticeBanner>
             )}
 
-            <div className="rounded-xl border border-hairline bg-canvas/50 p-4 space-y-3">
+            <div className="rounded-3xl border border-hairline bg-canvas/50 p-4 space-y-3">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div className="flex-1 space-y-1.5">
                   <label
@@ -541,7 +541,7 @@ export function GeographyImportPanel({
                       setConfirmChecked(false);
                       setErrorMessage(null);
                     }}
-                    className="min-h-[44px] w-full rounded-xl border border-hairline bg-surface px-3 text-sm text-ink"
+                    className="min-h-[44px] w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 text-sm text-ink"
                   >
                     {loadingCatalog && !grid3Catalog ? (
                       <option value="KW">Loading live Nigerian states from GRID3 v4.0...</option>
@@ -695,7 +695,7 @@ export function GeographyImportPanel({
                     </p>
                   </div>
                 </div>
-                <label className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-hairline bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-canvas">
+                <label className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3.5 py-2 text-xs font-semibold text-ink hover:bg-canvas">
                   <Upload className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Select file</span>
                   <input
@@ -733,7 +733,7 @@ export function GeographyImportPanel({
 
         {/* Validation Preview Summary (shared by Direct GRID3 and Manual GeoJSON) */}
         {preview && !commitSummary && (
-          <div className="space-y-4 rounded-xl border border-hairline bg-canvas/50 p-4">
+          <div className="space-y-4 rounded-3xl border border-hairline bg-canvas/50 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 {preview.valid ? (

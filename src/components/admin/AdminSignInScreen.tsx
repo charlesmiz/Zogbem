@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { ArrowRight, Eye, EyeOff, Lock, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, Lock, Mail, ShieldCheck } from 'lucide-react';
 import { BRAND_CONFIG } from '@/config/brand';
 import { BrandWordmark } from '@/components/ui/BrandWordmark';
 import { Button } from '@/components/ui/Button';
@@ -39,7 +39,8 @@ export function AdminSignInScreen({
   return (
     <div className="min-h-screen bg-canvas lg:grid lg:grid-cols-2">
       {/* Left Navy Brand & Operations Hero */}
-      <section className="flex flex-col justify-between bg-brand-navy px-6 py-8 text-white sm:px-10 lg:px-14 lg:py-12">
+      <section className="relative flex flex-col justify-between overflow-hidden zog-pattern bg-brand-navy px-6 py-8 pt-11 text-white sm:px-10 lg:px-14 lg:py-12 lg:pt-14">
+        <div className="zog-kente absolute inset-x-0 top-0" aria-hidden="true" />
         <div className="flex items-center justify-between gap-4">
           <BrandWordmark href="/admin" inverted />
           <span className="text-xs font-semibold tracking-wider text-brand-amber uppercase">
@@ -51,7 +52,7 @@ export function AdminSignInScreen({
           <p className="text-xs font-semibold tracking-wider text-brand-amber uppercase">
             {BRAND_CONFIG.pilotArea.city} Okada Operations Governance
           </p>
-          <h1 className="mt-3 text-2xl font-bold tracking-tight text-balance sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-black tracking-tight text-balance sm:text-5xl">
             Verified operations control for ZOGBEM.
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-white/80 sm:text-base">
@@ -70,6 +71,14 @@ export function AdminSignInScreen({
           </ul>
         </div>
 
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/landmarks/emir-palace.webp"
+          alt=""
+          aria-hidden="true"
+          className="my-8 hidden h-44 w-full max-w-lg rounded-3xl object-cover lg:block"
+        />
+
         <p className="text-xs text-white/60">
           Authorized ZOGBEM administrators only · Isolated from customer and rider portals
         </p>
@@ -82,6 +91,7 @@ export function AdminSignInScreen({
             kicker="Restricted Access"
             title="Administrator Sign In"
             description="Sign in with your verified administrator email and password."
+            className="zog-auth-card p-5 sm:p-8"
           >
             {!dbConfigured && (
               <div className="mb-4">
@@ -103,6 +113,7 @@ export function AdminSignInScreen({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@zogbem.example"
+                leftSlot={<Mail className="h-4.5 w-4.5" aria-hidden="true" />}
               />
 
               <FormField
@@ -115,6 +126,7 @@ export function AdminSignInScreen({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter administrator password"
+                leftSlot={<Lock className="h-4.5 w-4.5" aria-hidden="true" />}
                 rightSlot={
                   <button
                     type="button"

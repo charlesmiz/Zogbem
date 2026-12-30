@@ -154,7 +154,7 @@ export function RiderTripOperations({
           }}
           placeholder="e.g. Customer unreachable at pickup"
           maxLength={240}
-          className="min-h-[42px] w-full rounded-xl border border-hairline bg-surface px-3 text-sm text-ink"
+          className="min-h-[42px] w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 text-sm text-ink"
         />
         {cancelReasonError && (
           <p className="text-xs font-medium text-status-danger">{cancelReasonError}</p>
@@ -204,15 +204,15 @@ export function RiderTripOperations({
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-hairline bg-canvas/50 p-3.5">
+              <div className="rounded-3xl border border-hairline bg-canvas/50 p-3.5">
                 <p className="text-xs text-ink-muted">Agreed fare</p>
-                <p className="mt-1 text-xl font-bold text-brand-navy tabular-nums">
+                <p className="mt-1 text-xl font-black text-brand-navy tabular-nums">
                   {ride.agreedFareNgn !== null
                     ? formatRiderNaira(ride.agreedFareNgn)
                     : '—'}
                 </p>
               </div>
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-hairline bg-canvas/50 p-3.5">
+              <div className="flex items-center justify-between gap-2 rounded-3xl border border-hairline bg-canvas/50 p-3.5">
                 <div className="min-w-0">
                   <p className="text-xs text-ink-muted">Matched customer</p>
                   <p className="mt-1 truncate text-sm font-bold text-ink">
@@ -315,10 +315,10 @@ export function RiderTripOperations({
                 )}
             </div>
 
-            <div className="flex items-center justify-between rounded-xl border border-hairline bg-canvas/50 p-4">
+            <div className="flex items-center justify-between rounded-3xl border border-hairline bg-canvas/50 p-4">
               <div>
                 <p className="text-xs text-ink-muted">Confirmed by both parties</p>
-                <p className="text-xl font-bold text-brand-navy tabular-nums">
+                <p className="text-xl font-black text-brand-navy tabular-nums">
                   {ride.agreedFareNgn !== null
                     ? formatRiderNaira(ride.agreedFareNgn)
                     : '—'}
@@ -408,10 +408,10 @@ export function RiderTripOperations({
               ]}
             />
 
-            <div className="flex items-center justify-between rounded-xl border border-hairline bg-canvas/50 p-4">
+            <div className="flex items-center justify-between rounded-3xl border border-hairline bg-canvas/50 p-4">
               <div>
                 <p className="text-xs text-ink-muted">Agreed fare · Offline cash</p>
-                <p className="mt-0.5 text-2xl font-bold text-brand-navy tabular-nums">
+                <p className="mt-0.5 text-2xl font-black text-brand-navy tabular-nums">
                   {ride.agreedFareNgn !== null
                     ? formatRiderNaira(ride.agreedFareNgn)
                     : '—'}
@@ -457,7 +457,7 @@ export function RiderTripOperations({
               Ordinary cancellation is blocked during an active trip. Confirm completion only upon reaching the agreed destination.
             </NoticeBanner>
 
-            <label className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border border-hairline bg-canvas/40 px-4 py-3 text-sm font-medium text-ink">
+            <label className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-3xl border border-hairline bg-canvas/40 px-4 py-3 text-sm font-medium text-ink">
               <input
                 type="checkbox"
                 checked={reachedDestination}
@@ -508,7 +508,7 @@ export function RiderTripOperations({
                     onChange={(e) =>
                       setReportCategory(e.target.value as TripProblemCategory)
                     }
-                    className="min-h-[42px] w-full rounded-xl border border-hairline bg-surface px-3 text-sm text-ink"
+                    className="min-h-[42px] w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 text-sm text-ink"
                   >
                     {RIDER_PROBLEM_CATEGORIES.map((c) => (
                       <option key={c.value} value={c.value}>
@@ -525,7 +525,7 @@ export function RiderTripOperations({
                       setReportError(null);
                     }}
                     placeholder="Describe the incident (minimum 10 characters)..."
-                    className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 text-sm text-ink"
+                    className="w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 py-2 text-sm text-ink"
                   />
                   {reportError && (
                     <p className="text-xs font-medium text-status-danger">{reportError}</p>
@@ -628,7 +628,7 @@ export function RiderTripOperations({
             </div>
             <div className="flex justify-between gap-4 pt-1">
               <dt className="font-medium text-ink">Final agreed fare</dt>
-              <dd className="text-xl font-bold text-brand-navy tabular-nums">
+              <dd className="text-xl font-black text-brand-navy tabular-nums">
                 {ride.agreedFareNgn !== null
                   ? formatRiderNaira(ride.agreedFareNgn)
                   : '—'}
@@ -641,7 +641,7 @@ export function RiderTripOperations({
           </NoticeBanner>
 
           {!ride.hasSubmittedFeedback && (
-            <div className="space-y-3 rounded-xl border border-hairline bg-canvas/40 p-4">
+            <div className="space-y-3 rounded-3xl border border-hairline bg-canvas/40 p-4">
               <p className="text-sm font-semibold text-ink">
                 Rate this completed trip (optional)
               </p>
@@ -682,7 +682,7 @@ export function RiderTripOperations({
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
                 placeholder="Optional note about pickup clarity or trip experience..."
-                className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 text-sm text-ink"
+                className="w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 py-2 text-sm text-ink"
               />
               <Button
                 variant="accent"

@@ -59,9 +59,9 @@ function createVertexHandleIcon(
   const bg = options.hasGeometryError
     ? '#C93C3C'
     : options.selected
-      ? '#F5A524'
+      ? '#FF6A0D'
       : options.isActiveZone
-        ? '#1E9E5A'
+        ? '#08847B'
         : '#0F2A43';
   const ring = options.selected
     ? '0 0 0 4px rgba(245,165,36,0.35)'
@@ -244,7 +244,7 @@ export function ZoneBoundaryEditorCanvas({
       for (const ring of ward.polygons) {
         if (ring.length < 3) continue;
         const poly = L.polygon(ring, {
-          color: ward.selected ? '#1D4ED8' : '#475569',
+          color: ward.selected ? '#FF6A0D' : '#08847B',
           weight: ward.selected ? 2.5 : 1.5,
           dashArray: ward.selected ? '5 4' : '3 5',
           fillColor: ward.selected ? '#3B82F6' : '#64748B',
@@ -275,10 +275,10 @@ export function ZoneBoundaryEditorCanvas({
     for (const refZone of referenceZones) {
       if (refZone.vertices.length < 3) continue;
       L.polygon(refZone.vertices, {
-        color: refZone.isActive ? '#1E9E5A' : '#B26A00',
+        color: refZone.isActive ? '#08847B' : '#E2540A',
         weight: refZone.isActive ? 2.5 : 2,
         dashArray: refZone.isActive ? undefined : '7 5',
-        fillColor: refZone.isActive ? '#1E9E5A' : '#F5A524',
+        fillColor: refZone.isActive ? '#08847B' : '#FF6A0D',
         fillOpacity: refZone.isActive ? 0.18 : 0.1,
         interactive: false,
       }).addTo(layer);
@@ -297,10 +297,10 @@ export function ZoneBoundaryEditorCanvas({
 
     L.circle(radiusCenter, {
       radius: Math.max(100, Math.min(25000, radiusMeters)),
-      color: '#B26A00',
+      color: '#E2540A',
       weight: 2.5,
       dashArray: '6 5',
-      fillColor: '#F5A524',
+      fillColor: '#FF6A0D',
       fillOpacity: 0.15,
       interactive: false,
     }).addTo(layer);
@@ -331,13 +331,13 @@ export function ZoneBoundaryEditorCanvas({
     const strokeColor = hasGeometryError
       ? '#C93C3C'
       : isActiveZone
-        ? '#1E9E5A'
-        : '#B26A00';
+        ? '#08847B'
+        : '#E2540A';
     const fillColor = hasGeometryError
       ? '#C93C3C'
       : isActiveZone
-        ? '#1E9E5A'
-        : '#F5A524';
+        ? '#08847B'
+        : '#FF6A0D';
     const dashArray = hasGeometryError
       ? '6 6'
       : isActiveZone
@@ -471,7 +471,7 @@ export function ZoneBoundaryEditorCanvas({
     <div
       ref={containerRef}
       aria-label="Interactive service zone boundary polygon map"
-      className={`w-full overflow-hidden rounded-xl border border-hairline bg-canvas ${heightClass}`}
+      className={`w-full overflow-hidden rounded-3xl border border-hairline bg-canvas ${heightClass}`}
     />
   );
 }

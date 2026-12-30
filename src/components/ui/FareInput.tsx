@@ -46,7 +46,7 @@ export function FareInput({
       </div>
 
       <div
-        className={`flex min-h-[56px] items-center rounded-xl border bg-surface px-4 transition-colors focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-brand-amber ${
+        className={`flex min-h-[56px] items-center rounded-full border-2 bg-surface px-4 transition-colors focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-brand-amber ${
           error
             ? 'border-status-danger'
             : 'border-hairline focus-within:border-brand-navy'

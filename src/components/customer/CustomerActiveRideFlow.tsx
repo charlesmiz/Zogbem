@@ -188,7 +188,7 @@ export function CustomerActiveRideFlow({
           }}
           placeholder="e.g. Change of plans, wait time too long"
           maxLength={240}
-          className="min-h-[42px] w-full rounded-xl border border-hairline bg-surface px-3 text-sm text-ink placeholder:text-ink-muted/70 focus:border-brand-navy focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-amber"
+          className="min-h-[42px] w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 text-sm text-ink placeholder:text-ink-muted/70 focus:border-brand-navy focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-amber"
         />
         {cancelReasonError && (
           <p className="text-xs font-medium text-status-danger">{cancelReasonError}</p>
@@ -239,7 +239,7 @@ export function CustomerActiveRideFlow({
             <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-brand-amber bg-status-warning-soft text-brand-navy">
               <Clock className="h-7 w-7" aria-hidden="true" />
             </div>
-            <h2 className="mt-4 text-lg font-bold text-ink">
+            <h2 className="mt-4 text-lg font-black text-ink">
               Waiting for rider response
             </h2>
             <p className="mt-1.5 max-w-md text-sm leading-relaxed text-ink-muted">
@@ -248,7 +248,7 @@ export function CustomerActiveRideFlow({
           </div>
 
           <div className="mt-4 grid grid-cols-3 gap-2.5 text-center">
-            <div className="rounded-xl border border-hairline bg-canvas/50 p-3">
+            <div className="rounded-3xl border border-hairline bg-canvas/50 p-3">
               <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
                 Search radius
               </p>
@@ -256,7 +256,7 @@ export function CustomerActiveRideFlow({
                 {radiusKm} km
               </p>
             </div>
-            <div className="rounded-xl border border-hairline bg-canvas/50 p-3">
+            <div className="rounded-3xl border border-hairline bg-canvas/50 p-3">
               <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
                 Riders notified
               </p>
@@ -264,7 +264,7 @@ export function CustomerActiveRideFlow({
                 {notifiedCount}
               </p>
             </div>
-            <div className="rounded-xl border border-hairline bg-canvas/50 p-3">
+            <div className="rounded-3xl border border-hairline bg-canvas/50 p-3">
               <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
                 Your offer
               </p>
@@ -274,7 +274,7 @@ export function CustomerActiveRideFlow({
             </div>
           </div>
 
-          <dl className="mt-4 space-y-2.5 rounded-xl border border-hairline bg-canvas/40 p-4 text-sm">
+          <dl className="mt-4 space-y-2.5 rounded-3xl border border-hairline bg-canvas/40 p-4 text-sm">
             <div className="flex justify-between gap-4">
               <dt className="text-ink-muted">Pickup area</dt>
               <dd className="text-right font-medium text-ink">{pickupDisplay}</dd>
@@ -315,7 +315,7 @@ export function CustomerActiveRideFlow({
   if (stage === 'C07') {
     return (
       <div className="mx-auto max-w-2xl space-y-5">
-        <section className="rounded-2xl bg-brand-navy p-5 text-white sm:p-6">
+        <section className="zog-pattern zog-hero-shadow rounded-[2rem] bg-brand-teal-deep p-5 text-white sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-[11px] font-semibold tracking-wider text-brand-amber uppercase">
               Rider Counteroffer · 1× Final Round
@@ -324,7 +324,7 @@ export function CustomerActiveRideFlow({
               {pendingOffers.length} pending {pendingOffers.length === 1 ? 'offer' : 'offers'}
             </StatusTag>
           </div>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-balance">
+          <h1 className="mt-2 text-2xl font-black tracking-tight text-balance">
             A rider suggested a different fare.
           </h1>
           <p className="mt-1.5 text-sm text-white/80">
@@ -344,12 +344,12 @@ export function CustomerActiveRideFlow({
         )}
 
         <SurfaceCard kicker="Route & Your Original Proposal" title={`${pickupDisplay} → ${ride.destinationLabel}`}>
-          <div className="flex items-center justify-between rounded-xl border border-hairline bg-canvas/60 p-4">
+          <div className="flex items-center justify-between rounded-3xl border border-hairline bg-canvas/60 p-4">
             <div>
               <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
                 Your original proposal
               </p>
-              <p className="mt-1 text-2xl font-bold text-ink tabular-nums">
+              <p className="mt-1 text-2xl font-black text-ink tabular-nums">
                 {formatNaira(proposedFare)}
               </p>
             </div>
@@ -365,23 +365,23 @@ export function CustomerActiveRideFlow({
             {pendingOffers.map((offer) => (
               <div
                 key={offer.offerId}
-                className="rounded-xl border border-status-warning-border bg-status-warning-soft p-4"
+                className="zog-pattern rounded-[1.75rem] bg-brand-orange p-4 text-white shadow-[0_16px_36px_rgba(255,106,13,0.35)]"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="text-[11px] font-semibold tracking-wider text-status-warning uppercase">
+                    <p className="text-[11px] font-semibold tracking-wider text-white/85 uppercase">
                       Counteroffer from {offer.riderFirstName}
                     </p>
-                    <p className="mt-1 text-2xl font-bold text-brand-navy tabular-nums">
+                    <p className="mt-1 text-4xl font-black text-white tabular-nums">
                       {formatNaira(offer.proposedFareNgn)}
                     </p>
                     {offer.bikeSummary && (
-                      <p className="mt-0.5 text-xs text-ink-muted">
+                      <p className="mt-0.5 text-xs text-white/85">
                         Okada · {offer.bikeSummary}
                       </p>
                     )}
                     {offer.note && (
-                      <p className="mt-1.5 text-xs text-ink">
+                      <p className="mt-1.5 text-sm text-white">
                         Note: &ldquo;{offer.note}&rdquo;
                       </p>
                     )}
@@ -446,7 +446,7 @@ export function CustomerActiveRideFlow({
             </span>
             <CheckCircle2 className="h-5 w-5 text-white" aria-hidden="true" />
           </div>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight">
+          <h1 className="mt-2 text-2xl font-black tracking-tight">
             It&apos;s a confirmed okada ride.
           </h1>
           <p className="mt-1.5 text-sm text-white/90">
@@ -480,7 +480,7 @@ export function CustomerActiveRideFlow({
               <span>RIDER</span>
             </div>
 
-            <div className="flex flex-wrap items-baseline justify-between gap-3 rounded-xl border border-hairline bg-canvas/50 p-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-3 rounded-3xl border border-hairline bg-canvas/50 p-4">
               <div>
                 <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
                   Confirmed fare
@@ -489,7 +489,7 @@ export function CustomerActiveRideFlow({
                   Settled offline in cash at trip completion
                 </p>
               </div>
-              <p className="text-3xl font-bold text-brand-navy tabular-nums">
+              <p className="text-3xl font-black text-brand-navy tabular-nums">
                 {ride.agreedFareNgn !== null ? formatNaira(ride.agreedFareNgn) : '—'}
               </p>
             </div>
@@ -610,7 +610,7 @@ export function CustomerActiveRideFlow({
             <div className="flex items-center justify-between gap-4 border-b border-hairline pb-4">
               <div>
                 <p className="text-xs text-ink-muted">Confirmed fare</p>
-                <p className="text-xl font-bold text-brand-navy tabular-nums">
+                <p className="text-xl font-black text-brand-navy tabular-nums">
                   {ride.agreedFareNgn !== null ? formatNaira(ride.agreedFareNgn) : '—'}
                 </p>
               </div>
@@ -618,7 +618,7 @@ export function CustomerActiveRideFlow({
             </div>
 
             {ride.matchedRider && (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-hairline bg-canvas/50 p-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-hairline bg-canvas/50 p-3.5">
                 <div>
                   <p className="text-sm font-semibold text-ink">
                     {ride.matchedRider.firstName}
@@ -707,7 +707,7 @@ export function CustomerActiveRideFlow({
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-hairline p-4">
               <div>
                 <p className="text-xs text-ink-muted">Agreed fare (locked)</p>
-                <p className="text-xl font-bold text-brand-navy tabular-nums">
+                <p className="text-xl font-black text-brand-navy tabular-nums">
                   {ride.agreedFareNgn !== null ? formatNaira(ride.agreedFareNgn) : '—'}
                 </p>
               </div>
@@ -797,10 +797,10 @@ export function CustomerActiveRideFlow({
               ]}
             />
 
-            <div className="flex items-center justify-between rounded-xl border border-hairline bg-canvas/50 p-4">
+            <div className="flex items-center justify-between rounded-3xl border border-hairline bg-canvas/50 p-4">
               <div>
                 <p className="text-xs text-ink-muted">Agreed fare · Offline cash</p>
-                <p className="mt-0.5 text-2xl font-bold text-brand-navy tabular-nums">
+                <p className="mt-0.5 text-2xl font-black text-brand-navy tabular-nums">
                   {ride.agreedFareNgn !== null ? formatNaira(ride.agreedFareNgn) : '—'}
                 </p>
               </div>
@@ -861,7 +861,7 @@ export function CustomerActiveRideFlow({
                     onChange={(e) =>
                       setReportCategory(e.target.value as TripProblemCategory)
                     }
-                    className="min-h-[42px] w-full rounded-xl border border-hairline bg-surface px-3 text-sm text-ink"
+                    className="min-h-[42px] w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 text-sm text-ink"
                   >
                     {PROBLEM_CATEGORIES.map((c) => (
                       <option key={c.value} value={c.value}>
@@ -878,7 +878,7 @@ export function CustomerActiveRideFlow({
                       setReportError(null);
                     }}
                     placeholder="Describe what happened (minimum 10 characters)..."
-                    className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 text-sm text-ink"
+                    className="w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 py-2 text-sm text-ink"
                   />
                   {reportError && (
                     <p className="text-xs font-medium text-status-danger">{reportError}</p>
@@ -951,7 +951,7 @@ export function CustomerActiveRideFlow({
               )}
               <div className="flex justify-between gap-4 pt-1">
                 <dt className="font-medium text-ink">Final agreed fare</dt>
-                <dd className="text-xl font-bold text-brand-navy tabular-nums">
+                <dd className="text-xl font-black text-brand-navy tabular-nums">
                   {ride.agreedFareNgn !== null ? formatNaira(ride.agreedFareNgn) : '—'}
                 </dd>
               </div>
@@ -1037,7 +1037,7 @@ export function CustomerActiveRideFlow({
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
                 placeholder="Share anything helpful about punctuality, pickup clarity, or ride safety..."
-                className="w-full rounded-xl border border-hairline bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 focus:border-brand-navy focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-amber"
+                className="w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 focus:border-brand-navy focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-amber"
               />
               <p className="text-right text-xs text-ink-muted tabular-nums">
                 {comment.length} / 500
@@ -1090,7 +1090,7 @@ export function CustomerActiveRideFlow({
             {isExpired ? 'Request expired' : 'Request cancelled'}
           </StatusTag>
         </div>
-        <h1 className="mt-3 text-2xl font-bold tracking-tight text-ink">
+        <h1 className="mt-3 text-2xl font-black tracking-tight text-ink">
           {isExpired
             ? 'No rider matched before the request expired.'
             : 'This ride request was cancelled.'}

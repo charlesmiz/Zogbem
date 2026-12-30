@@ -30,17 +30,17 @@ export function StepProgressHeader({
 
   const containerClass =
     tone === 'navy'
-      ? 'bg-brand-navy text-white border-brand-navy'
+      ? 'zog-pattern bg-brand-teal-deep text-white border-brand-teal-deep'
       : tone === 'success'
         ? 'bg-status-success text-white border-status-success'
-        : 'bg-surface text-ink border-hairline';
+         : 'zog-pattern bg-brand-orange text-white border-brand-orange';
 
-  const mutedTextClass = tone === 'light' ? 'text-ink-muted' : 'text-white/80';
-  const trackClass = tone === 'light' ? 'bg-hairline' : 'bg-white/20';
-  const barClass = tone === 'navy' ? 'bg-brand-amber' : tone === 'success' ? 'bg-white' : 'bg-brand-amber';
+  const mutedTextClass = 'text-white/85';
+  const trackClass = 'bg-white/25';
+  const barClass = tone === 'light' ? 'bg-brand-ink' : 'bg-brand-amber';
 
   return (
-    <div className={`rounded-2xl border p-4 sm:p-5 ${containerClass}`}>
+    <div className={`zog-hero-shadow overflow-hidden rounded-[2rem] border p-4 sm:p-5 ${containerClass}`}>
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           {onBack && (

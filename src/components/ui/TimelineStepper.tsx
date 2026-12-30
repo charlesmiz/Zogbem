@@ -73,7 +73,7 @@ export function TimelineStepper({
           step.state === 'complete'
             ? 'bg-status-success text-white border-status-success'
             : step.state === 'current'
-              ? 'bg-brand-amber text-brand-navy border-brand-amber'
+              ? 'bg-brand-amber text-white border-brand-amber ring-4 ring-brand-amber/20'
               : step.state === 'blocked'
                 ? 'bg-status-danger-soft text-status-danger border-status-danger-border'
                 : 'bg-canvas text-ink-muted border-hairline';

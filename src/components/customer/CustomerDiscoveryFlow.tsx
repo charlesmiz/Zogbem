@@ -438,11 +438,11 @@ export function CustomerDiscoveryFlow({
     return (
       <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-start md:gap-6">
         <div className="md:col-span-7">
-          <div className="relative overflow-hidden rounded-2xl border border-hairline bg-surface p-2 sm:p-3">
+          <div className="relative overflow-hidden rounded-[2rem] border border-brand-teal-deep bg-brand-teal-deep p-2 text-white shadow-[0_18px_40px_rgba(8,77,80,0.30)] sm:p-3">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
               <div className="flex min-w-0 items-center gap-2">
                 <Compass className="h-4 w-4 shrink-0 text-brand-navy" aria-hidden="true" />
-                <span className="truncate text-xs font-semibold text-brand-navy">
+                <span className="zog-glass truncate rounded-full px-3 py-1.5 text-xs font-bold text-brand-navy">
                   {hasActiveCoverage
                     ? `Active coverage: ${coverageSummary}`
                     : `${BRAND_CONFIG.pilotArea.city} Service Coverage`}
@@ -459,7 +459,7 @@ export function CustomerDiscoveryFlow({
               </StatusTag>
             </div>
             <PilotMapShell
-              heightClass="h-[300px] sm:h-[380px] lg:h-[520px]"
+              heightClass="h-[46dvh] min-h-[340px] sm:h-[420px] lg:h-[540px]"
               interactivePickup
               activeZones={activeZones}
               pinPosition={draft.pickupCoords}
@@ -506,7 +506,7 @@ export function CustomerDiscoveryFlow({
           </div>
         </div>
 
-        <div className="relative z-10 -mt-6 md:col-span-5 md:mt-0">
+        <div className="relative z-10 -mt-10 px-1 md:col-span-5 md:mt-0 md:px-0">
           <BottomSheet
             footer={
               <Button
@@ -532,7 +532,7 @@ export function CustomerDiscoveryFlow({
                 <p className="text-[11px] font-semibold tracking-wider text-brand-amber uppercase">
                   Okada Only · Offline Cash Settlement
                 </p>
-                <h1 className="mt-1 text-xl font-bold tracking-tight text-ink text-balance sm:text-2xl">
+                <h1 className="mt-1 text-xl font-black tracking-tight text-ink text-balance sm:text-2xl">
                   Where are you heading?
                 </h1>
                 <p className="mt-1 text-sm text-ink-muted">
@@ -548,7 +548,7 @@ export function CustomerDiscoveryFlow({
                 </NoticeBanner>
               )}
 
-              <div className="divide-y divide-hairline overflow-hidden rounded-xl border border-hairline bg-canvas/40">
+              <div className="divide-y divide-hairline overflow-hidden rounded-3xl border border-hairline bg-canvas/40">
                 <button
                   type="button"
                   onClick={() => onStepChange('C02')}
@@ -601,6 +601,21 @@ export function CustomerDiscoveryFlow({
                   <Compass className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Set destination</span>
                 </Button>
+              </div>
+
+
+              <div aria-label="Ilorin landmarks" className="grid grid-cols-4 gap-2">
+                {[
+                  { src: '/images/landmarks/unilorin-gate.webp', label: 'UNILORIN' },
+                  { src: '/images/landmarks/emir-palace.webp', label: "Emir's Palace" },
+                  { src: '/images/landmarks/tipper-garage-bridge.webp', label: 'Tipper Garage' },
+                  { src: '/images/landmarks/okada.webp', label: 'Okada' },
+                ].map((item) => (
+                  <figure key={item.src} className="zog-tile overflow-hidden bg-brand-sand">
+                    <img src={item.src} alt="" className="aspect-square w-full object-cover" loading="lazy" />
+                    <figcaption className="truncate px-1.5 py-1 text-center text-[10px] font-bold text-brand-navy">{item.label}</figcaption>
+                  </figure>
+                ))}
               </div>
 
               {!sessionAuthenticated && (
@@ -712,7 +727,7 @@ export function CustomerDiscoveryFlow({
           <div className="space-y-4 lg:col-span-5">
             <SurfaceCard kicker="Pickup Details" title="Selected pickup location">
               <div className="space-y-4">
-                <div className="rounded-xl border border-hairline bg-canvas/60 p-3.5">
+                <div className="rounded-3xl border border-hairline bg-canvas/60 p-3.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
                       Map pin coordinates
@@ -767,7 +782,7 @@ export function CustomerDiscoveryFlow({
                           routePreview: null,
                         }));
                       }}
-                      className="min-h-[44px] w-full rounded-xl border border-hairline bg-surface px-3.5 text-sm text-ink focus:border-brand-navy focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-amber"
+                      className="min-h-[44px] w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3.5 text-sm text-ink focus:border-brand-navy focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-amber"
                     >
                       <option value="">Use map pin / GPS coordinates</option>
                       {verifiedDestinations.map((lm) => (
@@ -840,8 +855,9 @@ export function CustomerDiscoveryFlow({
             {
               id: 'customer-preview-route',
               coordinates: draft.routePreview.geometry,
-              color: '#0F2A43',
+              color: '#FF6A0D',
               weight: 5,
+              dashArray: '2 10',
               opacity: 0.92,
             },
           ]
@@ -943,7 +959,7 @@ export function CustomerDiscoveryFlow({
           <div className="space-y-4 lg:col-span-5">
             <SurfaceCard kicker="Destination Details" title="Where are you heading?">
               <div className="space-y-4">
-                <div className="rounded-xl border border-hairline bg-canvas/60 p-3.5">
+                <div className="rounded-3xl border border-hairline bg-canvas/60 p-3.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
                       Selected destination
@@ -1157,7 +1173,7 @@ export function CustomerDiscoveryFlow({
                   </div>
                 )}
 
-                <div className="rounded-xl border border-hairline bg-canvas/60 p-3.5">
+                <div className="rounded-3xl border border-hairline bg-canvas/60 p-3.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
                       <Route className="h-3.5 w-3.5 text-brand-navy" aria-hidden="true" />
@@ -1258,8 +1274,9 @@ export function CustomerDiscoveryFlow({
             {
               id: 'c04-road-route',
               coordinates: draft.routePreview.geometry,
-              color: '#0F2A43',
+              color: '#FF6A0D',
               weight: 5,
+              dashArray: '2 10',
               opacity: 0.92,
             },
           ]
@@ -1408,7 +1425,7 @@ export function CustomerDiscoveryFlow({
             </div>
           ) : draft.guidance ? (
             <div className="mt-3 space-y-2">
-              <p className="text-3xl font-bold tracking-tight text-brand-navy tabular-nums">
+              <p className="text-3xl font-black tracking-tight text-brand-navy tabular-nums">
                 {formatNaira(draft.guidance.minFareNgn)} –{' '}
                 {formatNaira(draft.guidance.maxFareNgn)}
               </p>
@@ -1501,7 +1518,7 @@ export function CustomerDiscoveryFlow({
 
       <SurfaceCard>
         <div className="space-y-5">
-          <div className="rounded-xl border border-hairline bg-canvas/60 p-4 text-xs sm:text-sm">
+          <div className="rounded-3xl border border-hairline bg-canvas/60 p-4 text-xs sm:text-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-semibold text-ink">
                 {pickupDisplay || 'Pickup not set'} →{' '}
@@ -1556,7 +1573,7 @@ export function CustomerDiscoveryFlow({
             ].map((item) => (
               <div
                 key={item.num}
-                className="rounded-xl border border-hairline bg-canvas/40 p-3.5"
+                className="rounded-3xl border border-hairline bg-canvas/40 p-3.5"
               >
                 <p className="text-xs font-bold text-brand-amber tabular-nums">
                   {item.num}

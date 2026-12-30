@@ -116,7 +116,7 @@ export function JourneyRoutesPanel({
     routeOverlays.push({
       id: 'segment-a-approach',
       coordinates: approach.geometry,
-      color: '#059669',
+      color: '#FF6A0D',
       weight: rideInProgress ? 4 : 5,
       opacity: rideInProgress ? 0.65 : 0.92,
       dashArray: '8 6',
@@ -203,7 +203,7 @@ export function JourneyRoutesPanel({
         />
 
         {loading && !routes && (
-          <div className="flex items-center gap-2 rounded-xl border border-hairline bg-canvas/50 px-3.5 py-3 text-xs text-ink-muted">
+          <div className="flex items-center gap-2 rounded-3xl border border-hairline bg-canvas/50 px-3.5 py-3 text-xs text-ink-muted">
             <Loader2 className="h-4 w-4 animate-spin text-brand-navy" aria-hidden="true" />
             <span>Calculating road distance and indicative durations...</span>
           </div>
@@ -218,7 +218,7 @@ export function JourneyRoutesPanel({
         {routes && (
           <div className="space-y-3">
             {/* Segment A: Rider dispatch snapshot -> Customer pickup */}
-            <div className="rounded-xl border border-hairline bg-canvas/50 p-3.5">
+            <div className="rounded-3xl border border-hairline bg-canvas/50 p-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-status-success text-[11px] font-bold text-white">
@@ -264,7 +264,7 @@ export function JourneyRoutesPanel({
             </div>
 
             {/* Segment B: Customer pickup -> Customer destination */}
-            <div className="rounded-xl border border-hairline bg-canvas/50 p-3.5">
+            <div className="rounded-3xl border border-hairline bg-canvas/50 p-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-brand-navy text-[11px] font-bold text-white">

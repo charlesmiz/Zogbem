@@ -50,7 +50,7 @@ export function CustomerProfileView({
         <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
           Customer Profile
         </p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">
+        <h1 className="mt-1 text-2xl font-black tracking-tight text-ink">
           Guest session &amp; contact details
         </h1>
         <p className="mt-1 text-sm text-ink-muted">
@@ -253,7 +253,7 @@ export function CustomerHelpView() {
         <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
           Help &amp; Support
         </p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">
+        <h1 className="mt-1 text-2xl font-black tracking-tight text-ink">
           How ZOGBEM works in {BRAND_CONFIG.pilotArea.city}
         </h1>
         <p className="mt-1 text-sm text-ink-muted">

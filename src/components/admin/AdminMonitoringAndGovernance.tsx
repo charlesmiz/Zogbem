@@ -337,7 +337,7 @@ export function AdminRideMonitoringSection({
           <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
             Live Operations · A09
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">
+          <h1 className="mt-1 text-2xl font-black tracking-tight text-ink">
             Ride Monitoring &amp; Rider Supply
           </h1>
           <p className="mt-1 text-sm text-ink-muted">
@@ -438,7 +438,7 @@ export function AdminRideMonitoringSection({
             aria-label="Filter rides by status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="min-h-[40px] rounded-xl border border-hairline bg-surface px-3 text-sm text-ink"
+            className="min-h-[40px] rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 text-sm text-ink"
           >
             <option value="all">All statuses</option>
             <option value="open">Open</option>
@@ -590,7 +590,7 @@ export function AdminRideMonitoringSection({
                   onChange={(e) =>
                     setCloseStatus(e.target.value as 'cancelled' | 'expired')
                   }
-                  className="min-h-[40px] w-full rounded-xl border border-hairline bg-surface px-3 text-sm text-ink"
+                  className="min-h-[40px] w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 text-sm text-ink"
                 >
                   <option value="cancelled">Close as Cancelled</option>
                   <option value="expired">Close as Expired</option>
@@ -600,7 +600,7 @@ export function AdminRideMonitoringSection({
                   value={closeReason}
                   onChange={(e) => setCloseReason(e.target.value)}
                   placeholder="Required written operational reason (min 10 characters)..."
-                  className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 text-sm text-ink"
+                  className="w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 py-2 text-sm text-ink"
                 />
                 <Button
                   variant="outline-danger"
@@ -634,7 +634,7 @@ export function AdminRideMonitoringSection({
       >
         {selectedReport && (
           <div className="space-y-4">
-            <div className="rounded-xl border border-hairline bg-canvas/50 p-3.5 text-sm">
+            <div className="rounded-3xl border border-hairline bg-canvas/50 p-3.5 text-sm">
               <p className="text-xs font-semibold tracking-wider text-ink-muted uppercase">
                 {selectedReport.category.replace('_', ' ')}
               </p>
@@ -655,7 +655,7 @@ export function AdminRideMonitoringSection({
                 onChange={(e) =>
                   setReportStatus(e.target.value as 'reviewing' | 'resolved')
                 }
-                className="min-h-[42px] w-full rounded-xl border border-hairline bg-surface px-3 text-sm text-ink"
+                className="min-h-[42px] w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 text-sm text-ink"
               >
                 <option value="reviewing">Reviewing</option>
                 <option value="resolved">Resolved</option>
@@ -674,7 +674,7 @@ export function AdminRideMonitoringSection({
                 value={reportNotes}
                 onChange={(e) => setReportNotes(e.target.value)}
                 placeholder="Document follow-up steps or resolution..."
-                className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 text-sm text-ink"
+                className="w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 py-2 text-sm text-ink"
               />
             </div>
             <Button
@@ -716,7 +716,7 @@ export function AdminSettingsSection({ onNavigate }: AdminSettingsSectionProps) 
         <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
           Governance &amp; Configuration
         </p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">
+        <h1 className="mt-1 text-2xl font-black tracking-tight text-ink">
           Application Settings
         </h1>
         <p className="mt-1 text-sm text-ink-muted">
@@ -944,7 +944,7 @@ export function AdminAuditActivitySection({
           <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
             Immutable Governance Trail ({totalCount} total)
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">
+          <h1 className="mt-1 text-2xl font-black tracking-tight text-ink">
             Audit Activity
           </h1>
           <p className="mt-1 text-sm text-ink-muted">
@@ -1023,7 +1023,7 @@ export function AdminAuditActivitySection({
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               <span>Immutable audit snapshot</span>
             </div>
-            <dl className="space-y-2 rounded-xl border border-hairline bg-canvas/50 p-3.5 text-xs">
+            <dl className="space-y-2 rounded-3xl border border-hairline bg-canvas/50 p-3.5 text-xs">
               <div className="flex justify-between gap-4">
                 <dt className="text-ink-muted">Administrator</dt>
                 <dd className="font-semibold text-ink">{selected.adminLabel}</dd>
@@ -1050,7 +1050,7 @@ export function AdminAuditActivitySection({
               )}
             </dl>
             <div className="grid grid-cols-1 gap-3">
-              <div className="rounded-xl border border-hairline bg-canvas/60 p-3.5">
+              <div className="rounded-3xl border border-hairline bg-canvas/60 p-3.5">
                 <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
                   Previous state
                 </p>

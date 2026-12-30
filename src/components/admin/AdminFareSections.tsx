@@ -290,7 +290,7 @@ export function AdminRouteFaresSection({
           <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
             Indicative Fare Guidance ({routeFares.length || routePricesCount} configured)
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">
+          <h1 className="mt-1 text-2xl font-black tracking-tight text-ink">
             Directional Route Fares
           </h1>
           <p className="mt-1 text-sm text-ink-muted">
@@ -360,7 +360,7 @@ export function AdminRouteFaresSection({
       >
         <form onSubmit={handleSave} className="space-y-4">
           {editing ? (
-            <div className="rounded-xl border border-hairline bg-canvas/60 p-3.5 text-sm font-semibold text-ink">
+            <div className="rounded-3xl border border-hairline bg-canvas/60 p-3.5 text-sm font-semibold text-ink">
               {editing.originLandmarkName} → {editing.destinationLandmarkName}
             </div>
           ) : (
@@ -377,7 +377,7 @@ export function AdminRouteFaresSection({
                   required
                   value={originId}
                   onChange={(e) => setOriginId(e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-hairline bg-surface px-3 text-sm text-ink"
+                  className="min-h-[44px] w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 text-sm text-ink"
                 >
                   <option value="">Select origin landmark</option>
                   {landmarks.map((l) => (
@@ -399,7 +399,7 @@ export function AdminRouteFaresSection({
                   required
                   value={destinationId}
                   onChange={(e) => setDestinationId(e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-hairline bg-surface px-3 text-sm text-ink"
+                  className="min-h-[44px] w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 text-sm text-ink"
                 >
                   <option value="">Select destination landmark</option>
                   {landmarks.map((l) => (
@@ -724,7 +724,7 @@ export function AdminZoneFaresSection({
           <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
             Fallback Zone Pricing ({zoneFares.length || zonePricesCount} configured)
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">
+          <h1 className="mt-1 text-2xl font-black tracking-tight text-ink">
             Zone-Based Fares
           </h1>
           <p className="mt-1 text-sm text-ink-muted">
@@ -794,7 +794,7 @@ export function AdminZoneFaresSection({
       >
         <form onSubmit={handleSave} className="space-y-4">
           {editing ? (
-            <div className="rounded-xl border border-hairline bg-canvas/60 p-3.5 text-sm font-semibold text-ink">
+            <div className="rounded-3xl border border-hairline bg-canvas/60 p-3.5 text-sm font-semibold text-ink">
               {editing.originZoneName} → {editing.destinationZoneName}
             </div>
           ) : (
@@ -811,7 +811,7 @@ export function AdminZoneFaresSection({
                   required
                   value={originZoneId}
                   onChange={(e) => setOriginZoneId(e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-hairline bg-surface px-3 text-sm text-ink"
+                  className="min-h-[44px] w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 text-sm text-ink"
                 >
                   <option value="">Select origin zone</option>
                   {zones.map((z) => (
@@ -833,7 +833,7 @@ export function AdminZoneFaresSection({
                   required
                   value={destZoneId}
                   onChange={(e) => setDestZoneId(e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-hairline bg-surface px-3 text-sm text-ink"
+                  className="min-h-[44px] w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 text-sm text-ink"
                 >
                   <option value="">Select destination zone</option>
                   {zones.map((z) => (

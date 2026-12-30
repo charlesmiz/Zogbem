@@ -353,7 +353,7 @@ export function AdminShell({ initialState }: AdminShellProps) {
                 className={`flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl px-3 text-left text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-amber ${
                   inverted
                     ? active
-                      ? 'bg-white/15 text-white font-semibold'
+                      ? 'bg-brand-amber text-white font-extrabold shadow-[0_8px_20px_rgba(255,106,13,0.35)]'
                       : 'text-white/75 hover:bg-white/10 hover:text-white'
                     : active
                       ? 'bg-brand-navy text-white font-semibold'
@@ -388,7 +388,7 @@ export function AdminShell({ initialState }: AdminShellProps) {
   return (
     <div className="min-h-screen bg-canvas lg:flex">
       {/* Desktop Fixed 256px Navy Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-hairline bg-brand-navy text-white lg:flex">
+      <aside className="zog-pattern hidden w-64 shrink-0 flex-col bg-brand-navy text-white lg:flex">
         <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
           <BrandWordmark href="/admin" inverted />
         </div>

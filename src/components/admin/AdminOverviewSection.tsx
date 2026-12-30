@@ -120,7 +120,7 @@ export function AdminOverviewSection({
           <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
             {BRAND_CONFIG.pilotArea.city} Pilot Operations
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">
+          <h1 className="mt-1 text-2xl font-black tracking-tight text-ink">
             Administrator Overview
           </h1>
           <p className="mt-1 text-sm text-ink-muted">
@@ -231,35 +231,35 @@ export function AdminOverviewSection({
           >
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-2.5 text-sm">
-                <div className="rounded-xl border border-hairline bg-canvas px-3 py-2.5">
+                <div className="rounded-3xl border border-hairline bg-canvas px-3 py-2.5">
                   <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
                     Pending Review
                   </p>
-                  <p className="mt-1 text-xl font-bold text-ink tabular-nums">
+                  <p className="mt-1 text-xl font-black text-ink tabular-nums">
                     {counts.pendingApplications}
                   </p>
                 </div>
-                <div className="rounded-xl border border-hairline bg-canvas px-3 py-2.5">
+                <div className="rounded-3xl border border-hairline bg-canvas px-3 py-2.5">
                   <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
                     Ready to Approve
                   </p>
-                  <p className="mt-1 text-xl font-bold text-status-success tabular-nums">
+                  <p className="mt-1 text-xl font-black text-status-success tabular-nums">
                     {counts.readyForApproval}
                   </p>
                 </div>
-                <div className="rounded-xl border border-hairline bg-canvas px-3 py-2.5">
+                <div className="rounded-3xl border border-hairline bg-canvas px-3 py-2.5">
                   <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
                     Approved Riders
                   </p>
-                  <p className="mt-1 text-xl font-bold text-ink tabular-nums">
+                  <p className="mt-1 text-xl font-black text-ink tabular-nums">
                     {counts.approvedRiders}
                   </p>
                 </div>
-                <div className="rounded-xl border border-hairline bg-canvas px-3 py-2.5">
+                <div className="rounded-3xl border border-hairline bg-canvas px-3 py-2.5">
                   <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
                     Legacy Review
                   </p>
-                  <p className="mt-1 text-xl font-bold text-status-warning tabular-nums">
+                  <p className="mt-1 text-xl font-black text-status-warning tabular-nums">
                     {counts.legacyReviewRequired}
                   </p>
                 </div>

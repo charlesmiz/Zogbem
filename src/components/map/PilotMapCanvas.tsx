@@ -47,22 +47,22 @@ const MARKER_TONE_STYLES: Record<
   { badgeBg: string; badgeText: string; dotBg: string; dotBorder: string }
 > = {
   navy: {
-    badgeBg: '#0F2A43',
+    badgeBg: '#001231',
     badgeText: '#FFFFFF',
-    dotBg: '#F5A524',
-    dotBorder: '#0F2A43',
+    dotBg: '#24A997',
+    dotBorder: '#001231',
   },
   amber: {
-    badgeBg: '#F5A524',
-    badgeText: '#0F2A43',
-    dotBg: '#0F2A43',
-    dotBorder: '#F5A524',
+    badgeBg: '#FF6A0D',
+    badgeText: '#FFFFFF',
+    dotBg: '#FF6A0D',
+    dotBorder: '#FFF6E9',
   },
   emerald: {
-    badgeBg: '#059669',
+    badgeBg: '#08847B',
     badgeText: '#FFFFFF',
-    dotBg: '#10B981',
-    dotBorder: '#064E3B',
+    dotBg: '#24A997',
+    dotBorder: '#084D50',
   },
 };
 
@@ -77,7 +77,7 @@ function createPinIcon(
     className: 'zogbem-pickup-pin-wrapper',
     html: `
       <div style="display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-100%);pointer-events:${interactive ? 'auto' : 'none'};">
-        <div style="background:${style.badgeBg};color:${style.badgeText};font-size:11px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;box-shadow:0 4px 12px rgba(15,42,67,0.28);margin-bottom:6px;border:1px solid rgba(255,255,255,0.18);">
+        <div style="background:${style.badgeBg};color:${style.badgeText};font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,18,49,0.35);margin-bottom:6px;border:1px solid rgba(255,255,255,0.18);">
           ${safeLabel}
         </div>
         <div style="width:18px;height:18px;border-radius:9999px;background:${style.dotBg};border:3px solid ${style.dotBorder};box-shadow:0 2px 8px rgba(15,42,67,0.35);"></div>
@@ -95,7 +95,7 @@ function createZoneLabelIcon(zoneName: string, accentStroke: string): L.DivIcon 
   return L.divIcon({
     className: 'zogbem-zone-label-wrapper',
     html: `
-      <div style="display:inline-flex;align-items:center;gap:5px;transform:translate(-50%,-50%);pointer-events:none;background:rgba(255,255,255,0.92);color:#0F2A43;font-size:11px;font-weight:600;line-height:1.2;padding:3px 8px;border-radius:9999px;border:1.5px solid ${safeStroke};box-shadow:0 2px 6px rgba(15,42,67,0.16);white-space:nowrap;max-width:210px;overflow:hidden;text-overflow:ellipsis;">
+      <div style="display:inline-flex;align-items:center;gap:5px;transform:translate(-50%,-50%);pointer-events:none;background:rgba(255,255,255,0.92);color:#001231;font-size:11px;font-weight:600;line-height:1.2;padding:3px 8px;border-radius:9999px;border:1.5px solid ${safeStroke};box-shadow:0 2px 6px rgba(15,42,67,0.16);white-space:nowrap;max-width:210px;overflow:hidden;text-overflow:ellipsis;">
         <span style="width:7px;height:7px;border-radius:9999px;background:${safeStroke};flex-shrink:0;"></span>
         <span style="overflow:hidden;text-overflow:ellipsis;">${safeName}</span>
       </div>
@@ -420,7 +420,7 @@ export function PilotMapCanvas({
     <div
       ref={containerRef}
       aria-label={`${BRAND_CONFIG.pilotArea.city} service coverage Leaflet map`}
-      className={`w-full overflow-hidden rounded-xl border border-hairline bg-canvas ${heightClass}`}
+      className={`w-full overflow-hidden rounded-3xl border border-hairline bg-canvas ${heightClass}`}
     />
   );
 }

@@ -8,9 +8,12 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
+  Lock,
+  Mail,
   MailCheck,
   MapPin,
   ShieldCheck,
+  User,
 } from 'lucide-react';
 import { BRAND_CONFIG } from '@/config/brand';
 import { Button } from '@/components/ui/Button';
@@ -365,23 +368,57 @@ export function RiderAuthScreens({
     }
   }
 
+  const authToggle = (active: 'R04' | 'R02') => (
+    <div className="zog-auth-toggle mb-6" role="group" aria-label="Rider account">
+      <button
+        type="button"
+        aria-pressed={active === 'R04'}
+        onClick={() => {
+          setAuthError(null);
+          onSwitchScreen('R04');
+        }}
+      >
+        Sign in
+      </button>
+      <button
+        type="button"
+        aria-pressed={active === 'R02'}
+        onClick={() => {
+          setAuthError(null);
+          onSwitchScreen('R02');
+        }}
+      >
+        Apply to ride
+      </button>
+    </div>
+  );
+
   // R04 — Dedicated Rider Sign In (only when unauthenticated)
   if (screen === 'R04' && !isAuthenticatedApplicant) {
     return (
       <div className="mx-auto max-w-5xl">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
-          <section className="flex flex-col justify-between rounded-2xl bg-brand-navy p-6 text-white sm:p-8 lg:col-span-5">
+          <section className="relative flex flex-col justify-between overflow-hidden zog-pattern zog-hero-shadow rounded-[2rem] bg-brand-teal-deep p-6 pt-9 text-white sm:p-8 sm:pt-11 lg:col-span-5">
+            <div className="zog-kente absolute inset-x-0 top-0" aria-hidden="true" />
             <div>
               <p className="text-[11px] font-semibold tracking-wider text-brand-amber uppercase">
                 {BRAND_CONFIG.pilotArea.city} Rider Portal · Okada Only
               </p>
-              <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-balance sm:text-3xl">
+              <h1 className="mt-3 text-3xl font-black tracking-tight text-balance sm:text-4xl">
                 Sign in to your ZOGBEM rider account.
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-white/80">
                 Approved okada riders manage availability, respond to customer fare proposals, and complete confirmed journeys from this portal.
               </p>
             </div>
+
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/landmarks/okada.webp"
+              alt=""
+              aria-hidden="true"
+              className="mt-6 hidden h-44 w-full rounded-3xl object-cover sm:block lg:h-52"
+            />
 
             <div className="mt-6 space-y-3 border-t border-white/15 pt-5 text-xs text-white/80">
               <div className="flex items-start gap-2.5">
@@ -395,13 +432,14 @@ export function RiderAuthScreens({
             </div>
           </section>
 
-          <div className="lg:col-span-7">
+          <div className="relative z-10 -mt-12 px-2 sm:px-4 lg:col-span-7 lg:mt-0 lg:px-0">
             <SurfaceCard
               kicker="Rider Sign In"
               title="Welcome back"
               description="Continue with Google or enter the email address and password for your registered ZOGBEM rider account."
-              className="h-full"
+              className="zog-auth-card h-full p-5 sm:p-8"
             >
+              {authToggle('R04')}
               {!dbConfigured && (
                 <div className="mb-4">
                   <StatusIndicator
@@ -430,6 +468,12 @@ export function RiderAuthScreens({
                     onClick={() => handleGoogleContinue('signin')}
                     disabled={!dbConfigured || busy || oauthSubmitting}
                   >
+                    <span
+                      aria-hidden="true"
+                      className="flex h-6 w-6 items-center justify-center rounded-full bg-canvas text-sm font-black text-brand-navy"
+                    >
+                      G
+                    </span>
                     <span>
                       {oauthSubmitting
                         ? 'Redirecting to Google...'
@@ -460,6 +504,7 @@ export function RiderAuthScreens({
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
                     placeholder="rider@example.com"
+                    leftSlot={<Mail className="h-4.5 w-4.5" aria-hidden="true" />}
                   />
 
                   <div className="space-y-1.5">
@@ -473,6 +518,7 @@ export function RiderAuthScreens({
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
                       placeholder="Enter your password"
+                      leftSlot={<Lock className="h-4.5 w-4.5" aria-hidden="true" />}
                       rightSlot={
                         <button
                           type="button"
@@ -549,11 +595,12 @@ export function RiderAuthScreens({
   if (isAuthenticatedApplicant) {
     return (
       <div className="mx-auto max-w-3xl space-y-5">
-        <section className="rounded-2xl bg-brand-navy p-5 text-white sm:p-6">
+        <section className="relative overflow-hidden zog-pattern zog-hero-shadow rounded-[2rem] bg-brand-teal-deep p-5 pt-8 text-white sm:p-8 sm:pt-11">
+          <div className="zog-kente absolute inset-x-0 top-0" aria-hidden="true" />
           <p className="text-[11px] font-semibold tracking-wider text-brand-amber uppercase">
             Step 2 of 2 · Complete Rider Application
           </p>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-balance sm:text-3xl">
+          <h1 className="mt-3 text-3xl font-black tracking-tight text-balance sm:text-4xl">
             Complete your okada rider details.
           </h1>
           <p className="mt-1.5 text-sm leading-relaxed text-white/80">
@@ -567,7 +614,7 @@ export function RiderAuthScreens({
           description="Your submitted application starts in pending review. Operational access unlocks only after verification and administrator approval."
         >
           <div className="mb-5 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-hairline bg-canvas/70 px-4 py-3 text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-3xl border border-hairline bg-canvas/70 px-4 py-3 text-sm">
               <div className="flex items-center gap-2.5">
                 <MailCheck className="h-4 w-4 shrink-0 text-brand-navy" aria-hidden="true" />
                 <div>
@@ -599,7 +646,7 @@ export function RiderAuthScreens({
             )}
 
             {pilotAreaStatus === 'single' && autoSelectedPilotAreaCode && (
-              <div className="flex items-center gap-2.5 rounded-xl border border-hairline bg-canvas/50 px-4 py-3 text-sm">
+              <div className="flex items-center gap-2.5 rounded-3xl border border-hairline bg-canvas/50 px-4 py-3 text-sm">
                 <MapPin className="h-4 w-4 shrink-0 text-brand-navy" aria-hidden="true" />
                 <span>
                   Active pilot operating area:{' '}
@@ -654,7 +701,7 @@ export function RiderAuthScreens({
                   required
                   value={selectedPilotArea}
                   onChange={(e) => setSelectedPilotArea(e.target.value)}
-                  className="w-full min-h-[44px] rounded-xl border border-hairline bg-surface px-3.5 text-sm text-ink focus:border-brand-navy focus:outline-none"
+                  className="w-full min-h-[44px] rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3.5 text-sm text-ink focus:border-brand-navy focus:outline-none"
                 >
                   <option value="">Select an active operating area</option>
                   {activePilotAreas.map((code) => (
@@ -704,7 +751,7 @@ export function RiderAuthScreens({
               </div>
             </div>
 
-            <div className="space-y-3 rounded-xl border border-hairline bg-canvas/50 p-4">
+            <div className="space-y-3 rounded-3xl border border-hairline bg-canvas/50 p-4">
               <label className="flex min-h-[44px] cursor-pointer items-start gap-3 text-sm text-ink">
                 <input
                   type="checkbox"
@@ -784,11 +831,12 @@ export function RiderAuthScreens({
   // R02 Step 1 — Unauthenticated Public Rider Registration (NO invitation code)
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <section className="rounded-2xl bg-brand-navy p-5 text-white sm:p-6">
+      <section className="relative overflow-hidden zog-pattern zog-hero-shadow rounded-[2rem] bg-brand-teal-deep p-5 pt-8 text-white sm:p-8 sm:pt-11">
+        <div className="zog-kente absolute inset-x-0 top-0" aria-hidden="true" />
         <p className="text-[11px] font-semibold tracking-wider text-brand-amber uppercase">
           Open Rider Application · {BRAND_CONFIG.pilotArea.city} Pilot
         </p>
-        <h1 className="mt-2 text-2xl font-bold tracking-tight text-balance sm:text-3xl">
+        <h1 className="mt-3 text-3xl font-black tracking-tight text-balance sm:text-4xl">
           Apply to ride with ZOGBEM.
         </h1>
         <p className="mt-1.5 text-sm leading-relaxed text-white/80">
@@ -800,7 +848,9 @@ export function RiderAuthScreens({
         kicker="Step 1 of 2 · Verify Account"
         title="Create or verify your rider login"
         description="Use email confirmation or Google sign-in. Phone OTP is not required—your active Nigerian phone number is collected in Step 2 for administrator verification."
+        className="zog-auth-card relative z-10 -mt-12 mx-2 p-5 sm:mx-4 sm:p-8 lg:mx-0"
       >
+        {authToggle('R02')}
         <div className="mb-5 space-y-3">
           {!dbConfigured && (
             <StatusIndicator
@@ -815,7 +865,7 @@ export function RiderAuthScreens({
               No active pilot service area is configured yet. New rider registration is disabled until an administrator activates a service zone.
             </NoticeBanner>
           ) : pilotAreaStatus === 'single' && autoSelectedPilotAreaCode ? (
-            <div className="flex items-center gap-2.5 rounded-xl border border-hairline bg-canvas/50 px-4 py-3 text-sm">
+            <div className="flex items-center gap-2.5 rounded-3xl border border-hairline bg-canvas/50 px-4 py-3 text-sm">
               <MapPin className="h-4 w-4 shrink-0 text-brand-navy" aria-hidden="true" />
               <span>
                 Accepting applications for active pilot area:{' '}
@@ -825,7 +875,7 @@ export function RiderAuthScreens({
               </span>
             </div>
           ) : (
-            <div className="flex items-center gap-2.5 rounded-xl border border-hairline bg-canvas/50 px-4 py-3 text-sm">
+            <div className="flex items-center gap-2.5 rounded-3xl border border-hairline bg-canvas/50 px-4 py-3 text-sm">
               <MapPin className="h-4 w-4 shrink-0 text-brand-navy" aria-hidden="true" />
               <span>
                 {activePilotAreas.length} active pilot operating areas available. You will select your area in Step 2 after verifying your account.
@@ -861,6 +911,12 @@ export function RiderAuthScreens({
                 oauthSubmitting
               }
             >
+              <span
+                aria-hidden="true"
+                className="flex h-6 w-6 items-center justify-center rounded-full bg-canvas text-sm font-black text-brand-navy"
+              >
+                G
+              </span>
               <span>
                 {oauthSubmitting
                   ? 'Redirecting to Google...'
@@ -891,6 +947,7 @@ export function RiderAuthScreens({
               value={signupFullName}
               onChange={(e) => setSignupFullName(e.target.value)}
               placeholder="e.g. Tunde Adebayo"
+              leftSlot={<User className="h-4.5 w-4.5" aria-hidden="true" />}
               disabled={registrationBlockedByPilotArea}
             />
 
@@ -904,6 +961,7 @@ export function RiderAuthScreens({
                 value={signupEmail}
                 onChange={(e) => setSignupEmail(e.target.value)}
                 placeholder="rider@example.com"
+                leftSlot={<Mail className="h-4.5 w-4.5" aria-hidden="true" />}
                 helperText="You must confirm this email before submitting Step 2."
                 disabled={registrationBlockedByPilotArea}
               />
@@ -917,6 +975,7 @@ export function RiderAuthScreens({
                 value={signupPassword}
                 onChange={(e) => setSignupPassword(e.target.value)}
                 placeholder="Minimum 8 characters"
+                leftSlot={<Lock className="h-4.5 w-4.5" aria-hidden="true" />}
                 disabled={registrationBlockedByPilotArea}
                 rightSlot={
                   <button

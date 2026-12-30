@@ -500,7 +500,7 @@ export function RiderReviewDrawer({
                   {formatContactChannelLabel(detail.contactVerificationChannel)}
                 </StatusTag>
               </div>
-              <dl className="divide-y divide-hairline rounded-xl border border-hairline bg-canvas/40 px-4 text-sm">
+              <dl className="divide-y divide-hairline rounded-3xl border border-hairline bg-canvas/40 px-4 text-sm">
                 <div className="flex justify-between gap-4 py-2.5">
                   <dt className="text-ink-muted">Full name</dt>
                   <dd className="text-right font-semibold text-ink">{detail.fullName}</dd>
@@ -537,7 +537,7 @@ export function RiderReviewDrawer({
               <h3 className="text-xs font-semibold tracking-wider text-ink-muted uppercase">
                 Motorcycle information
               </h3>
-              <dl className="divide-y divide-hairline rounded-xl border border-hairline bg-canvas/40 px-4 text-sm">
+              <dl className="divide-y divide-hairline rounded-3xl border border-hairline bg-canvas/40 px-4 text-sm">
                 <div className="flex justify-between gap-4 py-2.5">
                   <dt className="text-ink-muted">Plate number</dt>
                   <dd className="text-right font-mono font-semibold text-ink">
@@ -570,7 +570,7 @@ export function RiderReviewDrawer({
               <h3 className="text-xs font-semibold tracking-wider text-ink-muted uppercase">
                 Application &amp; operational state
               </h3>
-              <dl className="divide-y divide-hairline rounded-xl border border-hairline bg-canvas/40 px-4 text-sm">
+              <dl className="divide-y divide-hairline rounded-3xl border border-hairline bg-canvas/40 px-4 text-sm">
                 <div className="flex justify-between gap-4 py-2.5">
                   <dt className="text-ink-muted">Pilot area</dt>
                   <dd className="text-right font-mono text-xs text-ink">
@@ -690,7 +690,7 @@ export function RiderReviewDrawer({
                   onChange={(e) => setReviewNotes(e.target.value)}
                   disabled={actionBusy}
                   placeholder="Record brief manual check observations (e.g. in-person plate & bike inspection completed at Tanke hub)."
-                  className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-muted/70 focus:border-brand-navy focus:outline-none"
+                  className="w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 py-2 text-sm text-ink placeholder:text-ink-muted/70 focus:border-brand-navy focus:outline-none"
                 />
                 <div className="flex items-center justify-between text-[11px] text-ink-muted">
                   <span>
@@ -702,7 +702,7 @@ export function RiderReviewDrawer({
 
               <div className="space-y-2.5">
                 {/* Step 1: Contact ownership */}
-                <div className="flex items-start justify-between gap-3 rounded-xl border border-hairline bg-surface p-3.5">
+                <div className="flex items-start justify-between gap-3 rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] p-3.5">
                   <div className="flex items-start gap-2.5">
                     {contactVerified ? (
                       <CheckCircle2
@@ -732,7 +732,7 @@ export function RiderReviewDrawer({
                 </div>
 
                 {/* Step 2: Identity manually checked */}
-                <div className="flex flex-col gap-3 rounded-xl border border-hairline bg-surface p-3.5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] p-3.5 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-start gap-2.5">
                     {detail.identityVerifiedAt ? (
                       <CheckCircle2
@@ -779,7 +779,7 @@ export function RiderReviewDrawer({
                 </div>
 
                 {/* Step 3: Motorcycle & operating eligibility manually checked */}
-                <div className="flex flex-col gap-3 rounded-xl border border-hairline bg-surface p-3.5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] p-3.5 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-start gap-2.5">
                     {detail.eligibilityVerifiedAt ? (
                       <CheckCircle2
@@ -826,7 +826,7 @@ export function RiderReviewDrawer({
                 </div>
 
                 {/* Step 4: Full verification completed */}
-                <div className="flex flex-col gap-3 rounded-xl border border-hairline bg-surface p-3.5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] p-3.5 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-start gap-2.5">
                     {detail.verificationStatus === 'verified' ? (
                       <ShieldCheck
@@ -890,7 +890,7 @@ export function RiderReviewDrawer({
               </div>
 
               {detail.history.length === 0 ? (
-                <p className="rounded-xl border border-hairline bg-canvas/40 p-4 text-xs text-ink-muted">
+                <p className="rounded-3xl border border-hairline bg-canvas/40 p-4 text-xs text-ink-muted">
                   No verification history entries recorded yet.
                 </p>
               ) : (
@@ -898,7 +898,7 @@ export function RiderReviewDrawer({
                   {detail.history.map((entry) => (
                     <li
                       key={entry.id}
-                      className="rounded-xl border border-hairline bg-surface p-3.5 text-xs"
+                      className="rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] p-3.5 text-xs"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-semibold text-ink">
@@ -1005,7 +1005,7 @@ export function RiderReviewDrawer({
                   value={reasonInput}
                   onChange={(e) => setReasonInput(e.target.value)}
                   placeholder="Enter a clear factual reason recorded in the immutable audit trail..."
-                  className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-muted/70 focus:border-brand-navy focus:outline-none"
+                  className="w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 py-2 text-sm text-ink placeholder:text-ink-muted/70 focus:border-brand-navy focus:outline-none"
                 />
                 <div className="flex items-center justify-between text-[11px] text-ink-muted">
                   <span>
@@ -1019,7 +1019,7 @@ export function RiderReviewDrawer({
             )}
 
           {confirmConfig?.action === 'approve_rider' && (
-            <div className="flex items-start gap-2.5 rounded-xl border border-hairline bg-canvas/50 p-3 text-xs text-ink-muted">
+            <div className="flex items-start gap-2.5 rounded-3xl border border-hairline bg-canvas/50 p-3 text-xs text-ink-muted">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-brand-navy" aria-hidden="true" />
               <p>
                 Every approval decision is recorded in append-only{' '}

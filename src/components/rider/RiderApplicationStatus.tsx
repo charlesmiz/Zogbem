@@ -203,7 +203,7 @@ export function RiderApplicationStatus({
           <span className="text-xs font-medium text-ink-muted">Okada Rider</span>
         </div>
 
-        <h1 className="mt-3 text-2xl font-bold tracking-tight text-ink">
+        <h1 className="mt-3 text-2xl font-black tracking-tight text-ink">
           {isPending
             ? "We're reviewing your application."
             : isSuspended

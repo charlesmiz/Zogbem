@@ -31,13 +31,13 @@ export function SegmentedToggle<T extends string>({
   const activeClass =
     activeTone === 'success'
       ? 'bg-status-success text-white shadow-xs'
-      : 'bg-brand-navy text-white shadow-xs';
+      : 'bg-brand-teal text-white shadow-xs';
 
   return (
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className={`inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-xl border border-hairline bg-canvas p-1 ${
+      className={`inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-hairline bg-brand-sand p-1 ${
         fullWidth ? 'w-full' : ''
       } ${className}`}
     >
@@ -51,7 +51,7 @@ export function SegmentedToggle<T extends string>({
             aria-selected={active}
             disabled={opt.disabled}
             onClick={() => onChange(opt.value)}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-lg font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-amber disabled:cursor-not-allowed disabled:opacity-50 ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-full font-bold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-amber disabled:cursor-not-allowed disabled:opacity-50 ${
               fullWidth ? 'flex-1' : 'shrink-0'
             } ${
               size === 'sm'

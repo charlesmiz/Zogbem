@@ -52,7 +52,7 @@ export function CustomerRidesHistory({
           <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
             Customer Activity
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">
+          <h1 className="mt-1 text-2xl font-black tracking-tight text-ink">
             Ride history
           </h1>
           <p className="mt-1 text-sm text-ink-muted">

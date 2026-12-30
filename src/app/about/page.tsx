@@ -89,22 +89,22 @@ export default function AboutPage() {
   return (
     <PublicSiteChrome activePage="about">
       {/* Hero Section — Editorial Asymmetric Split */}
-      <section className="border-b border-hairline bg-surface">
+      <section className="zog-pattern bg-brand-orange">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
             <div className="space-y-6 lg:col-span-7">
-              <p className="text-xs font-semibold tracking-widest text-brand-amber uppercase">
+              <p className="inline-flex rounded-full bg-brand-navy px-3.5 py-1.5 text-xs font-extrabold tracking-widest text-brand-cream uppercase">
                 Ilorin, Kwara State · Nigeria Pilot
               </p>
 
               <h1
-                className="font-bold tracking-tight text-brand-navy text-balance"
+                className="font-display font-black tracking-tight text-brand-navy text-balance"
                 style={{ fontSize: 'clamp(2.25rem, 4.2vw, 3.35rem)', lineHeight: 1.08 }}
               >
                 Clear okada ride requests built for Ilorin&rsquo;s streets and landmarks.
               </h1>
 
-              <p className="max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+              <p className="max-w-2xl text-base leading-relaxed font-semibold text-[#3d2a17] sm:text-lg">
                 {BRAND_CONFIG.name} is a hyperlocal motorcycle (okada) ride-request
                 marketplace connecting commuters and administrator-approved riders across
                 active pilot zones in {BRAND_CONFIG.pilotArea.city}. Both sides agree on
@@ -114,7 +114,7 @@ export default function AboutPage() {
               <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
                 <Link
                   href={PUBLIC_ROUTES.customerPortal}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-brand-navy px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-brand-navy px-6 shadow-[0_14px_30px_rgba(0,18,49,0.3)] text-sm font-semibold text-white transition-colors hover:bg-brand-navy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber"
                 >
                   <span>Open Customer Portal</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -131,8 +131,15 @@ export default function AboutPage() {
             </div>
 
             {/* Structured Operating Rules Card */}
-            <aside className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-hairline bg-brand-navy text-white">
+            <aside className="space-y-5 lg:col-span-5">
+              {/* Landmark artwork: public/images/landmarks/okada.webp (see PORT-NOTES.md) */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/landmarks/okada.webp"
+                alt="Illustration of an Ilorin okada rider with a passenger"
+                className="w-full rotate-1 rounded-[2rem] shadow-[0_24px_50px_rgba(0,18,49,0.35)]"
+              />
+              <div className="overflow-hidden rounded-3xl bg-brand-navy text-white shadow-[0_18px_40px_rgba(0,18,49,0.3)]">
                 <div className="border-b border-white/15 px-6 py-4">
                   <p className="text-xs font-semibold tracking-wider text-brand-amber uppercase">
                     Pilot Operating Model
@@ -181,11 +188,12 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      <div className="zog-kente" aria-hidden="true" />
 
       {/* How ZOGBEM Works — Numbered Editorial Progression */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3">
-          <p className="text-xs font-semibold tracking-widest text-brand-amber uppercase">
+          <p className="inline-flex rounded-full bg-brand-navy px-3.5 py-1.5 text-xs font-extrabold tracking-widest text-brand-cream uppercase">
             How It Works
           </p>
           <h2 className="text-2xl font-bold tracking-tight text-brand-navy text-balance sm:text-3xl">
@@ -227,7 +235,7 @@ export default function AboutPage() {
       <section className="border-y border-hairline bg-surface">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-3">
-            <p className="text-xs font-semibold tracking-widest text-brand-amber uppercase">
+            <p className="inline-flex rounded-full bg-brand-navy px-3.5 py-1.5 text-xs font-extrabold tracking-widest text-brand-cream uppercase">
               Two Dedicated Portals
             </p>
             <h2 className="text-2xl font-bold tracking-tight text-brand-navy text-balance sm:text-3xl">
@@ -356,7 +364,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-4">
-            <p className="text-xs font-semibold tracking-widest text-brand-amber uppercase">
+            <p className="inline-flex rounded-full bg-brand-navy px-3.5 py-1.5 text-xs font-extrabold tracking-widest text-brand-cream uppercase">
               Rider Accountability
             </p>
             <h2 className="text-2xl font-bold tracking-tight text-brand-navy text-balance sm:text-3xl">
@@ -407,7 +415,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
             <div className="space-y-4 lg:col-span-7">
-              <p className="text-xs font-semibold tracking-widest text-brand-amber uppercase">
+              <p className="inline-flex rounded-full bg-brand-navy px-3.5 py-1.5 text-xs font-extrabold tracking-widest text-brand-cream uppercase">
                 Pilot Scope &amp; Governance
               </p>
               <h2 className="text-2xl font-bold tracking-tight text-brand-navy text-balance">

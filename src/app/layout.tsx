@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     'Ilorin hyperlocal okada ride-request marketplace — Phase 1 foundation for customers, riders, and administrators.',
   icons: {
     icon: [
-      { url: '/logo.svg', type: 'image/svg+xml' },
+      { url: '/images/logo.png', type: 'image/png' },
       { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
       { url: '/favicon.ico', sizes: 'any' },
     ],
@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     description:
       'Ilorin hyperlocal okada ride-request marketplace — Phase 1 foundation for customers, riders, and administrators.',
     type: 'website',
+    images: [{ url: '/images/og.png', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -45,7 +46,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap"
         />
       </head>
       <body

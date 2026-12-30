@@ -158,12 +158,13 @@ export function RiderResetPasswordForm({
       <main className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
         <div className="mx-auto max-w-5xl">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
-            <section className="flex flex-col justify-between rounded-2xl bg-brand-navy p-6 text-white sm:p-8 lg:col-span-5">
+            <section className="relative flex flex-col justify-between overflow-hidden zog-pattern zog-hero-shadow rounded-[2rem] bg-brand-teal-deep p-6 pt-9 text-white sm:p-8 sm:pt-11 lg:col-span-5">
+              <div className="zog-kente absolute inset-x-0 top-0" aria-hidden="true" />
               <div>
                 <p className="text-[11px] font-semibold tracking-wider text-brand-amber uppercase">
                   {BRAND_CONFIG.pilotArea.city} Rider Portal · Password Update
                 </p>
-                <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-balance sm:text-3xl">
+                <h1 className="mt-2.5 text-2xl font-black tracking-tight text-balance sm:text-3xl">
                   Choose a new rider password.
                 </h1>
                 <p className="mt-3 text-sm leading-relaxed text-white/80">
@@ -193,7 +194,7 @@ export function RiderResetPasswordForm({
               </div>
             </section>
 
-            <div className="lg:col-span-7">
+            <div className="relative z-10 -mt-12 px-2 sm:px-4 lg:col-span-7 lg:mt-0 lg:px-0">
               <SurfaceCard
                 kicker="Reset Password"
                 title={
@@ -210,7 +211,7 @@ export function RiderResetPasswordForm({
                       ? `Enter and confirm a new password (${RIDER_PASSWORD_MIN_LENGTH}–${RIDER_PASSWORD_MAX_LENGTH} characters).`
                       : 'A verified, unexpired password recovery session is required before updating your password.'
                 }
-                className="h-full"
+                className="zog-auth-card h-full p-5 sm:p-8"
               >
                 {successMessage ? (
                   <div className="space-y-5">

@@ -344,7 +344,7 @@ export function AdminLandmarksSection({
           <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
             Pilot Geography
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">
+          <h1 className="mt-1 text-2xl font-black tracking-tight text-ink">
             Landmarks Management
           </h1>
           <p className="mt-1 text-sm text-ink-muted">
@@ -462,7 +462,7 @@ export function AdminLandmarksSection({
               required
               value={zoneId}
               onChange={(e) => setZoneId(e.target.value)}
-              className="min-h-[44px] w-full rounded-xl border border-hairline bg-surface px-3 text-sm text-ink"
+              className="min-h-[44px] w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 text-sm text-ink"
             >
               <option value="">Select service zone</option>
               {zones.map((z) => (
@@ -513,7 +513,7 @@ export function AdminLandmarksSection({
               placeholder="4.54210"
             />
           </div>
-          <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl border border-hairline bg-canvas/40 px-3.5 text-sm font-medium text-ink">
+          <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-3xl border border-hairline bg-canvas/40 px-3.5 text-sm font-medium text-ink">
             <input
               type="checkbox"
               checked={markVerified}
@@ -1249,7 +1249,7 @@ export function AdminZonesSection({
           <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
             Geography Catalogue &amp; Operational Coverage
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">
+          <h1 className="mt-1 text-2xl font-black tracking-tight text-ink">
             Service Zones Management
           </h1>
           <p className="mt-1 text-sm text-ink-muted">
@@ -1397,7 +1397,7 @@ export function AdminZonesSection({
                       void loadCatalogueForSelection({ stateId: nextStateId });
                     }
                   }}
-                  className="mt-1 min-h-[42px] w-full rounded-xl border border-hairline bg-surface px-3 text-sm text-ink"
+                  className="mt-1 min-h-[42px] w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 text-sm text-ink"
                 >
                   <option value="">All imported states ({catalogue.states.length})</option>
                   {catalogue.states.map((s) => (
@@ -1429,7 +1429,7 @@ export function AdminZonesSection({
                       });
                     }
                   }}
-                  className="mt-1 min-h-[42px] w-full rounded-xl border border-hairline bg-surface px-3 text-sm text-ink"
+                  className="mt-1 min-h-[42px] w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3 text-sm text-ink"
                 >
                   <option value="">All LGAs ({lgasInSelectedState.length})</option>
                   {lgasInSelectedState.map((l) => (
@@ -1458,7 +1458,7 @@ export function AdminZonesSection({
                     value={wardSearch}
                     onChange={(e) => setWardSearch(e.target.value)}
                     placeholder="e.g. Akanbi, Ilorin South, KW..."
-                    className="min-h-[42px] w-full rounded-xl border border-hairline bg-surface pl-9 pr-3 text-sm text-ink"
+                    className="min-h-[42px] w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] pl-9 pr-3 text-sm text-ink"
                   />
                 </div>
               </div>
@@ -1473,7 +1473,7 @@ export function AdminZonesSection({
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
               {/* Ward list */}
               <div className="lg:col-span-5">
-                <div className="max-h-72 overflow-y-auto rounded-xl border border-hairline bg-canvas/40 divide-y divide-hairline">
+                <div className="max-h-72 overflow-y-auto rounded-3xl border border-hairline bg-canvas/40 divide-y divide-hairline">
                   {loadingWards ? (
                     <p className="p-4 text-xs text-ink-muted">
                       Loading reference wards for selected area...
@@ -1752,7 +1752,7 @@ export function AdminZonesSection({
 
             {/* Optional Multi-Ward Association Selector */}
             {catalogue.migrationReady && catalogue.wards.length > 0 && (
-              <div className="space-y-2 rounded-xl border border-hairline bg-canvas/50 p-3.5">
+              <div className="space-y-2 rounded-3xl border border-hairline bg-canvas/50 p-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="text-xs font-semibold text-ink">
@@ -2068,7 +2068,7 @@ export function AdminZonesSection({
       >
         {activateTarget && (
           <div className="space-y-2.5">
-            <div className="rounded-xl border border-hairline bg-canvas/70 p-3.5 text-xs text-ink-muted space-y-1">
+            <div className="rounded-3xl border border-hairline bg-canvas/70 p-3.5 text-xs text-ink-muted space-y-1">
               <p>
                 <strong className="text-ink">Zone:</strong> {activateTarget.name} (
                 <span className="font-mono">{activateTarget.code}</span>)

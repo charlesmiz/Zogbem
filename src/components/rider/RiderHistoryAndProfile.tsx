@@ -26,7 +26,7 @@ export function RiderHistoryView({ rides }: RiderHistoryViewProps) {
         <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
           Rider Account
         </p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">
+        <h1 className="mt-1 text-2xl font-black tracking-tight text-ink">
           Ride history
         </h1>
         <p className="mt-1 text-sm text-ink-muted">
@@ -208,7 +208,7 @@ export function RiderProfileView({
         <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
           Account Information
         </p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">
+        <h1 className="mt-1 text-2xl font-black tracking-tight text-ink">
           Your rider profile
         </h1>
         <p className="mt-1 text-sm text-ink-muted">
@@ -242,17 +242,17 @@ export function RiderProfileView({
         action={<Bike className="h-4 w-4 text-ink-muted" aria-hidden="true" />}
       >
         <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-3">
-          <div className="rounded-xl border border-hairline bg-canvas/50 p-3.5">
+          <div className="rounded-3xl border border-hairline bg-canvas/50 p-3.5">
             <dt className="text-xs text-ink-muted">Vehicle category</dt>
             <dd className="mt-1 font-semibold text-ink">Okada only</dd>
           </div>
-          <div className="rounded-xl border border-hairline bg-canvas/50 p-3.5">
+          <div className="rounded-3xl border border-hairline bg-canvas/50 p-3.5">
             <dt className="text-xs text-ink-muted">Plate number</dt>
             <dd className="mt-1 font-mono font-semibold text-ink">
               {plateNumber ?? 'Not assigned'}
             </dd>
           </div>
-          <div className="rounded-xl border border-hairline bg-canvas/50 p-3.5">
+          <div className="rounded-3xl border border-hairline bg-canvas/50 p-3.5">
             <dt className="text-xs text-ink-muted">Model &amp; colour</dt>
             <dd className="mt-1 font-semibold text-ink">
               {bikeModel || bikeColor

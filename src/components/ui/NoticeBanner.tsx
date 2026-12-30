@@ -59,7 +59,7 @@ export function NoticeBanner({
   return (
     <div
       role={tone === 'danger' ? 'alert' : 'status'}
-      className={`rounded-xl border p-3.5 sm:p-4 ${container} ${className}`}
+      className={`rounded-2xl border p-3.5 sm:p-4 ${container} ${className}`}
     >
       <div className="flex items-start gap-3">
         <Icon
