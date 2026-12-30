@@ -17,9 +17,11 @@ import {
 import { BRAND_CONFIG } from '@/config/brand';
 import { PilotMapShell } from '@/components/map/PilotMapShell';
 import type {
+  MapFocusTarget,
   MapMarkerOverlay,
   MapRouteOverlay,
 } from '@/components/map/PilotMapCanvas';
+import { CustomerLocationSearch } from '@/components/customer/CustomerLocationSearch';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { Button } from '@/components/ui/Button';
 import { FareInput } from '@/components/ui/FareInput';
@@ -33,6 +35,14 @@ import {
   formatActiveCoverageSummary,
   getServiceZoneVisualStyle,
 } from '@/lib/marketplace/customer-coverage';
+import {
+  applyDestinationPlaceSelection,
+  applyManualDestinationPin,
+  applyManualPickupPin,
+  applyPickupPlaceSelection,
+  hasConfirmedDestination,
+  type CustomerPlaceSuggestion,
+} from '@/lib/marketplace/place-search';
 import {
   createUnavailableRouteSegment,
   formatRouteDistanceKm,
@@ -92,24 +102,31 @@ export function CustomerDiscoveryFlow({
   const [destinationZoneLabel, setDestinationZoneLabel] = useState<string | null>(null);
   const [routePreviewLoading, setRoutePreviewLoading] = useState(false);
   const [routePreviewRetryCount, setRoutePreviewRetryCount] = useState(0);
+  const [pickupFocusTarget, setPickupFocusTarget] = useState<MapFocusTarget | null>(null);
+  const [destinationFocusTarget, setDestinationFocusTarget] =
+    useState<MapFocusTarget | null>(null);
 
   const selectedPickupLandmark = draft.pickupLandmarkId
     ? verifiedDestinations.find((d) => d.id === draft.pickupLandmarkId) ?? null
     : null;
 
-  const matchedPickupZone = selectedPickupLandmark
-    ? activeZones.find((z) => z.id === selectedPickupLandmark.zoneId) ?? null
-    : findActiveZoneForPickup(draft.pickupCoords, activeZones);
+  const matchedPickupZone = draft.pickupCoords
+    ? findActiveZoneForPickup(draft.pickupCoords, activeZones)
+    : selectedPickupLandmark
+      ? activeZones.find((z) => z.id === selectedPickupLandmark.zoneId) ?? null
+      : null;
 
   const pickupPinOutsideActiveZones =
     hasActiveCoverage &&
-    !selectedPickupLandmark &&
     draft.pickupCoords !== null &&
     matchedPickupZone === null;
 
+  const trimmedPickupPlaceName = (draft.pickupPlaceName ?? '').trim();
+
   const pickupDisplay =
-    draft.pickupNote.trim() ||
+    trimmedPickupPlaceName ||
     selectedPickupLandmark?.name ||
+    draft.pickupNote.trim() ||
     (draft.pickupCoords
       ? matchedPickupZone
         ? `${matchedPickupZone.name} (${draft.pickupCoords[0].toFixed(4)}, ${draft.pickupCoords[1].toFixed(4)})`
@@ -125,12 +142,7 @@ export function CustomerDiscoveryFlow({
         ? activeZones.find((z) => z.id === draft.destinationZoneId) ?? null
         : null;
 
-  const hasDestination = Boolean(
-    draft.destination ||
-      draft.destinationCoords ||
-      draft.destinationZoneId ||
-      trimmedDestinationLabel
-  );
+  const hasDestination = hasConfirmedDestination(draft);
 
   const destinationSummary =
     draft.destination?.name ||
@@ -465,12 +477,7 @@ export function CustomerDiscoveryFlow({
               pinPosition={draft.pickupCoords}
               onPinChange={(coords) => {
                 setGpsError(null);
-                onDraftChange((prev) => ({
-                  ...prev,
-                  pickupCoords: coords,
-                  pickupLandmarkId: null,
-                  routePreview: null,
-                }));
+                onDraftChange((prev) => applyManualPickupPin(prev, coords));
               }}
               showLocateControl
               onLocateError={setGpsError}
@@ -677,26 +684,54 @@ export function CustomerDiscoveryFlow({
         )}
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-7">
+          <div className="space-y-4 lg:col-span-7">
+            <SurfaceCard className="p-4">
+              <CustomerLocationSearch
+                id="customer-pickup-search"
+                label="Search pickup place or landmark"
+                placeholder="Search e.g. UNILORIN Gate, street, or junction..."
+                helperText="Searches verified ZOGBEM landmarks first, then Ilorin addresses. You can also tap or drag the pin on the map."
+                verifiedDestinations={verifiedDestinations}
+                selectedPlaceName={trimmedPickupPlaceName}
+                accentTone="navy"
+                onSelectPlace={(place: CustomerPlaceSuggestion) => {
+                  setGpsError(null);
+                  onDraftChange((prev) =>
+                    applyPickupPlaceSelection(prev, place, verifiedDestinations)
+                  );
+                  if (place.latitude !== null && place.longitude !== null) {
+                    setPickupFocusTarget({
+                      coords: [place.latitude, place.longitude],
+                      zoom: 15,
+                      token: Date.now(),
+                    });
+                  }
+                }}
+                onClearSelection={() => {
+                  onDraftChange((prev) => ({
+                    ...prev,
+                    pickupPlaceName: '',
+                    pickupLandmarkId: null,
+                  }));
+                }}
+              />
+            </SurfaceCard>
+
             <SurfaceCard padded={false} className="overflow-hidden p-3">
               <PilotMapShell
                 heightClass="h-[280px] sm:h-[360px] lg:h-[440px]"
                 interactivePickup
                 activeZones={activeZones}
                 pinPosition={draft.pickupCoords}
+                focusTarget={pickupFocusTarget}
                 onPinChange={(coords) => {
                   setGpsError(null);
-                  onDraftChange((prev) => ({
-                    ...prev,
-                    pickupCoords: coords,
-                    pickupLandmarkId: null,
-                    routePreview: null,
-                  }));
+                  onDraftChange((prev) => applyManualPickupPin(prev, coords));
                 }}
                 pinLabel="Pickup point"
                 showLocateControl
                 onLocateError={setGpsError}
-                caption="Shaded boundaries show currently active ZOGBEM service zones. Tap anywhere on the map to drop your pickup pin, or drag an existing pin to refine."
+                caption="Shaded boundaries show currently active ZOGBEM service zones. Search above, tap anywhere on the map to drop your pickup pin, or drag an existing pin to refine."
               />
               {activeZones.length > 0 && (
                 <div
@@ -740,6 +775,11 @@ export function CustomerDiscoveryFlow({
                       <StatusTag tone="warning">Outside active zones</StatusTag>
                     ) : null}
                   </div>
+                  {trimmedPickupPlaceName && (
+                    <p className="mt-1 text-sm font-semibold text-ink">
+                      {trimmedPickupPlaceName}
+                    </p>
+                  )}
                   <p className="mt-1 font-mono text-sm font-medium text-ink tabular-nums">
                     {draft.pickupCoords
                       ? `${draft.pickupCoords[0].toFixed(5)}, ${draft.pickupCoords[1].toFixed(5)}`
@@ -775,12 +815,25 @@ export function CustomerDiscoveryFlow({
                         onDraftChange((prev) => ({
                           ...prev,
                           pickupLandmarkId: val,
+                          pickupPlaceName: lm ? lm.name : '',
                           pickupCoords:
                             lm && lm.latitude !== undefined && lm.longitude !== undefined
                               ? [lm.latitude, lm.longitude]
                               : prev.pickupCoords,
                           routePreview: null,
+                          guidance: null,
                         }));
+                        if (
+                          lm &&
+                          lm.latitude !== undefined &&
+                          lm.longitude !== undefined
+                        ) {
+                          setPickupFocusTarget({
+                            coords: [lm.latitude, lm.longitude],
+                            zoom: 15,
+                            token: Date.now(),
+                          });
+                        }
                       }}
                       className="min-h-[44px] w-full rounded-3xl border border-hairline bg-surface shadow-[0_10px_28px_rgba(0,18,49,0.07)] px-3.5 text-sm text-ink focus:border-brand-navy focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-amber"
                     >
@@ -901,33 +954,68 @@ export function CustomerDiscoveryFlow({
         )}
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-7">
+          <div className="space-y-4 lg:col-span-7">
+            <SurfaceCard className="p-4">
+              <CustomerLocationSearch
+                id="customer-destination-label"
+                label="Search destination anywhere in Ilorin"
+                placeholder="Search e.g. Challenge, Fate Roundabout, Tipper Garage..."
+                helperText="Select a search result, tap anywhere on the map, or quick-select an active zone below. Destinations outside active zones are allowed."
+                verifiedDestinations={verifiedDestinations}
+                selectedPlaceName={trimmedDestinationLabel}
+                accentTone="amber"
+                onSelectPlace={(place: CustomerPlaceSuggestion) => {
+                  onDraftChange((prev) =>
+                    applyDestinationPlaceSelection(
+                      prev,
+                      place,
+                      verifiedDestinations,
+                      activeZones
+                    )
+                  );
+                  if (place.latitude !== null && place.longitude !== null) {
+                    setDestinationFocusTarget({
+                      coords: [place.latitude, place.longitude],
+                      zoom: 15,
+                      token: Date.now(),
+                    });
+                  }
+                }}
+                onClearSelection={() => {
+                  onDraftChange((prev) => ({
+                    ...prev,
+                    destination: null,
+                    destinationCoords: null,
+                    destinationZoneId: null,
+                    destinationLabel: '',
+                    guidance: null,
+                    routePreview: null,
+                  }));
+                }}
+              />
+            </SurfaceCard>
+
             <SurfaceCard padded={false} className="overflow-hidden p-3">
               <PilotMapShell
                 heightClass="h-[280px] sm:h-[360px] lg:h-[460px]"
                 interactivePickup
                 activeZones={activeZones}
-                fitActiveZones={c03RouteOverlays.length === 0}
+                fitActiveZones={c03RouteOverlays.length === 0 && !draft.destinationCoords}
                 routeOverlays={c03RouteOverlays}
                 extraMarkers={c03ExtraMarkers}
                 fitRoutes={c03RouteOverlays.length > 0}
                 pinPosition={draft.destinationCoords ?? null}
+                focusTarget={destinationFocusTarget}
                 onPinChange={(coords) => {
-                  const zoneForDest = findActiveZoneForPickup(coords, activeZones);
-                  onDraftChange((prev) => ({
-                    ...prev,
-                    destination: null,
-                    destinationCoords: coords,
-                    destinationZoneId: zoneForDest?.id ?? null,
-                    guidance: null,
-                    routePreview: null,
-                  }));
+                  onDraftChange((prev) =>
+                    applyManualDestinationPin(prev, coords, activeZones)
+                  );
                 }}
                 pinLabel="Destination"
                 caption={
                   draft.routePreview?.status === 'ok'
-                    ? 'Solid navy line shows the suggested road route between your actual pickup pin and destination pin. Tap or drag to adjust your destination.'
-                    : 'Tap anywhere on the map to drop your destination pin — inside the same zone, another active zone, or anywhere outside shaded boundaries.'
+                    ? 'Route line shows the suggested road path between your actual pickup pin and destination pin. Tap or drag to adjust your destination.'
+                    : 'Search above or tap anywhere on the map to drop your destination pin — inside the same zone, another active zone, or anywhere outside shaded boundaries.'
                 }
               />
               {activeZones.length > 0 && (
@@ -975,7 +1063,7 @@ export function CustomerDiscoveryFlow({
                     ) : null}
                   </div>
                   <p className="mt-1 text-sm font-medium text-ink">
-                    {destinationSummary || 'Tap the map, choose a zone, or type a place below'}
+                    {destinationSummary || 'Select a search result, tap the map, or choose an active zone'}
                   </p>
                   {draft.destinationCoords && (
                     <p className="mt-0.5 font-mono text-xs text-ink-muted tabular-nums">
@@ -986,37 +1074,29 @@ export function CustomerDiscoveryFlow({
                 </div>
 
                 <FormField
-                  id="customer-destination-label"
-                  label="Destination place or address"
-                  value={draft.destinationLabel ?? ''}
-                  onChange={(e) => {
-                    const nextVal = e.target.value;
+                  id="customer-destination-note"
+                  label="Additional destination instructions (optional)"
+                  value={draft.destinationNote ?? ''}
+                  onChange={(e) =>
                     onDraftChange((prev) => ({
                       ...prev,
-                      destination:
-                        prev.destination && prev.destination.name === nextVal.trim()
-                          ? prev.destination
-                          : null,
-                      destinationLabel: nextVal,
-                      guidance: null,
-                    }));
-                  }}
-                  placeholder="e.g. Fate Roundabout, Main Gate, Beside GTBank"
-                  helperText="Enter any destination inside or outside active service zones. Landmarks are optional."
+                      destinationNote: e.target.value,
+                    }))
+                  }
+                  placeholder="e.g. Peace Hostel, use the second gate beside the security post."
+                  helperText="Optional dropoff details to help your rider recognise the exact gate, building, or junction."
                   maxLength={160}
                   rightSlot={
-                    draft.destinationLabel ? (
+                    draft.destinationNote ? (
                       <button
                         type="button"
                         onClick={() =>
                           onDraftChange((prev) => ({
                             ...prev,
-                            destination: null,
-                            destinationLabel: '',
-                            guidance: null,
+                            destinationNote: '',
                           }))
                         }
-                        aria-label="Clear destination name"
+                        aria-label="Clear destination instructions"
                         className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-ink-muted hover:bg-canvas hover:text-ink"
                       >
                         <X className="h-4 w-4" aria-hidden="true" />
@@ -1050,13 +1130,7 @@ export function CustomerDiscoveryFlow({
                                 ...prev,
                                 destination: null,
                                 destinationZoneId: zone.id,
-                                destinationLabel:
-                                  (prev.destinationLabel ?? '').trim() &&
-                                  !activeZones.some(
-                                    (z) => z.name === (prev.destinationLabel ?? '').trim()
-                                  )
-                                    ? prev.destinationLabel
-                                    : zone.name,
+                                destinationLabel: zone.name,
                                 destinationCoords:
                                   prev.destinationCoords &&
                                   findActiveZoneForPickup(
@@ -1066,7 +1140,15 @@ export function CustomerDiscoveryFlow({
                                     ? prev.destinationCoords
                                     : centerCoords,
                                 guidance: null,
+                                routePreview: null,
                               }));
+                              if (centerCoords) {
+                                setDestinationFocusTarget({
+                                  coords: centerCoords,
+                                  zoom: 14,
+                                  token: Date.now(),
+                                });
+                              }
                             }}
                             className={`flex min-h-[52px] w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left transition-colors ${
                               isSelectedZone
@@ -1132,20 +1214,30 @@ export function CustomerDiscoveryFlow({
                             <button
                               key={dest.id}
                               type="button"
-                              onClick={() =>
+                              onClick={() => {
+                                const lmCoords: [number, number] | null =
+                                  dest.latitude !== undefined &&
+                                  dest.longitude !== undefined
+                                    ? [dest.latitude, dest.longitude]
+                                    : null;
                                 onDraftChange((prev) => ({
                                   ...prev,
                                   destination: dest,
                                   destinationZoneId: dest.zoneId,
                                   destinationLabel: dest.name,
                                   destinationCoords:
-                                    dest.latitude !== undefined &&
-                                    dest.longitude !== undefined
-                                      ? [dest.latitude, dest.longitude]
-                                      : prev.destinationCoords ?? null,
+                                    lmCoords ?? prev.destinationCoords ?? null,
                                   guidance: null,
-                                }))
-                              }
+                                  routePreview: null,
+                                }));
+                                if (lmCoords) {
+                                  setDestinationFocusTarget({
+                                    coords: lmCoords,
+                                    zoom: 15,
+                                    token: Date.now(),
+                                  });
+                                }
+                              }}
                               aria-pressed={selected}
                               className={`flex min-h-[54px] w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left transition-colors ${
                                 selected

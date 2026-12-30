@@ -19,6 +19,7 @@ import {
   CustomerProfileView,
 } from '@/components/customer/CustomerProfileAndHelp';
 import { formatActiveCoverageSummary } from '@/lib/marketplace/customer-coverage';
+import { composePrivatePickupNote } from '@/lib/marketplace/place-search';
 import {
   subscribeToCustomerOffers,
   subscribeToCustomerRideRequests,
@@ -97,6 +98,7 @@ export function CustomerShell({
   const [draft, setDraft] = useState<CustomerRideDraft>({
     pickupCoords: null,
     pickupLandmarkId: null,
+    pickupPlaceName: '',
     pickupNote: '',
     pickupConfirmed: false,
     destination: null,
@@ -454,7 +456,10 @@ export function CustomerShell({
           pickupLatitude: nextDraft.pickupCoords ? nextDraft.pickupCoords[0] : undefined,
           pickupLongitude: nextDraft.pickupCoords ? nextDraft.pickupCoords[1] : undefined,
           pickupLandmarkId: nextDraft.pickupLandmarkId ?? undefined,
-          pickupNote: nextDraft.pickupNote.trim() || undefined,
+          pickupNote: composePrivatePickupNote(
+            nextDraft.pickupPlaceName,
+            nextDraft.pickupNote
+          ),
           dropoffLandmarkId: nextDraft.destination?.id ?? undefined,
           dropoffZoneId:
             nextDraft.destinationZoneId ?? nextDraft.destination?.zoneId ?? undefined,
@@ -748,6 +753,7 @@ export function CustomerShell({
                 setDraft({
                   pickupCoords: null,
                   pickupLandmarkId: null,
+                  pickupPlaceName: '',
                   pickupNote: '',
                   pickupConfirmed: false,
                   destination: null,

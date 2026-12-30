@@ -45,6 +45,7 @@ export async function middleware(request: NextRequest) {
     pathname === '/api/customer/session' ||
     pathname === '/api/customer/catalog' ||
     pathname === '/api/customer/fare-guidance' ||
+    pathname === '/api/customer/places/search' ||
     pathname === '/api/pilot-areas'
   ) {
     return response;

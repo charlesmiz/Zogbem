@@ -41,6 +41,7 @@ export interface CustomerFareGuidanceBand {
 export interface CustomerRideDraft {
   pickupCoords: [number, number] | null;
   pickupLandmarkId?: string | null;
+  pickupPlaceName?: string;
   pickupNote: string;
   pickupConfirmed: boolean;
   destination: CustomerDestinationOption | null;

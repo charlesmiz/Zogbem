@@ -28,6 +28,7 @@ export function PilotMapShell({
   routeOverlays = [],
   extraMarkers = [],
   fitRoutes = true,
+  focusTarget = null,
   showLocateControl = false,
   onLocateError,
 }: PilotMapShellProps) {
@@ -80,6 +81,7 @@ export function PilotMapShell({
             routeOverlays={routeOverlays}
             extraMarkers={extraMarkers}
             fitRoutes={fitRoutes}
+            focusTarget={focusTarget}
           />
         ) : (
           <div

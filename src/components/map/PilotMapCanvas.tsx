@@ -29,6 +29,12 @@ export interface MapMarkerOverlay {
   tone: 'navy' | 'amber' | 'emerald';
 }
 
+export interface MapFocusTarget {
+  coords: [number, number];
+  zoom?: number;
+  token: number;
+}
+
 export interface PilotMapCanvasProps {
   heightClass?: string;
   interactivePickup?: boolean;
@@ -40,6 +46,7 @@ export interface PilotMapCanvasProps {
   routeOverlays?: MapRouteOverlay[];
   extraMarkers?: MapMarkerOverlay[];
   fitRoutes?: boolean;
+  focusTarget?: MapFocusTarget | null;
 }
 
 const MARKER_TONE_STYLES: Record<
@@ -134,6 +141,7 @@ export function PilotMapCanvas({
   routeOverlays = [],
   extraMarkers = [],
   fitRoutes = true,
+  focusTarget = null,
 }: PilotMapCanvasProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -142,6 +150,7 @@ export function PilotMapCanvas({
   const markerRef = useRef<L.Marker | null>(null);
   const lastFittedSignatureRef = useRef<string | null>(null);
   const lastFittedRouteSignatureRef = useRef<string | null>(null);
+  const lastFocusTokenRef = useRef<number | null>(null);
   const onPinChangeRef = useRef(onPinChange);
   onPinChangeRef.current = onPinChange;
 
@@ -415,6 +424,15 @@ export function PilotMapCanvas({
       map.panTo(pinPosition, { animate: true });
     }
   }, [pinPosition, interactivePickup, pinLabel, hasRoutesOrExtraMarkers]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !focusTarget) return;
+    if (lastFocusTokenRef.current === focusTarget.token) return;
+    lastFocusTokenRef.current = focusTarget.token;
+    const targetZoom = Math.max(map.getZoom(), focusTarget.zoom ?? 15);
+    map.setView(focusTarget.coords, targetZoom, { animate: true });
+  }, [focusTarget]);
 
   return (
     <div
