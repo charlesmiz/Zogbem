@@ -1,7 +1,11 @@
 'use client';
 
 import type { RealtimeChannel, SupabaseClient } from '@supabase/supabase-js';
-import { getSupabaseCustomerBrowserClient } from '@/lib/supabase/client';
+import {
+  clearBrowserAuthCookies,
+  getSupabaseCustomerBrowserClient,
+} from '@/lib/supabase/client';
+import { isInvalidRefreshTokenError } from '@/lib/auth/stale-session';
 
 export interface CustomerRealtimeSubscriptionConfig {
   channelName: string;
@@ -79,6 +83,9 @@ export async function subscribeToCustomerRideRequests(params: {
   } = await supabase.auth.getUser();
 
   if (error || !user) {
+    if (isInvalidRefreshTokenError(error)) {
+      clearBrowserAuthCookies('customer');
+    }
     throw new Error('Cannot open customer Realtime channel without an authenticated Supabase session.');
   }
 
@@ -127,6 +134,9 @@ export async function subscribeToCustomerOffers(params: {
   } = await supabase.auth.getUser();
 
   if (error || !user) {
+    if (isInvalidRefreshTokenError(error)) {
+      clearBrowserAuthCookies('customer');
+    }
     throw new Error('Cannot open offers Realtime channel without an authenticated Supabase session.');
   }
 

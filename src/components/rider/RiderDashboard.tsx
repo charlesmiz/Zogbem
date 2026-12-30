@@ -5,7 +5,7 @@ import {
   Bike,
   CheckCircle2,
   Clock,
-  MapPin,
+  Compass,
   Radio,
   RefreshCw,
   ShieldCheck,
@@ -19,12 +19,19 @@ import { SegmentedToggle } from '@/components/ui/SegmentedToggle';
 import { StatusTag } from '@/components/ui/StatusTag';
 import { SurfaceCard } from '@/components/ui/SurfaceCard';
 import { formatRiderNaira } from '@/components/rider/types';
+import {
+  formatActiveCoverageSummary,
+  getServiceZoneVisualStyle,
+  type CustomerActiveServiceZone,
+} from '@/lib/marketplace/customer-coverage';
 import type { RiderPreAgreementRequestView } from '@/lib/marketplace/projections';
 import type { RiderAvailabilityStatus } from '@/types/database';
 
 interface RiderDashboardProps {
   fullName: string | null;
   plateNumber: string | null;
+  dbConfigured?: boolean;
+  activeZones?: CustomerActiveServiceZone[];
   availabilityStatus: RiderAvailabilityStatus;
   freeExpiresAt: string | null;
   locationUpdatedAt: string | null;
@@ -85,6 +92,8 @@ function getLocationFreshness(locationUpdatedAt: string | null): {
 export function RiderDashboard({
   fullName,
   plateNumber,
+  dbConfigured = true,
+  activeZones = [],
   availabilityStatus,
   freeExpiresAt,
   locationUpdatedAt,
@@ -101,6 +110,8 @@ export function RiderDashboard({
   onRefreshQueue,
   onSelectIncomingRequest,
 }: RiderDashboardProps) {
+  const hasActiveCoverage = dbConfigured && activeZones.length > 0;
+  const coverageSummary = formatActiveCoverageSummary(activeZones);
   const remainingFree = formatRemainingMinutes(freeExpiresAt);
   const gpsState = getLocationFreshness(locationUpdatedAt);
 
@@ -352,15 +363,69 @@ export function RiderDashboard({
             />
           </div>
 
-          <SurfaceCard
-            kicker="Pilot Boundary"
-            title={`${BRAND_CONFIG.pilotArea.city} Service Area`}
-            action={<MapPin className="h-4 w-4 text-ink-muted" aria-hidden="true" />}
-          >
+          <SurfaceCard padded={false} className="overflow-hidden p-3">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
+              <div className="flex min-w-0 items-center gap-2">
+                <Compass className="h-4 w-4 shrink-0 text-brand-navy" aria-hidden="true" />
+                <span className="truncate text-xs font-semibold text-brand-navy">
+                  {hasActiveCoverage
+                    ? `Active coverage: ${coverageSummary}`
+                    : `${BRAND_CONFIG.pilotArea.city} Service Coverage`}
+                </span>
+              </div>
+              <StatusTag tone={hasActiveCoverage ? 'success' : 'warning'}>
+                {!dbConfigured
+                  ? 'Setup required'
+                  : hasActiveCoverage
+                    ? activeZones.length === 1
+                      ? '1 active zone'
+                      : `${activeZones.length} active zones`
+                    : 'No active coverage'}
+              </StatusTag>
+            </div>
+
             <PilotMapShell
-              heightClass="h-56"
-              caption="General Ilorin okada pilot viewport. Exact customer pickup points remain masked until fare agreement."
+              heightClass="h-64 sm:h-72"
+              activeZones={activeZones}
+              fitActiveZones
+              caption={
+                hasActiveCoverage
+                  ? 'Shaded boundaries show currently active ZOGBEM service zones. Stay inside an active zone with fresh GPS to receive ride requests. Exact customer pickup points remain masked until fare agreement.'
+                  : 'No active ZOGBEM service zones are currently live on the map.'
+              }
             />
+
+            {activeZones.length > 0 ? (
+              <div
+                aria-label="Active service zones"
+                className="mt-2.5 flex flex-wrap items-center gap-1.5 px-1"
+              >
+                {activeZones.map((zone, index) => {
+                  const style = getServiceZoneVisualStyle(index);
+                  return (
+                    <span
+                      key={zone.id}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-canvas px-2.5 py-1 text-[11px] font-medium text-ink"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="h-2 w-2 shrink-0 rounded-full"
+                        style={{ backgroundColor: style.stroke }}
+                      />
+                      <span>{zone.name}</span>
+                    </span>
+                  );
+                })}
+              </div>
+            ) : (
+              dbConfigured && (
+                <div className="mt-3">
+                  <NoticeBanner tone="warning" title="No active service coverage right now">
+                    There are currently no active ZOGBEM service zones live in the database. Active service boundaries will appear here automatically once an administrator activates a service zone.
+                  </NoticeBanner>
+                </div>
+              )
+            )}
           </SurfaceCard>
         </div>
       </div>

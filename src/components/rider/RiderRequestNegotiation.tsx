@@ -22,10 +22,12 @@ import {
   type RiderActiveRideView,
   type RiderRideStage,
 } from '@/components/rider/types';
+import type { CustomerActiveServiceZone } from '@/lib/marketplace/customer-coverage';
 
 interface RiderRequestNegotiationProps {
   stage: Extract<RiderRideStage, 'R05' | 'R06' | 'R07' | 'R08'>;
   ride: RiderActiveRideView;
+  activeZones?: CustomerActiveServiceZone[];
   busy?: boolean;
   actionError?: string | null;
   onReviewOffer: () => void;
@@ -47,6 +49,7 @@ interface RiderRequestNegotiationProps {
 export function RiderRequestNegotiation({
   stage,
   ride,
+  activeZones = [],
   busy = false,
   actionError = null,
   onReviewOffer,
@@ -109,6 +112,13 @@ export function RiderRequestNegotiation({
           <div className="space-y-4">
             <PilotMapShell
               heightClass="h-48 sm:h-56"
+              activeZones={activeZones}
+              fitActiveZones={
+                ride.dropoffLatitude === null ||
+                ride.dropoffLatitude === undefined ||
+                ride.dropoffLongitude === null ||
+                ride.dropoffLongitude === undefined
+              }
               pinPosition={
                 ride.dropoffLatitude !== null &&
                 ride.dropoffLatitude !== undefined &&
@@ -492,6 +502,7 @@ export function RiderRequestNegotiation({
         }
         pickupLabel={ride.exactPickupNote ?? ride.pickupAreaLabel}
         destinationLabel={ride.destinationLabel}
+        activeZones={activeZones}
       />
 
       <SurfaceCard>

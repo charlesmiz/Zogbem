@@ -1,6 +1,10 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import {
+  clearStaleServerAuthCookies,
+  createSupabaseServerClient,
+} from '@/lib/supabase/server';
+import { isInvalidRefreshTokenError } from '@/lib/auth/stale-session';
 import { verifyMutationOrigin } from '@/lib/auth/csrf';
 import type { ProfileRecord } from '@/types/database';
 
@@ -66,6 +70,10 @@ export async function POST(request: NextRequest) {
     const authError = authResult.error;
 
     if (authError || !authData.user) {
+      if (isSessionVerifyOnly && isInvalidRefreshTokenError(authError)) {
+        await clearStaleServerAuthCookies('default');
+      }
+
       const isUpstreamFetchFailure =
         authError?.name === 'AuthRetryableFetchError' ||
         authError?.status === 0 ||

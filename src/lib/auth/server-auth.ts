@@ -1,7 +1,9 @@
 import {
+  clearStaleServerAuthCookies,
   createSupabaseCustomerServerClient,
   createSupabaseServerClient,
 } from '@/lib/supabase/server';
+import { isInvalidRefreshTokenError } from '@/lib/auth/stale-session';
 import type {
   AccountStatus,
   AppRole,
@@ -73,6 +75,9 @@ export async function getServerAuthContext(): Promise<ServerAuthContext> {
   } = await supabase.auth.getUser();
 
   if (userError || !user) {
+    if (isInvalidRefreshTokenError(userError)) {
+      await clearStaleServerAuthCookies('default');
+    }
     return {
       dbConfigured: true,
       isAuthenticated: false,
@@ -258,6 +263,9 @@ export async function requireCustomerSession(): Promise<
   } = await supabase.auth.getUser();
 
   if (userError || !user) {
+    if (isInvalidRefreshTokenError(userError)) {
+      await clearStaleServerAuthCookies('customer');
+    }
     return {
       ok: false,
       status: 401,

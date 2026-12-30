@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { createSupabaseCustomerServerClient } from '@/lib/supabase/server';
+import { createSupabasePublicServerClient } from '@/lib/supabase/server';
 import {
   isValidCoordinatePair,
   resolveActiveZoneForPoint,
@@ -144,7 +144,7 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const supabase = await createSupabaseCustomerServerClient();
+    const supabase = createSupabasePublicServerClient();
     if (!supabase) {
       return NextResponse.json(
         { error: 'Marketplace service is not configured.' },

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { createSupabasePublicServerClient } from '@/lib/supabase/server';
 import { getActivePilotAreasWithClient } from '@/lib/rider/application';
 
 export const dynamic = 'force-dynamic';
@@ -16,7 +16,7 @@ const NO_STORE_HEADERS = {
  */
 export async function GET() {
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createSupabasePublicServerClient();
     if (!supabase) {
       return NextResponse.json(
         {

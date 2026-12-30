@@ -1,5 +1,8 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import {
+  clearStaleServerAuthCookies,
+  createSupabaseServerClient,
+} from '@/lib/supabase/server';
 import { verifyMutationOrigin } from '@/lib/auth/csrf';
 
 export async function POST(request: NextRequest) {
@@ -12,8 +15,17 @@ export async function POST(request: NextRequest) {
 
   const supabase = await createSupabaseServerClient();
   if (supabase) {
-    await supabase.auth.signOut();
+    try {
+      const { error } = await supabase.auth.signOut();
+      if (error) {
+        await supabase.auth.signOut({ scope: 'local' }).catch(() => undefined);
+      }
+    } catch {
+      // Proceed to clear stale auth cookies locally.
+    }
   }
+
+  await clearStaleServerAuthCookies('default');
 
   return NextResponse.json({ signedOut: true });
 }

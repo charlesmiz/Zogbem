@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Clock, LayoutDashboard, User } from 'lucide-react';
 import { BrandWordmark } from '@/components/ui/BrandWordmark';
 import { BottomNavBar, type BottomNavItem } from '@/components/ui/BottomNavBar';
@@ -33,6 +33,7 @@ import type {
 } from '@/lib/marketplace/projections';
 import { deriveRiderPortalAccessState } from '@/lib/rider/application';
 import { parseRiderAvailabilityFromPayload } from '@/lib/marketplace/rider-availability';
+import type { CustomerActiveServiceZone } from '@/lib/marketplace/customer-coverage';
 import type {
   AccountStatus,
   AppRole,
@@ -79,6 +80,7 @@ export interface RiderInitialState {
 
 interface RiderShellProps {
   initialState: RiderInitialState;
+  initialActiveZones?: CustomerActiveServiceZone[];
   initialActiveMatchedRide?: RiderPostAgreementRideView | null;
   initialIncomingRequests?: RiderPreAgreementRequestView[];
   initialRideHistory?: RiderHistoryItem[];
@@ -205,6 +207,7 @@ function generateIdempotencyKey(prefix: string): string {
 
 export function RiderShell({
   initialState,
+  initialActiveZones = [],
   initialActiveMatchedRide = null,
   initialIncomingRequests = [],
   initialRideHistory = [],
@@ -214,6 +217,9 @@ export function RiderShell({
     initialState.initialApplicationMode ? 'R02' : 'R04'
   );
   const [activeTab, setActiveTab] = useState<RiderTab>('dashboard');
+  const [activeZones, setActiveZones] =
+    useState<CustomerActiveServiceZone[]>(initialActiveZones);
+  const lastCoverageFetchAtRef = useRef<number>(0);
 
   // Availability & GPS live state
   const [availabilityStatus, setAvailabilityStatus] =
@@ -306,6 +312,50 @@ export function RiderShell({
       // Non-fatal
     }
   }, [isApprovedRider, applyAvailabilitySnapshot]);
+
+  const refreshActiveZones = useCallback(
+    async (options?: { force?: boolean }) => {
+      if (!initialState.dbConfigured) return;
+      const now = Date.now();
+      if (!options?.force && now - lastCoverageFetchAtRef.current < 10_000) {
+        return;
+      }
+      lastCoverageFetchAtRef.current = now;
+      try {
+        const res = await fetch('/api/customer/catalog', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data?.zones)) {
+          setActiveZones(data.zones as CustomerActiveServiceZone[]);
+        }
+      } catch {
+        // Non-fatal background refresh
+      }
+    },
+    [initialState.dbConfigured]
+  );
+
+  // Sync live active service zones on mount and tab focus so Rider maps always
+  // match the active database service zones shown on the Customer portal.
+  useEffect(() => {
+    if (!initialState.dbConfigured || !isApprovedRider) return;
+
+    void refreshActiveZones({ force: true });
+
+    const handleVisibilityOrFocus = () => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+        return;
+      }
+      void refreshActiveZones();
+    };
+
+    window.addEventListener('focus', handleVisibilityOrFocus);
+    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
+    return () => {
+      window.removeEventListener('focus', handleVisibilityOrFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
+    };
+  }, [initialState.dbConfigured, isApprovedRider, refreshActiveZones]);
 
   const refreshMarketplace = useCallback(async () => {
     if (!isApprovedRider) return;
@@ -971,6 +1021,7 @@ export function RiderShell({
                   <RiderRequestNegotiation
                     stage={currentRideStage}
                     ride={activeRide}
+                    activeZones={activeZones}
                     busy={rideActionBusy}
                     actionError={rideActionError}
                     onReviewOffer={() => {
@@ -1008,6 +1059,7 @@ export function RiderShell({
                   <RiderTripOperations
                     stage={currentRideStage}
                     ride={activeRide}
+                    activeZones={activeZones}
                     busy={rideActionBusy}
                     actionError={rideActionError}
                     actionSuccess={rideActionSuccess}
@@ -1042,6 +1094,8 @@ export function RiderShell({
                 <RiderDashboard
                   fullName={initialState.fullName}
                   plateNumber={initialState.plateNumber}
+                  dbConfigured={initialState.dbConfigured}
+                  activeZones={activeZones}
                   availabilityStatus={availabilityStatus}
                   freeExpiresAt={freeExpiresAt}
                   locationUpdatedAt={locationUpdatedAt}
@@ -1058,7 +1112,11 @@ export function RiderShell({
                     await pushForegroundLocation(false);
                   }}
                   onRefreshQueue={async () => {
-                    await Promise.all([refreshMarketplace(), refreshAvailability()]);
+                    await Promise.all([
+                      refreshMarketplace(),
+                      refreshAvailability(),
+                      refreshActiveZones({ force: true }),
+                    ]);
                   }}
                   onSelectIncomingRequest={(id) => {
                     setSelectedIncomingId(id);

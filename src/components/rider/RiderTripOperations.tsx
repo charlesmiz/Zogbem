@@ -21,11 +21,13 @@ import {
   type RiderActiveRideView,
   type RiderRideStage,
 } from '@/components/rider/types';
+import type { CustomerActiveServiceZone } from '@/lib/marketplace/customer-coverage';
 import type { TripProblemCategory } from '@/types/database';
 
 interface RiderTripOperationsProps {
   stage: Extract<RiderRideStage, 'R09' | 'R10' | 'R11' | 'R12'>;
   ride: RiderActiveRideView;
+  activeZones?: CustomerActiveServiceZone[];
   busy?: boolean;
   actionError?: string | null;
   actionSuccess?: string | null;
@@ -51,6 +53,7 @@ const RIDER_PROBLEM_CATEGORIES: Array<{ value: TripProblemCategory; label: strin
 export function RiderTripOperations({
   stage,
   ride,
+  activeZones = [],
   busy = false,
   actionError = null,
   actionSuccess = null,
@@ -186,6 +189,7 @@ export function RiderTripOperations({
           dropoffCoords={rideDropoffCoords}
           pickupLabel={ride.exactPickupNote ?? ride.pickupAreaLabel}
           destinationLabel={ride.destinationLabel}
+          activeZones={activeZones}
         />
 
         <SurfaceCard>
@@ -284,6 +288,7 @@ export function RiderTripOperations({
           dropoffCoords={rideDropoffCoords}
           pickupLabel={ride.exactPickupNote ?? ride.pickupAreaLabel}
           destinationLabel={ride.destinationLabel}
+          activeZones={activeZones}
         />
 
         <SurfaceCard>
@@ -387,6 +392,7 @@ export function RiderTripOperations({
           dropoffCoords={rideDropoffCoords}
           pickupLabel={ride.exactPickupNote ?? ride.pickupAreaLabel}
           destinationLabel={ride.destinationLabel}
+          activeZones={activeZones}
           rideInProgress
         />
 

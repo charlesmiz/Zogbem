@@ -1,13 +1,31 @@
 import { createServerClient } from '@supabase/ssr';
-import type { SupabaseClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { cookies, headers } from 'next/headers';
 import {
   CUSTOMER_AUTH_COOKIE_NAME,
   getCanonicalAppOrigin,
   getPublicSupabaseEnv,
 } from '@/config/env';
+import {
+  type AuthCookieScope,
+  buildClearedCookieOptions,
+  getMatchingScopeAuthCookieNames,
+  isCookieDeletion,
+} from '@/lib/auth/stale-session';
 
 export { CUSTOMER_AUTH_COOKIE_NAME };
+
+async function resolveRequestIsHttps(): Promise<boolean> {
+  const headerStore = await headers();
+  const forwardedProto = headerStore.get('x-forwarded-proto')?.split(',')[0]?.trim();
+  const originHeader = headerStore.get('origin') ?? '';
+  const canonicalOrigin = getCanonicalAppOrigin();
+  return (
+    forwardedProto === 'https' ||
+    originHeader.startsWith('https://') ||
+    (canonicalOrigin.ok && canonicalOrigin.origin.startsWith('https://'))
+  );
+}
 
 async function buildSupabaseServerClient(
   cookieName?: string
@@ -17,14 +35,10 @@ async function buildSupabaseServerClient(
     return null;
   }
 
-  const [cookieStore, headerStore] = await Promise.all([cookies(), headers()]);
-  const forwardedProto = headerStore.get('x-forwarded-proto')?.split(',')[0]?.trim();
-  const originHeader = headerStore.get('origin') ?? '';
-  const canonicalOrigin = getCanonicalAppOrigin();
-  const isHttps =
-    forwardedProto === 'https' ||
-    originHeader.startsWith('https://') ||
-    (canonicalOrigin.ok && canonicalOrigin.origin.startsWith('https://'));
+  const [cookieStore, isHttps] = await Promise.all([
+    cookies(),
+    resolveRequestIsHttps(),
+  ]);
 
   return createServerClient(env.url, env.anonKey, {
     cookieOptions: cookieName ? { name: cookieName } : undefined,
@@ -35,6 +49,17 @@ async function buildSupabaseServerClient(
       setAll(cookiesToSet) {
         try {
           cookiesToSet.forEach(({ name, value, options }) => {
+            if (isCookieDeletion(value, options)) {
+              cookieStore.set(
+                name,
+                '',
+                buildClearedCookieOptions(
+                  isHttps,
+                  options as Record<string, unknown> | undefined
+                )
+              );
+              return;
+            }
             cookieStore.set(
               name,
               value,
@@ -49,11 +74,61 @@ async function buildSupabaseServerClient(
           });
         } catch {
           // Called from a Server Component where setting cookies is disallowed;
-          // Next.js middleware refreshes session cookies instead.
+          // Next.js middleware refreshes and purges stale session cookies instead.
         }
       },
     },
   });
+}
+
+/**
+ * Stateless public Supabase client using ONLY the public anon key with zero
+ * cookie persistence or token refresh. Ideal for public RLS-protected reads
+ * (active service zones, verified landmarks, indicative fare guidance) so stale
+ * user cookies never trigger unnecessary auth refresh attempts.
+ */
+export function createSupabasePublicServerClient(): SupabaseClient | null {
+  const env = getPublicSupabaseEnv();
+  if (!env.isConfigured) {
+    return null;
+  }
+
+  return createClient(env.url, env.anonKey, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+    },
+  });
+}
+
+/**
+ * Clears stale or revoked auth-token cookies for the given scope inside a Route
+ * Handler or Server Action. Safely no-ops when called from a Server Component
+ * (where middleware handles cookie deletion on the response).
+ */
+export async function clearStaleServerAuthCookies(
+  scope: AuthCookieScope
+): Promise<void> {
+  try {
+    const [cookieStore, isHttps] = await Promise.all([
+      cookies(),
+      resolveRequestIsHttps(),
+    ]);
+    const matchingNames = getMatchingScopeAuthCookieNames(
+      cookieStore.getAll(),
+      scope
+    );
+    if (matchingNames.length === 0) {
+      return;
+    }
+    const clearedOptions = buildClearedCookieOptions(isHttps);
+    matchingNames.forEach((name) => {
+      cookieStore.set(name, '', clearedOptions);
+    });
+  } catch {
+    // Disallowed inside Server Components; middleware clears stale cookies instead.
+  }
 }
 
 /**

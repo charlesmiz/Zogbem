@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { createSupabasePublicServerClient } from '@/lib/supabase/server';
 import {
   loadCustomerCoverageCatalogWithClient,
   type CustomerCoverageSupabaseClient,
@@ -20,7 +20,7 @@ const NO_STORE_HEADERS = {
  * Uses anon/session Supabase client (RLS enforced; zero service_role).
  */
 export async function GET() {
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicServerClient();
   if (!supabase) {
     return NextResponse.json(
       { error: 'Marketplace catalog service is not configured.' },

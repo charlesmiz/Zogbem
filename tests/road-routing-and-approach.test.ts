@@ -755,13 +755,16 @@ test('13. keeps route preview non-blocking and preserves existing Migration 0016
     'Missing road route preview must never block fare proposal'
   );
 
-  // Ensure no unapproved 0017 migration was created
+  // Verify approved Migration 0016 remains intact and only approved forward migrations follow
   const migrations = fs
     .readdirSync(path.join(ROOT, 'supabase/migrations'))
     .filter((f) => f.endsWith('.sql'))
     .sort();
+  assert.ok(
+    migrations.includes('0016_flexible_destinations_optional_landmarks.sql')
+  );
   assert.equal(
     migrations[migrations.length - 1],
-    '0016_flexible_destinations_optional_landmarks.sql'
+    '0017_fix_marketplace_rpc_column_ambiguity.sql'
   );
 });

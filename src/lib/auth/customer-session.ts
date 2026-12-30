@@ -1,7 +1,11 @@
 import crypto from 'node:crypto';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { z } from 'zod';
-import { createSupabaseCustomerServerClient } from '@/lib/supabase/server';
+import {
+  clearStaleServerAuthCookies,
+  createSupabaseCustomerServerClient,
+} from '@/lib/supabase/server';
+import { isInvalidRefreshTokenError } from '@/lib/auth/stale-session';
 import type { AccountStatus, AppRole } from '@/types/database';
 
 // Strict schema: rejects any client-forged customer_id, user_id, role, or phone_verified keys
@@ -28,6 +32,7 @@ export interface CustomerSessionResult {
   dbConfigured: boolean;
   session: VerifiedCustomerSession | null;
   reused?: boolean;
+  staleSessionCleared?: boolean;
   errorStatus?: number;
   errorCode?: string;
   errorMessage?: string;
@@ -72,7 +77,9 @@ export interface CustomerAuthSupabaseLike {
       data: { user: AuthUserLike | null };
       error: { message?: string; status?: number; code?: string } | null;
     }>;
-    signOut: () => Promise<{ error: { message?: string } | null }>;
+    signOut: (options?: {
+      scope?: 'global' | 'local' | 'others';
+    }) => Promise<{ error: { message?: string } | null }>;
   };
   rpc: (
     fn: string,
@@ -205,7 +212,19 @@ export async function getVerifiedCustomerSessionWithClient(
   } = await supabase.auth.getUser();
 
   if (userError || !user) {
-    return { dbConfigured: true, session: null };
+    const staleRefresh = isInvalidRefreshTokenError(userError);
+    if (staleRefresh) {
+      try {
+        await supabase.auth.signOut({ scope: 'local' });
+      } catch {
+        // Ignore signOut cleanup errors on already-invalid sessions.
+      }
+    }
+    return {
+      dbConfigured: true,
+      session: null,
+      ...(staleRefresh ? { staleSessionCleared: true } : {}),
+    };
   }
 
   const { data: profile } = await supabase
@@ -305,7 +324,17 @@ export async function ensureAnonymousCustomerSessionWithClient(
 ): Promise<CustomerSessionResult> {
   const {
     data: { user: existingUser },
+    error: existingUserError,
   } = await supabase.auth.getUser();
+
+  const staleRefresh = isInvalidRefreshTokenError(existingUserError);
+  if (staleRefresh) {
+    try {
+      await supabase.auth.signOut({ scope: 'local' });
+    } catch {
+      // Ignore cleanup errors and proceed with a fresh anonymous session.
+    }
+  }
 
   let activeUser: AuthUserLike | null = existingUser;
   let reused = false;
@@ -363,6 +392,7 @@ export async function ensureAnonymousCustomerSessionWithClient(
       return {
         dbConfigured: true,
         session: null,
+        ...(staleRefresh ? { staleSessionCleared: true } : {}),
         errorStatus: classified.status,
         errorCode: classified.code,
         errorMessage: classified.message,
@@ -430,9 +460,13 @@ export async function getVerifiedCustomerSession(): Promise<CustomerSessionResul
   if (!supabase) {
     return { dbConfigured: false, session: null };
   }
-  return getVerifiedCustomerSessionWithClient(
+  const result = await getVerifiedCustomerSessionWithClient(
     supabase as unknown as CustomerAuthSupabaseLike
   );
+  if (result.staleSessionCleared) {
+    await clearStaleServerAuthCookies('customer');
+  }
+  return result;
 }
 
 /**
@@ -452,10 +486,14 @@ export async function startOrReuseAnonymousCustomerSession(
         'Authentication service is not configured yet in this environment.',
     };
   }
-  return ensureAnonymousCustomerSessionWithClient(
+  const result = await ensureAnonymousCustomerSessionWithClient(
     supabase as unknown as CustomerAuthSupabaseLike,
     params
   );
+  if (!result.session && result.staleSessionCleared) {
+    await clearStaleServerAuthCookies('customer');
+  }
+  return result;
 }
 
 /**
@@ -466,6 +504,13 @@ export async function signOutCustomerSession(): Promise<boolean> {
   if (!supabase) {
     return false;
   }
-  const { error } = await supabase.auth.signOut();
-  return !error;
+  try {
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      await supabase.auth.signOut({ scope: 'local' }).catch(() => undefined);
+    }
+  } finally {
+    await clearStaleServerAuthCookies('customer');
+  }
+  return true;
 }

@@ -7,16 +7,16 @@
  */
 
 export const LEGAL_PLACEHOLDERS = {
-  operatorName: '[Chukwuma charlesmary]',
-  operatingAddress: '[Efcc old office, Tanke junction,ilorin]',
-  privacyEmail: '[Chukwumacharlesmary8@gmail.com]',
-  supportEmail: '[charlesmary.tech@gmail.com]',
-  supportPhone: '[08133204861]',
-  dataProtectionContact: '[DATA_PROTECTION_CONTACT_NAME_OR_ROLE]',
-  websiteUrl: '[https://zogbem.vercel.app]',
-  effectiveDate: '[Febuary 22, 2027]',
-  lastUpdatedDate: '[December 28, 2026]',
-  governingCourts: '[GOVERNING_JURISDICTION_COURTS_NIGERIA]',
+  operatorName: 'CHUKWUMA CHARLESMARY',
+  operatingAddress: 'EFCC OLD OFFICE, TANKE JUNCTION, ILORIN',
+  privacyEmail: 'CHUKWUMACHARLESMARY8@GMAIL.COM',
+  supportEmail: 'CHARLESMARY.TECH@GMAIL.COM',
+  supportPhone: '08133204861',
+  dataProtectionContact: 'CHUKWUMA CHARLESMARY',
+  websiteUrl: 'https://zogbem.vercel.app',
+  effectiveDate: 'FEBUARY 22, 2027',
+  lastUpdatedDate: 'DECEMBER 28, 2026',
+  governingCourts: 'KWARA STATE HIGH COURT',
 } as const;
 
 export interface LegalPlaceholderDescriptor {

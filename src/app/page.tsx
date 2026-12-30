@@ -1,5 +1,8 @@
 import { getVerifiedCustomerSession } from '@/lib/auth/customer-session';
-import { createSupabaseCustomerServerClient } from '@/lib/supabase/server';
+import {
+  createSupabaseCustomerServerClient,
+  createSupabasePublicServerClient,
+} from '@/lib/supabase/server';
 import {
   loadCustomerCoverageCatalogWithClient,
   type CustomerActiveServiceZone,
@@ -25,18 +28,24 @@ export default async function CustomerHomePage() {
   let initialRideHistory: CustomerRideHistoryItem[] = [];
 
   if (dbConfigured) {
-    const supabase = await createSupabaseCustomerServerClient();
-    if (supabase) {
+    const publicSupabase = createSupabasePublicServerClient();
+    if (publicSupabase) {
       const catalogResult = await loadCustomerCoverageCatalogWithClient(
-        supabase as unknown as CustomerCoverageSupabaseClient
+        publicSupabase as unknown as CustomerCoverageSupabaseClient
       );
       if (catalogResult.ok) {
         initialActiveZones = catalogResult.data.zones;
         initialDestinations = catalogResult.data.destinations;
       }
+    }
 
-      if (session?.customerId) {
-        const bundle = await loadCustomerRidesBundle(supabase, session.customerId);
+    if (session?.customerId) {
+      const customerSupabase = await createSupabaseCustomerServerClient();
+      if (customerSupabase) {
+        const bundle = await loadCustomerRidesBundle(
+          customerSupabase,
+          session.customerId
+        );
         initialActiveRide = bundle.activeRide;
         initialRideHistory = bundle.history;
       }

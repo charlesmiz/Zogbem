@@ -601,3 +601,33 @@ test('12. Landmarks are optional: same-zone, map-pinned, custom, and outside-zon
     /Pickup coordinates do not fall inside the boundary polygon of the specified active pickup zone/
   );
 });
+
+test('11. Rider portal loads and renders the same live database-driven active service-zone map as Customer portal', () => {
+  const riderPage = readSource('src/app/rider/page.tsx');
+  assert.match(riderPage, /loadCustomerCoverageCatalogWithClient/);
+  assert.match(riderPage, /export const revalidate = 0/);
+  assert.match(riderPage, /initialActiveZones=\{initialActiveZones\}/);
+
+  const riderShell = readSource('src/components/shells/RiderShell.tsx');
+  assert.match(riderShell, /initialActiveZones = \[\]/);
+  assert.match(riderShell, /fetch\('\/api\/customer\/catalog', \{ cache: 'no-store' \}\)/);
+  assert.match(riderShell, /<RiderDashboard[\s\S]*activeZones=\{activeZones\}/);
+  assert.match(riderShell, /<RiderRequestNegotiation[\s\S]*activeZones=\{activeZones\}/);
+  assert.match(riderShell, /<RiderTripOperations[\s\S]*activeZones=\{activeZones\}/);
+
+  const riderDashboard = readSource('src/components/rider/RiderDashboard.tsx');
+  assert.match(riderDashboard, /activeZones = \[\]/);
+  assert.match(riderDashboard, /formatActiveCoverageSummary\(activeZones\)/);
+  assert.match(riderDashboard, /getServiceZoneVisualStyle/);
+  assert.match(riderDashboard, /activeZones=\{activeZones\}/);
+  assert.match(riderDashboard, /fitActiveZones/);
+  assert.match(riderDashboard, /No active service coverage right now/);
+  assert.doesNotMatch(riderDashboard, /General Ilorin okada pilot viewport/);
+
+  const riderNeg = readSource('src/components/rider/RiderRequestNegotiation.tsx');
+  assert.match(riderNeg, /activeZones=\{activeZones\}/);
+
+  const riderOps = readSource('src/components/rider/RiderTripOperations.tsx');
+  assert.match(riderOps, /activeZones=\{activeZones\}/);
+});
+
