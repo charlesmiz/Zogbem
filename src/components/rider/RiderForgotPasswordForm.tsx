@@ -86,12 +86,6 @@ export function RiderForgotPasswordForm({
             <span className="shrink-0 whitespace-nowrap font-semibold text-brand-navy">
               Rider Portal
             </span>
-            <Link
-              href="/"
-              className="shrink-0 whitespace-nowrap border-b-2 border-transparent py-1 transition-colors hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-amber"
-            >
-              Customer App
-            </Link>
           </nav>
 
           <div className="shrink-0">

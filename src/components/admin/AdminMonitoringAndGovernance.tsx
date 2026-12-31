@@ -90,22 +90,34 @@ export function AdminRideMonitoringSection({
   const [reportStatus, setReportStatus] = useState<'reviewing' | 'resolved'>('reviewing');
   const [reportNotes, setReportNotes] = useState('');
 
-  const fetchMonitoring = useCallback(async () => {
-    setLoading(true);
-    try {
-      const res = await fetch('/api/admin/monitoring', {
-        credentials: 'same-origin',
-        cache: 'no-store',
-      });
-      const data = await res.json().catch(() => null);
-      if (res.ok && data?.monitoring) {
-        setMonitoring(data.monitoring as AdminMonitoringBundle);
+  const fetchMonitoring = useCallback(
+    async (triggerParentRefresh = true) => {
+      setLoading(true);
+      try {
+        const res = await fetch('/api/admin/monitoring', {
+          credentials: 'same-origin',
+          cache: 'no-store',
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.monitoring) {
+          setMonitoring(data.monitoring as AdminMonitoringBundle);
+        }
+        if (triggerParentRefresh) {
+          onRefresh();
+        }
+      } finally {
+        setLoading(false);
       }
-      onRefresh();
-    } finally {
-      setLoading(false);
+    },
+    [onRefresh]
+  );
+
+  useEffect(() => {
+    if (!initialMonitoring) {
+      void fetchMonitoring(false);
     }
-  }, [onRefresh]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const filtered = monitoring.rides.filter((row) => {
     if (statusFilter !== 'all' && row.status !== statusFilter) return false;

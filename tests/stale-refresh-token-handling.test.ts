@@ -6,6 +6,7 @@ import { CUSTOMER_AUTH_COOKIE_NAME } from '@/config/env';
 import {
   buildClearedCookieOptions,
   getMatchingScopeAuthCookieNames,
+  hasFreshScopeAccessToken,
   isCookieDeletion,
   isCustomerAuthTokenCookieName,
   isDefaultSupabaseAuthTokenCookieName,
@@ -276,3 +277,60 @@ test('Structural invariants: middleware purges stale tokens, browser clients dis
   assert.match(pilotAreasRouteSource, /createSupabasePublicServerClient/);
   assert.match(fareGuidanceRouteSource, /createSupabasePublicServerClient/);
 });
+
+test('hasFreshScopeAccessToken detects fresh single and chunked cookies while failing closed on expiring, malformed, or wrong-scope cookies', () => {
+  const nowMs = 1_750_000_000_000;
+  const nowSec = Math.floor(nowMs / 1000);
+
+  const makeJwt = (expSec: number) => {
+    const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url');
+    const payload = Buffer.from(JSON.stringify({ sub: 'u1', exp: expSec })).toString('base64url');
+    return `${header}.${payload}.sig`;
+  };
+
+  const makeSessionCookie = (expSec: number) =>
+    `base64-${Buffer.from(
+      JSON.stringify({ access_token: makeJwt(expSec), expires_at: expSec })
+    ).toString('base64url')}`;
+
+  // Fresh single cookie (15 min left)
+  const freshVal = makeSessionCookie(nowSec + 900);
+  assert.equal(
+    hasFreshScopeAccessToken([{ name: 'sb-demo-auth-token', value: freshVal }], 'default', 120, nowMs),
+    true
+  );
+  // Wrong scope must fail closed
+  assert.equal(
+    hasFreshScopeAccessToken([{ name: 'sb-demo-auth-token', value: freshVal }], 'customer', 120, nowMs),
+    false
+  );
+
+  // Fresh chunked cookie (.0 + .1)
+  const mid = Math.floor(freshVal.length / 2);
+  assert.equal(
+    hasFreshScopeAccessToken(
+      [
+        { name: `${CUSTOMER_AUTH_COOKIE_NAME}.1`, value: freshVal.slice(mid) },
+        { name: `${CUSTOMER_AUTH_COOKIE_NAME}.0`, value: freshVal.slice(0, mid) },
+      ],
+      'customer',
+      120,
+      nowMs
+    ),
+    true
+  );
+
+  // Expiring soon (60s left <= 120s buffer) must trigger refresh
+  const expiringVal = makeSessionCookie(nowSec + 60);
+  assert.equal(
+    hasFreshScopeAccessToken([{ name: 'sb-demo-auth-token', value: expiringVal }], 'default', 120, nowMs),
+    false
+  );
+
+  // Malformed cookie must fail closed
+  assert.equal(
+    hasFreshScopeAccessToken([{ name: 'sb-demo-auth-token', value: 'not-valid-base64' }], 'default', 120, nowMs),
+    false
+  );
+});
+

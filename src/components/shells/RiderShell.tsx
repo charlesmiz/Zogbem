@@ -1,8 +1,7 @@
 'use client';
 
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
 import { Clock, LayoutDashboard, User } from 'lucide-react';
 import { BrandWordmark } from '@/components/ui/BrandWordmark';
 import { BottomNavBar, type BottomNavItem } from '@/components/ui/BottomNavBar';
@@ -258,6 +257,7 @@ export function RiderShell({
   const [rideActionSuccess, setRideActionSuccess] = useState<string | null>(null);
 
   const [busy, setBusy] = useState(false);
+  const [isRefreshing, startTransition] = useTransition();
   const [feedback, setFeedback] = useState<{
     tone: 'success' | 'warning' | 'danger';
     message: string;
@@ -712,28 +712,24 @@ export function RiderShell({
   async function handleLogin(email: string, password: string) {
     setBusy(true);
     setFeedback(null);
+    const trimmedEmail = email.trim();
     try {
       const supabase = getSupabaseBrowserClient();
-      let verifyExistingSession = false;
-
       if (supabase) {
-        const { data: authData, error: authError } =
-          await supabase.auth.signInWithPassword({
-            email: email.trim(),
-            password,
-          });
-
-        if (authError || !authData.user) {
+        const { error: signInError } = await supabase.auth.signInWithPassword({
+          email: trimmedEmail,
+          password,
+        });
+        if (signInError) {
           setFeedback({
             tone: 'danger',
             message:
-              authError?.status === 0
-                ? 'Unable to reach Supabase authentication right now. Please try again.'
+              signInError.status === 0 || signInError.status === 502 || signInError.status === 503
+                ? 'Unable to reach authentication service right now. Please try again shortly.'
                 : 'Invalid credentials.',
           });
           return;
         }
-        verifyExistingSession = true;
       }
 
       const res = await fetch('/api/auth/login', {
@@ -746,13 +742,13 @@ export function RiderShell({
           'X-Requested-With': 'ZOGBEM',
         },
         body: JSON.stringify(
-          verifyExistingSession
+          supabase
             ? {
                 verifyExistingSession: true,
                 portal: 'rider',
               }
             : {
-                email,
+                email: trimmedEmail,
                 password,
                 portal: 'rider',
               }
@@ -771,8 +767,8 @@ export function RiderShell({
       }
 
       if (!res.ok) {
-        if (verifyExistingSession && supabase) {
-          await supabase.auth.signOut().catch(() => undefined);
+        if (supabase && (res.status === 401 || res.status === 403)) {
+          await supabase.auth.signOut({ scope: 'local' }).catch(() => undefined);
         }
         setFeedback({
           tone: res.status === 503 ? 'warning' : 'danger',
@@ -782,7 +778,9 @@ export function RiderShell({
         });
         return;
       }
-      router.refresh();
+      startTransition(() => {
+        router.refresh();
+      });
     } catch {
       setFeedback({
         tone: 'danger',
@@ -880,12 +878,6 @@ export function RiderShell({
                 Rider Portal
               </span>
             )}
-            <Link
-              href="/"
-              className="shrink-0 whitespace-nowrap border-b-2 border-transparent py-1 transition-colors hover:text-brand-navy"
-            >
-              Customer App
-            </Link>
           </nav>
 
           <div className="shrink-0">
@@ -924,14 +916,18 @@ export function RiderShell({
             }}
             dbConfigured={initialState.dbConfigured}
             configuredAppOrigin={initialState.configuredAppOrigin ?? null}
-            busy={busy}
+            busy={busy || isRefreshing}
             feedback={feedback}
             onSignIn={handleLogin}
             activePilotAreas={activePilotAreas}
             pilotAreaStatus={pilotAreaStatus}
             autoSelectedPilotAreaCode={autoSelectedPilotAreaCode}
             authCallbackError={initialState.authCallbackError ?? null}
-            onAuthSessionReady={() => router.refresh()}
+            onAuthSessionReady={() =>
+              startTransition(() => {
+                router.refresh();
+              })
+            }
           />
         )}
 
@@ -941,7 +937,7 @@ export function RiderShell({
             onSwitchScreen={() => {}}
             dbConfigured={initialState.dbConfigured}
             configuredAppOrigin={initialState.configuredAppOrigin ?? null}
-            busy={busy}
+            busy={busy || isRefreshing}
             feedback={feedback}
             onSignIn={handleLogin}
             isAuthenticatedApplicant

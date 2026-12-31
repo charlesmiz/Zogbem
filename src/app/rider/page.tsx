@@ -7,7 +7,6 @@ import {
   createSupabasePublicServerClient,
   createSupabaseServerClient,
 } from '@/lib/supabase/server';
-import { getActivePilotAreasWithClient } from '@/lib/rider/application';
 import {
   loadCustomerCoverageCatalogWithClient,
   type CustomerActiveServiceZone,
@@ -46,29 +45,45 @@ export default async function RiderPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const publicSupabase = createSupabasePublicServerClient();
-  const [auth, resolvedParams, pilotAreasResult, coverageCatalogResult] =
-    await Promise.all([
-      getServerAuthContext(),
-      searchParams,
-      publicSupabase
-        ? getActivePilotAreasWithClient(publicSupabase)
-        : Promise.resolve({
-            activePilotAreas: [],
-            status: 'unavailable' as const,
-            autoSelectedCode: null,
-          }),
-      publicSupabase
-        ? loadCustomerCoverageCatalogWithClient(
-            publicSupabase as unknown as CustomerCoverageSupabaseClient
-          )
-        : Promise.resolve({
-            ok: false as const,
-            error: 'Database unavailable',
-          }),
-    ]);
+  const [auth, resolvedParams, coverageResult] = await Promise.all([
+    getServerAuthContext(),
+    searchParams,
+    publicSupabase
+      ? loadCustomerCoverageCatalogWithClient(
+          publicSupabase as unknown as CustomerCoverageSupabaseClient,
+          { includeLandmarks: false }
+        )
+      : Promise.resolve({
+          ok: false as const,
+          error: 'Database unavailable',
+        }),
+  ]);
 
-  const initialActiveZones: CustomerActiveServiceZone[] =
-    coverageCatalogResult.ok ? coverageCatalogResult.data.zones : [];
+  const initialActiveZones: CustomerActiveServiceZone[] = coverageResult.ok
+    ? coverageResult.data.zones
+    : [];
+
+  const activePilotAreas = coverageResult.ok
+    ? coverageResult.data.pilotAreas
+    : [];
+  const pilotAreasResult =
+    activePilotAreas.length === 0
+      ? {
+          activePilotAreas: [] as string[],
+          status: 'unavailable' as const,
+          autoSelectedCode: null as string | null,
+        }
+      : activePilotAreas.length === 1
+        ? {
+            activePilotAreas,
+            status: 'single' as const,
+            autoSelectedCode: activePilotAreas[0],
+          }
+        : {
+            activePilotAreas,
+            status: 'multiple' as const,
+            autoSelectedCode: null as string | null,
+          };
 
   const isOperationallyVerifiedRider =
     auth.isAuthenticated &&

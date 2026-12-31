@@ -315,3 +315,125 @@ export async function loadAdminMonitoringWithClient(
     },
   };
 }
+
+/**
+ * Lightweight recent-rides loader for the Admin Overview (A02) initial render.
+ * Fetches only the latest `limit` ride requests and resolves ONLY the zone,
+ * landmark, and rider names actually referenced by those rows — avoiding the
+ * heavy 400-notification / 400-offer / full-monitoring scan on initial login.
+ */
+export async function loadAdminRecentRidesWithClient(
+  supabase: SupabaseClient,
+  limit = 8
+): Promise<AdminRideRow[]> {
+  const { data: ridesData, error } = await supabase
+    .from('ride_requests')
+    .select(
+      'id, customer_id, pickup_zone_id, pickup_landmark_id, pickup_area_label, dropoff_landmark_id, dropoff_zone_id, dropoff_label, dropoff_note, proposed_fare_ngn, agreed_fare_ngn, status, search_radius_m, matching_stage, matched_rider_id, created_at, expires_at, arrived_at, trip_started_at, completed_at, cancellation_reason'
+    )
+    .order('created_at', { ascending: false })
+    .limit(limit);
+
+  if (error || !ridesData || ridesData.length === 0) {
+    return [];
+  }
+
+  const rides = ridesData as RideRequestRecord[];
+  const landmarkIds = Array.from(
+    new Set(
+      rides
+        .flatMap((r) => [r.pickup_landmark_id, r.dropoff_landmark_id])
+        .filter((id): id is string => Boolean(id))
+    )
+  );
+  const zoneIds = Array.from(
+    new Set(
+      rides
+        .flatMap((r) => [r.pickup_zone_id, r.dropoff_zone_id])
+        .filter((id): id is string => Boolean(id))
+    )
+  );
+  const riderProfileIds = Array.from(
+    new Set(
+      rides
+        .map((r) => r.matched_rider_id)
+        .filter((id): id is string => Boolean(id))
+    )
+  );
+
+  const [landmarksRes, zonesRes, profilesRes] = await Promise.all([
+    landmarkIds.length > 0
+      ? supabase.from('landmarks').select('id, name').in('id', landmarkIds)
+      : Promise.resolve({ data: [] }),
+    zoneIds.length > 0
+      ? supabase.from('zones').select('id, name').in('id', zoneIds)
+      : Promise.resolve({ data: [] }),
+    riderProfileIds.length > 0
+      ? supabase.from('profiles').select('id, full_name').in('id', riderProfileIds)
+      : Promise.resolve({ data: [] }),
+  ]);
+
+  const landmarkNameById = new Map(
+    ((landmarksRes.data ?? []) as Pick<LandmarkRecord, 'id' | 'name'>[]).map(
+      (l) => [l.id, l.name]
+    )
+  );
+  const zoneNameById = new Map(
+    ((zonesRes.data ?? []) as Pick<ZoneRecord, 'id' | 'name'>[]).map((z) => [
+      z.id,
+      z.name,
+    ])
+  );
+  const profileNameById = new Map(
+    ((profilesRes.data ?? []) as Pick<ProfileRecord, 'id' | 'full_name'>[]).map(
+      (p) => [p.id, p.full_name]
+    )
+  );
+
+  return rides.map((r) => {
+    const pickupLmName = r.pickup_landmark_id
+      ? landmarkNameById.get(r.pickup_landmark_id)
+      : null;
+    const pickupZone = zoneNameById.get(r.pickup_zone_id) ?? 'Zone';
+    const dropoffLmName =
+      (r.dropoff_landmark_id
+        ? landmarkNameById.get(r.dropoff_landmark_id)
+        : null) ??
+      r.dropoff_label ??
+      r.dropoff_note ??
+      (r.dropoff_zone_id ? zoneNameById.get(r.dropoff_zone_id) : null) ??
+      'Pinned destination';
+
+    const pickupLabel =
+      pickupLmName ?? r.pickup_area_label ?? `${pickupZone} pin`;
+    const matchedRiderName = r.matched_rider_id
+      ? (profileNameById.get(r.matched_rider_id) ??
+          `Rider ${r.matched_rider_id.slice(0, 6)}`)
+      : null;
+
+    return {
+      id: r.id,
+      referenceCode: `ZGB-${r.id.slice(0, 6).toUpperCase()}`,
+      pickupLabel,
+      pickupAreaLabel: pickupLabel,
+      destinationLabel: dropoffLmName,
+      customerMaskedContact: `Customer #${r.customer_id.slice(0, 6).toUpperCase()}`,
+      proposedFareNgn: r.proposed_fare_ngn,
+      agreedFareNgn: r.agreed_fare_ngn,
+      status: r.status,
+      searchRadiusMeters: Number(r.search_radius_m ?? 1000),
+      matchingStage: Number(r.matching_stage ?? 1),
+      notifiedCount: 0,
+      offersCount: 0,
+      matchedRiderName,
+      riderName: matchedRiderName,
+      createdAt: r.created_at,
+      expiresAt: r.expires_at,
+      arrivedAt: r.arrived_at,
+      tripStartedAt: r.trip_started_at,
+      completedAt: r.completed_at,
+      cancellationReason: r.cancellation_reason,
+    };
+  });
+}
+

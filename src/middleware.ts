@@ -9,6 +9,7 @@ import {
   type AuthCookieScope,
   buildClearedCookieOptions,
   getMatchingScopeAuthCookieNames,
+  hasFreshScopeAccessToken,
   isCookieDeletion,
   isInvalidRefreshTokenError,
 } from '@/lib/auth/stale-session';
@@ -123,6 +124,13 @@ export async function middleware(request: NextRequest) {
   };
 
   const refreshCookieScope = async (scope: AuthCookieScope) => {
+    // Skip redundant Supabase Auth network round-trip when the access token
+    // still has plenty of lifetime left; route/page server guards still call
+    // `supabase.auth.getUser()` authoritatively on every protected request.
+    if (hasFreshScopeAccessToken(allCookies, scope)) {
+      return;
+    }
+
     const cookieName =
       scope === 'customer' ? CUSTOMER_AUTH_COOKIE_NAME : undefined;
 

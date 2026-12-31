@@ -1,7 +1,22 @@
 import type { Metadata, Viewport } from 'next';
+import { Archivo, Inter } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { BRAND_CONFIG } from '@/config/brand';
 import './globals.css';
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const archivo = Archivo({
+  subsets: ['latin'],
+  weight: ['700', '800', '900'],
+  variable: '--font-archivo',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: `${BRAND_CONFIG.name} — ${BRAND_CONFIG.shortTagline}`,
@@ -36,19 +51,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap"
-        />
-      </head>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${archivo.variable}`}
+    >
       <body
         suppressHydrationWarning
         className="min-h-screen bg-canvas text-ink font-sans antialiased selection:bg-brand-amber/25 selection:text-brand-navy"

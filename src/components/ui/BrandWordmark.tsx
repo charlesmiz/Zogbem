@@ -16,6 +16,9 @@ export function GbemidebeLogoMark({
       src={inverted ? '/images/logo-cream.png' : '/images/logo.png'}
       alt=""
       aria-hidden="true"
+      width={36}
+      height={36}
+      decoding="async"
       className={`rounded-[22%] object-cover ${className}`}
     />
   );

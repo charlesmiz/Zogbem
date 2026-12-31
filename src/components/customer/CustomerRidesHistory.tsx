@@ -16,6 +16,7 @@ import {
 
 interface CustomerRidesHistoryProps {
   rides: CustomerRideHistoryItem[];
+  loading?: boolean;
   sessionAuthenticated: boolean;
   onStartRequest: () => void;
 }
@@ -24,6 +25,7 @@ type HistoryFilter = 'all' | 'completed' | 'cancelled' | 'expired';
 
 export function CustomerRidesHistory({
   rides,
+  loading = false,
   sessionAuthenticated,
   onStartRequest,
 }: CustomerRidesHistoryProps) {
@@ -95,7 +97,11 @@ export function CustomerRidesHistory({
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
         <div className={selectedRide ? 'lg:col-span-7' : 'lg:col-span-12'}>
           <SurfaceCard padded={false}>
-            {filtered.length === 0 ? (
+            {loading && filtered.length === 0 ? (
+              <div className="p-6 text-center text-sm text-ink-muted">
+                Loading your ride history...
+              </div>
+            ) : filtered.length === 0 ? (
               <div className="p-5 sm:p-6">
                 <EmptyState
                   title="No rides recorded yet"

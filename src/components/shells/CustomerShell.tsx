@@ -92,6 +92,10 @@ export function CustomerShell({
   );
   const [rideHistory, setRideHistory] =
     useState<CustomerRideHistoryItem[]>(initialRideHistory);
+  const [historyLoaded, setHistoryLoaded] = useState<boolean>(
+    initialRideHistory.length > 0
+  );
+  const [historyLoading, setHistoryLoading] = useState<boolean>(false);
   const [activeStageOverride, setActiveStageOverride] =
     useState<CustomerActiveStage | null>(null);
 
@@ -111,7 +115,9 @@ export function CustomerShell({
     proposedFareNgn: '',
   });
 
-  const lastCatalogFetchAtRef = useRef<number>(0);
+  const hasInitialCatalog =
+    initialActiveZones.length > 0 || initialDestinations.length > 0;
+  const lastCatalogFetchAtRef = useRef<number>(hasInitialCatalog ? Date.now() : 0);
 
   const refreshCustomerCatalog = useCallback(
     async (options?: { force?: boolean }) => {
@@ -138,12 +144,14 @@ export function CustomerShell({
     [session.dbConfigured]
   );
 
-  // Sync live active service zones & verified landmarks on client mount and
-  // whenever the customer returns to the browser tab (no stale cached zones).
+  // Sync live active service zones & verified landmarks when SSR did not
+  // already supply them, and whenever the customer returns to the browser tab.
   useEffect(() => {
     if (!session.dbConfigured) return;
 
-    void refreshCustomerCatalog({ force: true });
+    if (lastCatalogFetchAtRef.current === 0) {
+      void refreshCustomerCatalog({ force: true });
+    }
 
     const handleVisibilityOrFocus = () => {
       if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
@@ -193,11 +201,30 @@ export function CustomerShell({
       });
       if (Array.isArray(data.history)) {
         setRideHistory(data.history as CustomerRideHistoryItem[]);
+        setHistoryLoaded(true);
       }
     } catch {
       // Non-fatal background refresh
     }
   }, [session.authenticated]);
+
+  // Lazy-load full ride history only when the customer opens the Rides tab
+  useEffect(() => {
+    if (activeTab !== 'rides' || !session.authenticated || historyLoaded) {
+      return;
+    }
+    let cancelled = false;
+    setHistoryLoading(true);
+    void refreshCustomerRides().finally(() => {
+      if (!cancelled) {
+        setHistoryLoading(false);
+        setHistoryLoaded(true);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeTab, session.authenticated, historyLoaded, refreshCustomerRides]);
 
   // Realtime subscription + 10-second polling fallback while a customer session has an active ride
   useEffect(() => {
@@ -792,6 +819,7 @@ export function CustomerShell({
         {activeTab === 'rides' && (
           <CustomerRidesHistory
             rides={rideHistory}
+            loading={historyLoading}
             sessionAuthenticated={session.authenticated}
             onStartRequest={() => {
               setActiveTab('home');

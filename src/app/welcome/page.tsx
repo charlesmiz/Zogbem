@@ -17,7 +17,14 @@ export default function WelcomePage() {
       <div className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-5 py-8 sm:px-8">
         <header className="flex items-center justify-between gap-3">
           <span className="flex items-center gap-2 sm:gap-2.5">
-            <img src="/images/logo-cream.png" alt="" className="h-10 w-10 rounded-2xl sm:h-11 sm:w-11" />
+            <img
+              src="/images/logo-cream.png"
+              alt=""
+              width={44}
+              height={44}
+              decoding="async"
+              className="h-10 w-10 rounded-2xl sm:h-11 sm:w-11"
+            />
             <span className="font-display text-base font-black tracking-wide whitespace-nowrap sm:text-lg">
               GBEMIDEBE
             </span>

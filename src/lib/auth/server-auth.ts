@@ -102,11 +102,22 @@ export async function getServerAuthContext(): Promise<ServerAuthContext> {
         : '';
   const authFullName = rawFullName.length > 0 ? rawFullName : null;
 
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('*')
-    .eq('id', user.id)
-    .maybeSingle<ProfileRecord>();
+  const [profileRes, riderRes] = await Promise.all([
+    supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', user.id)
+      .maybeSingle<ProfileRecord>(),
+    !isAnonymous
+      ? supabase
+          .from('riders')
+          .select('*')
+          .eq('profile_id', user.id)
+          .maybeSingle<RiderRecord>()
+      : Promise.resolve({ data: null as RiderRecord | null }),
+  ]);
+
+  const profile = profileRes.data;
 
   if (!profile) {
     return {
@@ -123,15 +134,8 @@ export async function getServerAuthContext(): Promise<ServerAuthContext> {
     };
   }
 
-  let rider: RiderRecord | null = null;
-  if (!isAnonymous && profile.role === 'rider') {
-    const { data: riderRow } = await supabase
-      .from('riders')
-      .select('*')
-      .eq('profile_id', user.id)
-      .maybeSingle<RiderRecord>();
-    rider = riderRow ?? null;
-  }
+  const rider: RiderRecord | null =
+    !isAnonymous && profile.role === 'rider' ? (riderRes.data ?? null) : null;
 
   const actor: AuthActor = {
     role: profile.role as AppRole,

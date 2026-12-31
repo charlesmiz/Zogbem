@@ -227,11 +227,26 @@ export async function getVerifiedCustomerSessionWithClient(
     };
   }
 
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('id, role, account_status')
-    .eq('id', user.id)
-    .maybeSingle<{ id: string; role: AppRole; account_status: AccountStatus }>();
+  const [{ data: profile }, { data: customer }] = await Promise.all([
+    supabase
+      .from('profiles')
+      .select('id, role, account_status')
+      .eq('id', user.id)
+      .maybeSingle<{ id: string; role: AppRole; account_status: AccountStatus }>(),
+    supabase
+      .from('customers')
+      .select('id, profile_id, display_name, contact_phone, phone_verified, is_guest, status')
+      .eq('profile_id', user.id)
+      .maybeSingle<{
+        id: string;
+        profile_id: string;
+        display_name: string | null;
+        contact_phone: string | null;
+        phone_verified: boolean;
+        is_guest: boolean;
+        status: AccountStatus;
+      }>(),
+  ]);
 
   // If the user is a rider or admin, do not treat them as a guest customer session
   if (profile && profile.role !== 'customer') {
@@ -261,20 +276,6 @@ export async function getVerifiedCustomerSessionWithClient(
     const mapped = mapProvisionedRow(rpcData[0] as EnsureCustomerProfileRow, user);
     return { dbConfigured: true, session: mapped, reused: true };
   }
-
-  const { data: customer } = await supabase
-    .from('customers')
-    .select('id, profile_id, display_name, contact_phone, phone_verified, is_guest, status')
-    .eq('profile_id', user.id)
-    .maybeSingle<{
-      id: string;
-      profile_id: string;
-      display_name: string | null;
-      contact_phone: string | null;
-      phone_verified: boolean;
-      is_guest: boolean;
-      status: AccountStatus;
-    }>();
 
   if (!customer) {
     // Profile exists with role='customer' but customer row missing -> repair idempotently

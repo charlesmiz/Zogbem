@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   CheckCircle2,
   CircleDot,
@@ -68,16 +68,17 @@ export function AdminLandmarksSection({
   landmarksCount,
   zonesCount,
   landmarks: initialLandmarks,
-  zones,
+  zones: initialZones,
   onRefresh,
 }: AdminLandmarksSectionProps) {
   const [landmarks, setLandmarks] = useState<AdminLandmarkRow[]>(initialLandmarks);
+  const [zones, setZones] = useState<AdminZoneRow[]>(initialZones);
   const [search, setSearch] = useState('');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [editingLandmark, setEditingLandmark] = useState<AdminLandmarkRow | null>(null);
   const [toggleTarget, setToggleTarget] = useState<AdminLandmarkRow | null>(null);
 
-  const [zoneId, setZoneId] = useState(zones[0]?.id ?? '');
+  const [zoneId, setZoneId] = useState(initialZones[0]?.id ?? '');
   const [landmarkName, setLandmarkName] = useState('');
   const [landmarkType, setLandmarkType] = useState('junction');
   const [addressNote, setAddressNote] = useState('');
@@ -103,19 +104,39 @@ export function AdminLandmarksSection({
     );
   });
 
-  async function reloadLandmarks() {
+  async function reloadLandmarks(triggerParentRefresh = true) {
     setRefreshing(true);
     try {
-      const res = await fetch('/api/admin/landmarks', { cache: 'no-store' });
-      const data = await res.json().catch(() => null);
-      if (res.ok && Array.isArray(data?.landmarks)) {
-        setLandmarks(data.landmarks as AdminLandmarkRow[]);
+      const [landmarksRes, zonesRes] = await Promise.all([
+        fetch('/api/admin/landmarks', { cache: 'no-store' }),
+        fetch('/api/admin/zones', { cache: 'no-store' }),
+      ]);
+      const [landmarksData, zonesData] = await Promise.all([
+        landmarksRes.json().catch(() => null),
+        zonesRes.json().catch(() => null),
+      ]);
+      if (landmarksRes.ok && Array.isArray(landmarksData?.landmarks)) {
+        setLandmarks(landmarksData.landmarks as AdminLandmarkRow[]);
       }
-      onRefresh?.();
+      if (zonesRes.ok && Array.isArray(zonesData?.zones)) {
+        const nextZones = zonesData.zones as AdminZoneRow[];
+        setZones(nextZones);
+        setZoneId((prev) => prev || nextZones.find((z) => z.isActive)?.id || nextZones[0]?.id || '');
+      }
+      if (triggerParentRefresh) {
+        onRefresh?.();
+      }
     } finally {
       setRefreshing(false);
     }
   }
+
+  useEffect(() => {
+    if (initialLandmarks.length === 0 && initialZones.length === 0) {
+      void reloadLandmarks(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function openCreateDrawer() {
     setEditingLandmark(null);
@@ -785,7 +806,7 @@ export function AdminZonesSection({
     }
   }
 
-  async function reloadAllFromServer() {
+  async function reloadAllFromServer(triggerParentRefresh = true) {
     setRefreshing(true);
     try {
       const [zonesRes, geoRes] = await Promise.all([
@@ -794,14 +815,16 @@ export function AdminZonesSection({
           buildGeographyQueryUrl({
             stateId: selectedStateId || undefined,
             lgaId: selectedLgaId || undefined,
-            limit: 500,
+            limit: 250,
           }),
           { method: 'GET', cache: 'no-store' }
         ),
       ]);
       const zonesData = await zonesRes.json().catch(() => null);
       if (zonesRes.ok && Array.isArray(zonesData?.zones)) {
-        setZones(zonesData.zones as AdminZoneRow[]);
+        const nextZones = zonesData.zones as AdminZoneRow[];
+        setZones(nextZones);
+        setSelectedZoneId((prev) => prev ?? nextZones[0]?.id ?? null);
       }
       const geoData = await geoRes.json().catch(() => null);
       if (geoRes.ok && geoData && typeof geoData.migrationReady === 'boolean') {
@@ -811,11 +834,20 @@ export function AdminZonesSection({
           setSelectedStateId(nextCatalogue.states[0].id);
         }
       }
-      onRefresh?.();
+      if (triggerParentRefresh) {
+        onRefresh?.();
+      }
     } finally {
       setRefreshing(false);
     }
   }
+
+  useEffect(() => {
+    if (!initialGeographyCatalogue) {
+      void reloadAllFromServer(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function startCreateZone(useTankePreset: boolean) {
     setBanner(null);
@@ -1260,7 +1292,7 @@ export function AdminZonesSection({
           <Button
             type="button"
             variant="secondary"
-            onClick={reloadAllFromServer}
+            onClick={() => void reloadAllFromServer()}
             disabled={refreshing || saving}
           >
             <RefreshCw className="h-4 w-4" aria-hidden="true" />

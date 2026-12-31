@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowRight, Pencil, Plus, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { DataTable, type DataTableColumn } from '@/components/ui/DataTable';
@@ -35,11 +35,12 @@ interface AdminRouteFaresSectionProps {
 export function AdminRouteFaresSection({
   routePricesCount,
   routeFares: initialFares,
-  landmarks,
+  landmarks: initialLandmarks,
   onSwitchSection,
   onRefresh,
 }: AdminRouteFaresSectionProps) {
   const [routeFares, setRouteFares] = useState<AdminRouteFareRow[]>(initialFares);
+  const [landmarks, setLandmarks] = useState<AdminLandmarkRow[]>(initialLandmarks);
   const [search, setSearch] = useState('');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [editing, setEditing] = useState<AdminRouteFareRow | null>(null);
@@ -66,14 +67,21 @@ export function AdminRouteFaresSection({
     );
   });
 
-  async function reloadFares() {
+  async function reloadFares(triggerParentRefresh = true) {
     setRefreshing(true);
     try {
-      const res = await fetch('/api/admin/route-fares', { cache: 'no-store' });
-      const data = await res.json().catch(() => null);
-      if (res.ok && Array.isArray(data?.fares)) {
+      const [faresRes, landmarksRes] = await Promise.all([
+        fetch('/api/admin/route-fares', { cache: 'no-store' }),
+        fetch('/api/admin/landmarks', { cache: 'no-store' }),
+      ]);
+      const [faresData, landmarksData] = await Promise.all([
+        faresRes.json().catch(() => null),
+        landmarksRes.json().catch(() => null),
+      ]);
+      const rows = faresData?.routeFares ?? faresData?.fares;
+      if (faresRes.ok && Array.isArray(rows)) {
         setRouteFares(
-          (data.fares as AdminFareRow[]).map((f) => ({
+          (rows as AdminFareRow[]).map((f) => ({
             id: f.id,
             originId: f.originId,
             destinationId: f.destinationId,
@@ -87,11 +95,23 @@ export function AdminRouteFaresSection({
           }))
         );
       }
-      onRefresh?.();
+      if (landmarksRes.ok && Array.isArray(landmarksData?.landmarks)) {
+        setLandmarks(landmarksData.landmarks as AdminLandmarkRow[]);
+      }
+      if (triggerParentRefresh) {
+        onRefresh?.();
+      }
     } finally {
       setRefreshing(false);
     }
   }
+
+  useEffect(() => {
+    if (initialFares.length === 0 && initialLandmarks.length === 0) {
+      void reloadFares(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function openCreateDrawer() {
     setEditing(null);
@@ -469,11 +489,12 @@ interface AdminZoneFaresSectionProps {
 export function AdminZoneFaresSection({
   zonePricesCount,
   zoneFares: initialFares,
-  zones,
+  zones: initialZones,
   onSwitchSection,
   onRefresh,
 }: AdminZoneFaresSectionProps) {
   const [zoneFares, setZoneFares] = useState<AdminZoneFareRow[]>(initialFares);
+  const [zones, setZones] = useState<AdminZoneRow[]>(initialZones);
   const [search, setSearch] = useState('');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [editing, setEditing] = useState<AdminZoneFareRow | null>(null);
@@ -500,14 +521,21 @@ export function AdminZoneFaresSection({
     );
   });
 
-  async function reloadFares() {
+  async function reloadFares(triggerParentRefresh = true) {
     setRefreshing(true);
     try {
-      const res = await fetch('/api/admin/zone-fares', { cache: 'no-store' });
-      const data = await res.json().catch(() => null);
-      if (res.ok && Array.isArray(data?.fares)) {
+      const [faresRes, zonesRes] = await Promise.all([
+        fetch('/api/admin/zone-fares', { cache: 'no-store' }),
+        fetch('/api/admin/zones', { cache: 'no-store' }),
+      ]);
+      const [faresData, zonesData] = await Promise.all([
+        faresRes.json().catch(() => null),
+        zonesRes.json().catch(() => null),
+      ]);
+      const rows = faresData?.zoneFares ?? faresData?.fares;
+      if (faresRes.ok && Array.isArray(rows)) {
         setZoneFares(
-          (data.fares as AdminFareRow[]).map((f) => ({
+          (rows as AdminFareRow[]).map((f) => ({
             id: f.id,
             originId: f.originId,
             destinationId: f.destinationId,
@@ -521,11 +549,23 @@ export function AdminZoneFaresSection({
           }))
         );
       }
-      onRefresh?.();
+      if (zonesRes.ok && Array.isArray(zonesData?.zones)) {
+        setZones(zonesData.zones as AdminZoneRow[]);
+      }
+      if (triggerParentRefresh) {
+        onRefresh?.();
+      }
     } finally {
       setRefreshing(false);
     }
   }
+
+  useEffect(() => {
+    if (initialFares.length === 0 && initialZones.length === 0) {
+      void reloadFares(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function openCreateDrawer() {
     setEditing(null);

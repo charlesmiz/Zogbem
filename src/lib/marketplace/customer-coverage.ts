@@ -336,22 +336,27 @@ export interface CustomerCoverageSupabaseClient {
  * (RLS enforced; zero `service_role`; zero hardcoded fallback zones).
  */
 export async function loadCustomerCoverageCatalogWithClient(
-  supabase: CustomerCoverageSupabaseClient
+  supabase: CustomerCoverageSupabaseClient,
+  options?: { includeLandmarks?: boolean }
 ): Promise<CustomerCoverageLoadResult> {
+  const includeLandmarks = options?.includeLandmarks !== false;
+
   const [zonesRes, landmarksRes] = await Promise.all([
     supabase
       .from('zones')
       .select('id, pilot_area_code, code, name, boundary_geojson, is_active')
       .eq('is_active', true)
       .order('name', { ascending: true }),
-    supabase
-      .from('landmarks')
-      .select(
-        'id, zone_id, name, slug, landmark_type, address_note, latitude, longitude, is_verified, is_active'
-      )
-      .eq('is_verified', true)
-      .eq('is_active', true)
-      .order('name', { ascending: true }),
+    includeLandmarks
+      ? supabase
+          .from('landmarks')
+          .select(
+            'id, zone_id, name, slug, landmark_type, address_note, latitude, longitude, is_verified, is_active'
+          )
+          .eq('is_verified', true)
+          .eq('is_active', true)
+          .order('name', { ascending: true })
+      : Promise.resolve({ data: [] as unknown[], error: null }),
   ]);
 
   if (zonesRes.error || landmarksRes.error) {
@@ -380,32 +385,38 @@ export async function loadCustomerCoverageCatalogWithClient(
 
   const activeZoneMap = new Map(zones.map((z) => [z.id, z]));
 
-  const destinations: CustomerDestinationOption[] = (
-    (landmarksRes.data ?? []) as PublicLandmarkRow[]
-  )
-    .filter(
-      (lm) =>
-        lm.is_verified === true &&
-        lm.is_active === true &&
-        activeZoneMap.has(lm.zone_id)
-    )
-    .map((lm) => {
-      const zone = activeZoneMap.get(lm.zone_id)!;
-      return {
-        id: lm.id,
-        name: lm.name,
-        slug: lm.slug,
-        zoneId: lm.zone_id,
-        zoneName: zone.name,
-        pilotAreaCode: zone.pilotAreaCode,
-        landmarkType: lm.landmark_type,
-        addressNote: lm.address_note,
-        latitude: Number(lm.latitude),
-        longitude: Number(lm.longitude),
-      };
-    });
+  const destinations: CustomerDestinationOption[] = includeLandmarks
+    ? ((landmarksRes.data ?? []) as PublicLandmarkRow[])
+        .filter(
+          (lm) =>
+            lm.is_verified === true &&
+            lm.is_active === true &&
+            activeZoneMap.has(lm.zone_id)
+        )
+        .map((lm) => {
+          const zone = activeZoneMap.get(lm.zone_id)!;
+          return {
+            id: lm.id,
+            name: lm.name,
+            slug: lm.slug,
+            zoneId: lm.zone_id,
+            zoneName: zone.name,
+            pilotAreaCode: zone.pilotAreaCode,
+            landmarkType: lm.landmark_type,
+            addressNote: lm.address_note,
+            latitude: Number(lm.latitude),
+            longitude: Number(lm.longitude),
+          };
+        })
+    : [];
 
-  const pilotAreas = Array.from(new Set(zones.map((z) => z.pilotAreaCode)));
+  const pilotAreas = Array.from(
+    new Set(
+      zones
+        .map((z) => z.pilotAreaCode.trim())
+        .filter((code) => code.length > 0)
+    )
+  ).sort();
 
   return {
     ok: true,
@@ -416,3 +427,5 @@ export async function loadCustomerCoverageCatalogWithClient(
     },
   };
 }
+
+

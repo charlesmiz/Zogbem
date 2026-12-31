@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useState, type ComponentType } from 'react';
+import { useState, useTransition, type ComponentType } from 'react';
 import {
   Activity,
   ClipboardList,
@@ -45,6 +45,7 @@ import type {
   AdminGeographyCatalogueState,
   AdminLandmarkRow,
   AdminMonitoringBundle,
+  AdminRideRow,
   AdminRiderApplicationsListResponse,
   AdminRiderDirectoryListResponse,
   AdminRouteFareRow,
@@ -80,6 +81,7 @@ export interface AdminInitialState {
   routeFares?: AdminRouteFareRow[];
   zoneFares?: AdminZoneFareRow[];
   monitoring?: AdminMonitoringBundle | null;
+  recentRides?: AdminRideRow[];
   geographyCatalogue?: AdminGeographyCatalogueState;
   initialApplicationsQueue?: AdminRiderApplicationsListResponse | null;
   initialRiderDirectory?: AdminRiderDirectoryListResponse | null;
@@ -143,31 +145,28 @@ export function AdminShell({ initialState }: AdminShellProps) {
   const [section, setSection] = useState<AdminSectionId>('overview');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [isRefreshing, startTransition] = useTransition();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   async function handleAdminSignIn(email: string, password: string) {
     setBusy(true);
     setErrorMessage(null);
+    const trimmedEmail = email.trim();
     try {
       const supabase = getSupabaseBrowserClient();
-      let verifyExistingSession = false;
-
       if (supabase) {
-        const { data: authData, error: authError } =
-          await supabase.auth.signInWithPassword({
-            email: email.trim(),
-            password,
-          });
-
-        if (authError || !authData.user) {
+        const { error: signInError } = await supabase.auth.signInWithPassword({
+          email: trimmedEmail,
+          password,
+        });
+        if (signInError) {
           setErrorMessage(
-            authError?.status === 0
-              ? 'Unable to reach Supabase authentication right now. Please try again.'
+            signInError.status === 0 || signInError.status === 502 || signInError.status === 503
+              ? 'Unable to reach authentication service right now. Please try again shortly.'
               : 'Invalid credentials.'
           );
           return;
         }
-        verifyExistingSession = true;
       }
 
       const res = await fetch('/api/auth/login', {
@@ -180,13 +179,13 @@ export function AdminShell({ initialState }: AdminShellProps) {
           'X-Requested-With': 'ZOGBEM',
         },
         body: JSON.stringify(
-          verifyExistingSession
+          supabase
             ? {
                 verifyExistingSession: true,
                 portal: 'admin',
               }
             : {
-                email,
+                email: trimmedEmail,
                 password,
                 portal: 'admin',
               }
@@ -205,8 +204,8 @@ export function AdminShell({ initialState }: AdminShellProps) {
       }
 
       if (!res.ok) {
-        if (verifyExistingSession && supabase) {
-          await supabase.auth.signOut().catch(() => undefined);
+        if (supabase && (res.status === 401 || res.status === 403)) {
+          await supabase.auth.signOut({ scope: 'local' }).catch(() => undefined);
         }
         if (data?.error) {
           setErrorMessage(data.error);
@@ -219,9 +218,6 @@ export function AdminShell({ initialState }: AdminShellProps) {
       }
 
       if (!data) {
-        if (verifyExistingSession && supabase) {
-          await supabase.auth.signOut().catch(() => undefined);
-        }
         setErrorMessage(
           res.redirected
             ? 'The preview session redirected the login request. Please reload /admin or reopen it from the preview panel.'
@@ -230,7 +226,9 @@ export function AdminShell({ initialState }: AdminShellProps) {
         return;
       }
 
-      router.refresh();
+      startTransition(() => {
+        router.refresh();
+      });
     } catch (err) {
       const detail =
         err instanceof Error && err.message ? ` (${err.message})` : '';
@@ -266,7 +264,7 @@ export function AdminShell({ initialState }: AdminShellProps) {
     return (
       <AdminSignInScreen
         dbConfigured={initialState.dbConfigured}
-        busy={busy}
+        busy={busy || isRefreshing}
         errorMessage={errorMessage}
         onSignIn={handleAdminSignIn}
       />
@@ -450,7 +448,11 @@ export function AdminShell({ initialState }: AdminShellProps) {
           {section === 'overview' && (
             <AdminOverviewSection
               counts={counts}
-              recentRides={initialState.monitoring?.rides.slice(0, 8) ?? []}
+              recentRides={
+                initialState.recentRides ??
+                initialState.monitoring?.rides.slice(0, 8) ??
+                []
+              }
               recentAudit={initialState.auditLogs ?? []}
               onNavigate={selectSection}
             />

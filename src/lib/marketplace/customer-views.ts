@@ -24,17 +24,31 @@ import type {
  */
 export async function loadCustomerRidesBundle(
   supabase: SupabaseClient,
-  customerId: string
+  customerId: string,
+  options?: { includeHistory?: boolean }
 ): Promise<{
   activeRide: CustomerActiveRideView | null;
   history: CustomerRideHistoryItem[];
 }> {
-  const { data: rideRows, error } = await supabase
+  const includeHistory = options?.includeHistory !== false;
+
+  const baseQuery = supabase
     .from('ride_requests')
     .select('*')
-    .eq('customer_id', customerId)
-    .order('created_at', { ascending: false })
-    .limit(40);
+    .eq('customer_id', customerId);
+
+  const { data: rideRows, error } = includeHistory
+    ? await baseQuery.order('created_at', { ascending: false }).limit(40)
+    : await baseQuery
+        .in('status', [
+          'open',
+          'negotiating',
+          'agreed',
+          'rider_en_route',
+          'in_progress',
+        ])
+        .order('created_at', { ascending: false })
+        .limit(1);
 
   if (error || !rideRows || rideRows.length === 0) {
     return { activeRide: null, history: [] };
@@ -113,6 +127,10 @@ export async function loadCustomerRidesBundle(
       zonesById,
       feedbackRideIds.has(nonTerminal.id)
     );
+  }
+
+  if (!includeHistory) {
+    return { activeRide, history: [] };
   }
 
   // Enrich matched rider first names for terminal history items (no phone numbers exposed in history)

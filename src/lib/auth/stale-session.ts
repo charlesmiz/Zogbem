@@ -150,3 +150,146 @@ export function buildClearedCookieOptions(
       : {}),
   };
 }
+
+function decodeBase64UrlToUtf8(input: string): string | null {
+  try {
+    const normalized = input.replace(/-/g, '+').replace(/_/g, '/');
+    const padLength = (4 - (normalized.length % 4)) % 4;
+    const padded = normalized + '='.repeat(padLength);
+    if (typeof atob === 'function') {
+      return atob(padded);
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function reconstructScopeCookieValue(
+  cookies: ReadonlyArray<{ name: string; value?: string }>,
+  scope: AuthCookieScope
+): string | null {
+  const matching = cookies.filter(
+    (c) =>
+      isAuthTokenCookieForScope(c.name, scope) &&
+      typeof c.value === 'string' &&
+      c.value.trim().length > 0
+  );
+  if (matching.length === 0) {
+    return null;
+  }
+
+  const unchunked = matching.find((c) => !/\.\d+$/.test(c.name));
+  if (unchunked && typeof unchunked.value === 'string') {
+    return unchunked.value;
+  }
+
+  // Group chunked cookies by base name (e.g. `sb-ref-auth-token.0`, `.1`)
+  const groups = new Map<string, Array<{ index: number; value: string }>>();
+  for (const c of matching) {
+    const match = c.name.match(/^(.*)\.(\d+)$/);
+    if (!match || typeof c.value !== 'string') continue;
+    const base = match[1];
+    const index = Number.parseInt(match[2], 10);
+    const list = groups.get(base) ?? [];
+    list.push({ index, value: c.value });
+    groups.set(base, list);
+  }
+
+  for (const chunks of groups.values()) {
+    chunks.sort((a, b) => a.index - b.index);
+    // Require contiguous chunk indices starting at 0
+    if (chunks.every((chunk, idx) => chunk.index === idx)) {
+      return chunks.map((chunk) => chunk.value).join('');
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Checks locally (without any network call) whether the auth cookie for `scope`
+ * contains a structurally valid Supabase session JSON whose access token still
+ * has more than `minRemainingSeconds` before expiry.
+ *
+ * SECURITY NOTE: This is NEVER used for authorization — every Server Component
+ * and API route still authoritatively verifies the session with
+ * `supabase.auth.getUser()`. It is used strictly in Next.js middleware to avoid
+ * paying a duplicate `getUser()` network round-trip on requests whose access
+ * token does not yet need refreshing.
+ */
+export function hasFreshScopeAccessToken(
+  cookies: ReadonlyArray<{ name: string; value?: string }>,
+  scope: AuthCookieScope,
+  minRemainingSeconds = 120,
+  nowMs = Date.now()
+): boolean {
+  const raw = reconstructScopeCookieValue(cookies, scope);
+  if (!raw) {
+    return false;
+  }
+
+  let jsonText: string | null = null;
+  if (raw.startsWith('base64-')) {
+    jsonText = decodeBase64UrlToUtf8(raw.slice('base64-'.length));
+  } else if (raw.startsWith('{') || raw.startsWith('%7B')) {
+    try {
+      jsonText = raw.startsWith('%7B') ? decodeURIComponent(raw) : raw;
+    } catch {
+      jsonText = null;
+    }
+  } else {
+    jsonText = decodeBase64UrlToUtf8(raw);
+  }
+
+  if (!jsonText) {
+    return false;
+  }
+
+  let parsed: { access_token?: unknown; expires_at?: unknown } | null = null;
+  try {
+    parsed = JSON.parse(jsonText) as {
+      access_token?: unknown;
+      expires_at?: unknown;
+    };
+  } catch {
+    return false;
+  }
+
+  if (!parsed || typeof parsed.access_token !== 'string') {
+    return false;
+  }
+
+  const jwtParts = parsed.access_token.split('.');
+  if (jwtParts.length !== 3) {
+    return false;
+  }
+
+  let expSeconds: number | null =
+    typeof parsed.expires_at === 'number' && Number.isFinite(parsed.expires_at)
+      ? parsed.expires_at
+      : null;
+
+  if (expSeconds === null) {
+    const payloadStr = decodeBase64UrlToUtf8(jwtParts[1]);
+    if (!payloadStr) {
+      return false;
+    }
+    try {
+      const payload = JSON.parse(payloadStr) as { exp?: unknown };
+      if (typeof payload.exp === 'number' && Number.isFinite(payload.exp)) {
+        expSeconds = payload.exp;
+      }
+    } catch {
+      return false;
+    }
+  }
+
+  if (expSeconds === null) {
+    return false;
+  }
+
+  const nowSeconds = Math.floor(nowMs / 1000);
+  return expSeconds - nowSeconds > minRemainingSeconds;
+}
+

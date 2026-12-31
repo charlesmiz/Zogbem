@@ -20,35 +20,38 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export default async function CustomerHomePage() {
-  const { session, dbConfigured } = await getVerifiedCustomerSession();
+  const publicSupabase = createSupabasePublicServerClient();
 
-  let initialActiveZones: CustomerActiveServiceZone[] = [];
-  let initialDestinations: CustomerDestinationOption[] = [];
+  const [sessionResult, catalogResult] = await Promise.all([
+    getVerifiedCustomerSession(),
+    publicSupabase
+      ? loadCustomerCoverageCatalogWithClient(
+          publicSupabase as unknown as CustomerCoverageSupabaseClient
+        )
+      : Promise.resolve({
+          ok: false as const,
+          error: 'Database unavailable',
+        }),
+  ]);
+
+  const { session, dbConfigured } = sessionResult;
+
+  const initialActiveZones: CustomerActiveServiceZone[] =
+    dbConfigured && catalogResult.ok ? catalogResult.data.zones : [];
+  const initialDestinations: CustomerDestinationOption[] =
+    dbConfigured && catalogResult.ok ? catalogResult.data.destinations : [];
   let initialActiveRide: CustomerActiveRideView | null = null;
-  let initialRideHistory: CustomerRideHistoryItem[] = [];
+  const initialRideHistory: CustomerRideHistoryItem[] = [];
 
-  if (dbConfigured) {
-    const publicSupabase = createSupabasePublicServerClient();
-    if (publicSupabase) {
-      const catalogResult = await loadCustomerCoverageCatalogWithClient(
-        publicSupabase as unknown as CustomerCoverageSupabaseClient
+  if (dbConfigured && session?.customerId) {
+    const customerSupabase = await createSupabaseCustomerServerClient();
+    if (customerSupabase) {
+      const bundle = await loadCustomerRidesBundle(
+        customerSupabase,
+        session.customerId,
+        { includeHistory: false }
       );
-      if (catalogResult.ok) {
-        initialActiveZones = catalogResult.data.zones;
-        initialDestinations = catalogResult.data.destinations;
-      }
-    }
-
-    if (session?.customerId) {
-      const customerSupabase = await createSupabaseCustomerServerClient();
-      if (customerSupabase) {
-        const bundle = await loadCustomerRidesBundle(
-          customerSupabase,
-          session.customerId
-        );
-        initialActiveRide = bundle.activeRide;
-        initialRideHistory = bundle.history;
-      }
+      initialActiveRide = bundle.activeRide;
     }
   }
 
