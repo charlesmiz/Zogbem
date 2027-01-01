@@ -173,9 +173,83 @@ h3 {
   html {
     scroll-behavior: auto;
   }
+  .gb-fade-in,
+  .gb-sheet-up,
+  .gb-gps-pulse,
+  .gb-route-dash {
+    animation: none !important;
+  }
 }
 
-/* Map: dark teal Ilorin styling over OSM tiles. */
+@keyframes gb-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gb-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gb-gps-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0.75);
+    opacity: 0.72;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(2.15);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.15);
+    opacity: 0;
+  }
+}
+
+.gb-fade-in {
+  animation: gb-fade-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gb-sheet-up {
+  animation: gb-sheet-up 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gb-gps-pulse {
+  animation: gb-gps-ring 2.2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+.gb-thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(178, 138, 74, 0.4) transparent;
+}
+.gb-thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.gb-thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.gb-thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(178, 138, 74, 0.38);
+  border-radius: 999px;
+}
+.gb-thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(178, 138, 74, 0.65);
+}
+
+/* Map: default dark teal Ink styling over OSM tiles (preserved for Rider/Admin maps). */
 .leaflet-container {
   font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   z-index: 1;
@@ -183,10 +257,80 @@ h3 {
 }
 .leaflet-tile-pane {
   filter: invert(0.92) hue-rotate(150deg) saturate(0.55) brightness(0.82) contrast(1.05);
+  transition: filter 220ms ease;
 }
+
+/* Crisp Daylight map theme for Customer Portal (clear buildings, roads, and labels) */
+.gb-map-daylight.leaflet-container {
+  background: #f5f2eb;
+}
+.gb-map-daylight .leaflet-tile-pane {
+  filter: saturate(1.02) contrast(1.03);
+}
+.gb-map-daylight .leaflet-control-attribution {
+  background: rgba(255, 246, 233, 0.9) !important;
+  color: rgba(0, 18, 49, 0.74) !important;
+}
+.gb-map-daylight .leaflet-control-attribution a {
+  color: #001231 !important;
+}
+
+.gb-map-ink.leaflet-container {
+  background: #0e4442;
+}
+.gb-map-ink .leaflet-tile-pane {
+  filter: invert(0.92) hue-rotate(150deg) saturate(0.55) brightness(0.82) contrast(1.05);
+}
+
+/* Interactive landmark map markers: quiet dots that reveal names on hover, full placards only for active pickup/destination */
+.gb-landmark-placard-wrapper {
+  background: transparent;
+  border: none;
+}
+.gb-landmark-placard-btn {
+  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+}
+.gb-landmark-placard-btn:hover {
+  transform: translate(-50%, -100%) scale(1.04) !important;
+}
+.gb-landmark-dot-anchor {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+.gb-landmark-dot-core {
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+.gb-landmark-dot-anchor:hover .gb-landmark-dot-core,
+.gb-landmark-dot-anchor:focus-visible .gb-landmark-dot-core {
+  transform: scale(1.22);
+  box-shadow: 0 3px 10px rgba(0, 18, 49, 0.34);
+}
+.gb-landmark-dot-tooltip {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease, transform 150ms ease;
+  z-index: 900;
+}
+.gb-landmark-dot-anchor:hover .gb-landmark-dot-tooltip,
+.gb-landmark-dot-anchor:focus-visible .gb-landmark-dot-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
 .leaflet-control-attribution {
   background: rgba(0, 18, 49, 0.72) !important;
   color: rgba(255, 246, 233, 0.75) !important;
+  font-size: 10px !important;
 }
 .leaflet-control-attribution a {
   color: rgba(255, 246, 233, 0.9) !important;

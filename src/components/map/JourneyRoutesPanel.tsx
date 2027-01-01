@@ -189,7 +189,9 @@ export function JourneyRoutesPanel({
     >
       <div className="space-y-4">
         <PilotMapShell
-          heightClass="h-56 sm:h-64"
+          heightClass={portal === 'customer' ? 'h-[280px] sm:h-[340px]' : 'h-56 sm:h-64'}
+          enableEnhancedControls={portal === 'customer'}
+          defaultMapTheme={portal === 'customer' ? 'daylight' : 'ink'}
           activeZones={activeZones}
           fitActiveZones={false}
           routeOverlays={routeOverlays}

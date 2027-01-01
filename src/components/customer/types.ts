@@ -28,6 +28,18 @@ export interface CustomerDestinationOption {
   addressNote: string | null;
   latitude?: number;
   longitude?: number;
+  /** Optional GeoJSON Polygon/MultiPolygon for area-based "At [Landmark]" recognition */
+  boundaryGeoJson?: Record<string, unknown> | null;
+  /** Optional inner radius (meters) used for "At [Landmark]" when no boundary polygon is defined */
+  recognitionRadiusMeters?: number | null;
+  /** Optional outer radius (meters) used for "Near [Landmark]" contextual recognition */
+  nearbyRadiusMeters?: number | null;
+  /** Optional lower-is-higher popularity ordering for scalable 20+/zone discovery */
+  popularityRank?: number | null;
+  /** Optional compact label (<= 24 chars) for map placards */
+  placardShortLabel?: string | null;
+  /** Optional relative illustration/image path for landmark cards */
+  imageUrl?: string | null;
 }
 
 export interface CustomerFareGuidanceBand {
@@ -42,12 +54,24 @@ export interface CustomerRideDraft {
   pickupCoords: [number, number] | null;
   pickupLandmarkId?: string | null;
   pickupPlaceName?: string;
+  /**
+   * Optional customer choice among plausible recognized pickup landmarks.
+   * `undefined` = automatic primary match, `null` = keep ordinary map location only.
+   * Display/context only: never alters `pickupCoords` or fare calculations.
+   */
+  pickupRecognizedLandmarkId?: string | null;
   pickupNote: string;
   pickupConfirmed: boolean;
   destination: CustomerDestinationOption | null;
   destinationCoords?: [number, number] | null;
   destinationZoneId?: string | null;
   destinationLabel?: string;
+  /**
+   * Optional customer choice among plausible recognized destination landmarks.
+   * `undefined` = automatic primary match, `null` = keep ordinary map location only.
+   * Display/context only: never alters `destinationCoords` or fare calculations.
+   */
+  destinationRecognizedLandmarkId?: string | null;
   destinationNote?: string;
   routePreview?: RoadRouteSegment | null;
   guidance: CustomerFareGuidanceBand | null;

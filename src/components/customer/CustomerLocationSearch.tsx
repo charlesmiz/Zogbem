@@ -2,13 +2,13 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
-  BadgeCheck,
   Loader2,
   MapPin,
   Search,
   X,
 } from 'lucide-react';
 import type { CustomerDestinationOption } from '@/components/customer/types';
+import { getLandmarkPlacardMeta } from '@/lib/marketplace/landmark-recognition';
 import {
   GEOAPIFY_ATTRIBUTION_URL,
   PLACE_SEARCH_MIN_CHARS,
@@ -320,7 +320,7 @@ export function CustomerLocationSearch({
           id={listboxId}
           role="listbox"
           aria-label={`${label} suggestions`}
-          className="absolute right-0 left-0 z-30 mt-1 max-h-80 overflow-y-auto rounded-3xl border border-hairline bg-surface p-1.5 shadow-[0_18px_40px_rgba(0,18,49,0.14)]"
+          className="absolute right-0 left-0 z-50 mt-1 max-h-80 overflow-y-auto rounded-3xl border border-hairline bg-surface p-1.5 shadow-[0_18px_40px_rgba(0,18,49,0.16)]"
         >
           {localResults.length > 0 && (
             <div className="mb-1">
@@ -330,6 +330,16 @@ export function CustomerLocationSearch({
               <div className="space-y-0.5">
                 {localResults.map((place, idx) => {
                   const isActive = activeIndex === idx;
+                  const matchedLandmark = place.landmarkId
+                    ? verifiedDestinations.find((d) => d.id === place.landmarkId)
+                    : null;
+                  const placard = getLandmarkPlacardMeta({
+                    name: place.name,
+                    slug: matchedLandmark?.slug,
+                    landmarkType: matchedLandmark?.landmarkType,
+                    placardShortLabel: matchedLandmark?.placardShortLabel,
+                    imageUrl: matchedLandmark?.imageUrl,
+                  });
                   return (
                     <button
                       key={place.id}
@@ -339,17 +349,23 @@ export function CustomerLocationSearch({
                       type="button"
                       onMouseDown={(event) => event.preventDefault()}
                       onClick={() => handleSelect(place)}
-                      className={`flex min-h-[48px] w-full items-start justify-between gap-2.5 rounded-2xl px-3 py-2 text-left transition-colors ${
+                      className={`flex min-h-[50px] w-full items-center justify-between gap-2.5 rounded-2xl px-3 py-2 text-left transition-colors ${
                         isActive
                           ? 'bg-brand-navy-soft text-brand-navy'
                           : 'hover:bg-canvas/80'
                       }`}
                     >
-                      <div className="flex min-w-0 items-start gap-2.5">
-                        <BadgeCheck
-                          className="mt-0.5 h-4 w-4 shrink-0 text-brand-teal"
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <span
                           aria-hidden="true"
-                        />
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[10px] font-extrabold shadow-xs"
+                          style={{
+                            backgroundColor: placard.accentBg,
+                            color: placard.accentText,
+                          }}
+                        >
+                          {placard.monogram}
+                        </span>
                         <div className="min-w-0">
                           <p className="truncate text-sm font-semibold text-ink">
                             {place.name}
@@ -359,7 +375,7 @@ export function CustomerLocationSearch({
                           </p>
                         </div>
                       </div>
-                      <span className="shrink-0 rounded-full border border-status-success-border bg-status-success-soft px-2 py-0.5 text-[10px] font-semibold text-status-success">
+                      <span className="shrink-0 text-[10px] font-bold tracking-wide text-status-success uppercase">
                         Verified
                       </span>
                     </button>

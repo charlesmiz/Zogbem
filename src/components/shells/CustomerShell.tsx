@@ -103,12 +103,14 @@ export function CustomerShell({
     pickupCoords: null,
     pickupLandmarkId: null,
     pickupPlaceName: '',
+    pickupRecognizedLandmarkId: undefined,
     pickupNote: '',
     pickupConfirmed: false,
     destination: null,
     destinationCoords: null,
     destinationZoneId: null,
     destinationLabel: '',
+    destinationRecognizedLandmarkId: undefined,
     destinationNote: '',
     guidance: null,
     routePreview: null,
@@ -691,17 +693,22 @@ export function CustomerShell({
   const activeStage = activeRide
     ? activeStageOverride ?? deriveCustomerActiveStage(activeRide)
     : null;
+  const isSplitDiscoveryView = activeTab === 'home' && !(activeRide && activeStage);
 
   return (
     <div className="flex min-h-screen flex-col bg-canvas pb-[calc(5rem+env(safe-area-inset-bottom,0px))] md:pb-0">
       {/* Top Bar: 3-zone contract; NEVER links to /admin */}
-      <header className="zog-pattern sticky top-0 z-30 border-b-2 border-brand-orange/30 bg-brand-cream/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-6 px-4 sm:h-16 sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-30 border-b border-hairline bg-brand-cream/95 backdrop-blur-md">
+        <div
+          className={`mx-auto flex h-14 items-center justify-between gap-4 px-4 sm:h-16 sm:px-6 ${
+            isSplitDiscoveryView ? 'max-w-full' : 'max-w-7xl lg:px-8'
+          }`}
+        >
           <BrandWordmark href="/" />
 
           <nav
             aria-label="Customer navigation"
-            className="hidden items-center gap-6 text-sm font-medium text-ink-muted md:flex"
+            className="hidden items-center gap-1 rounded-2xl border border-hairline bg-brand-sand/50 p-1 text-sm font-medium text-ink-muted md:flex"
           >
             {CUSTOMER_NAV_ITEMS.map(({ id, label }) => {
               const active = activeTab === id;
@@ -711,10 +718,10 @@ export function CustomerShell({
                   type="button"
                   onClick={() => setActiveTab(id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`shrink-0 whitespace-nowrap border-b-2 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-amber ${
+                  className={`shrink-0 whitespace-nowrap rounded-xl px-4 py-1.5 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber ${
                     active
-                      ? 'border-brand-amber font-extrabold text-brand-orange-deep'
-                      : 'border-transparent hover:text-brand-navy'
+                      ? 'bg-brand-navy font-bold text-brand-cream shadow-sm'
+                      : 'text-ink-muted hover:bg-surface/80 hover:text-brand-navy'
                   }`}
                 >
                   {label}
@@ -753,7 +760,13 @@ export function CustomerShell({
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
+      <main
+        className={
+          isSplitDiscoveryView
+            ? 'w-full flex-1'
+            : 'mx-auto w-full max-w-7xl flex-1 px-4 py-4 sm:px-6 sm:py-6 lg:px-8'
+        }
+      >
         {activeTab === 'home' &&
           (activeRide && activeStage ? (
             <CustomerActiveRideFlow
@@ -781,12 +794,14 @@ export function CustomerShell({
                   pickupCoords: null,
                   pickupLandmarkId: null,
                   pickupPlaceName: '',
+                  pickupRecognizedLandmarkId: undefined,
                   pickupNote: '',
                   pickupConfirmed: false,
                   destination: null,
                   destinationCoords: null,
                   destinationZoneId: null,
                   destinationLabel: '',
+                  destinationRecognizedLandmarkId: undefined,
                   destinationNote: '',
                   guidance: null,
                   routePreview: null,
@@ -846,7 +861,11 @@ export function CustomerShell({
       </main>
 
       {/* Customer dashboard footer: exposes About, Privacy Policy, and Terms of Service */}
-      <footer className="mt-8 border-t border-hairline bg-surface">
+      <footer
+        className={`${
+          isSplitDiscoveryView ? '' : 'mt-8 '
+        }border-t border-hairline bg-surface`}
+      >
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
