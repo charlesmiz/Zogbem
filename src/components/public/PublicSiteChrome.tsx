@@ -13,12 +13,11 @@ interface PublicSiteChromeProps {
 }
 
 const NAV_ITEMS: ReadonlyArray<{
-  key: PublicNavKey | 'rider';
+  key: PublicNavKey;
   label: string;
   href: string;
 }> = [
-  { key: 'about', label: 'About', href: PUBLIC_ROUTES.about },
-  { key: 'rider', label: 'Rider Portal', href: PUBLIC_ROUTES.riderPortal },
+  { key: 'about', label: 'About', href: '/' },
   { key: 'privacy', label: 'Privacy', href: PUBLIC_ROUTES.privacy },
   { key: 'terms', label: 'Terms', href: PUBLIC_ROUTES.terms },
 ];
@@ -29,7 +28,7 @@ export function PublicSiteChrome({ activePage, children }: PublicSiteChromeProps
       {/* Top Bar — 3-Zone Contract: Brand Wordmark | Single-Line Nav | Primary CTA */}
       <header className="sticky top-0 z-40 border-b border-hairline bg-surface/95 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <BrandWordmark href={PUBLIC_ROUTES.about} />
+          <BrandWordmark href="/" />
 
           <nav
             aria-label="Public site navigation"

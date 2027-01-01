@@ -101,7 +101,7 @@ export const OUTSTANDING_LEGAL_PLACEHOLDERS: readonly LegalPlaceholderDescriptor
 
 export const PUBLIC_ROUTES = {
   about: '/about',
-  customerPortal: '/',
+  customerPortal: '/ride',
   riderPortal: '/rider',
   privacy: '/privacy',
   terms: '/terms',

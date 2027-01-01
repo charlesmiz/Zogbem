@@ -41,6 +41,11 @@ export async function middleware(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname;
   if (
+    pathname === '/' ||
+    pathname === '/about' ||
+    pathname === '/privacy' ||
+    pathname === '/terms' ||
+    pathname === '/welcome' ||
     pathname === '/api/auth/login' ||
     pathname === '/api/auth/logout' ||
     pathname === '/api/customer/session' ||
@@ -185,7 +190,7 @@ export async function middleware(request: NextRequest) {
     }
   };
 
-  if (pathname.startsWith('/api/customer/') || pathname === '/') {
+  if (pathname.startsWith('/api/customer/') || pathname === '/ride') {
     if (hasCustomerCookie) {
       await refreshCookieScope('customer');
     }

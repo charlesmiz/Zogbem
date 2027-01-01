@@ -95,11 +95,15 @@ test('Legal placeholders: all unverified operator/contact facts use explicit bra
   );
 });
 
-test('Existing portals remain intact: /, /rider, and /admin page files exist untouched', () => {
+test('Existing portals remain intact: / landing page, /ride customer portal, /rider, and /admin page files exist', () => {
   assert.ok(fs.existsSync(path.join(ROOT, 'src/app/page.tsx')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'src/app/ride/page.tsx')));
   assert.ok(fs.existsSync(path.join(ROOT, 'src/app/rider/page.tsx')));
   assert.ok(fs.existsSync(path.join(ROOT, 'src/app/admin/page.tsx')));
 
   const homePage = readFile('src/app/page.tsx');
-  assert.match(homePage, /CustomerShell/, 'Customer portal / must remain intact');
+  assert.match(homePage, /AboutPage/, 'Origin / must serve the About landing page');
+
+  const ridePage = readFile('src/app/ride/page.tsx');
+  assert.match(ridePage, /CustomerShell/, 'Customer portal /ride must remain intact');
 });

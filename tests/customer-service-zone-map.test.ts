@@ -358,6 +358,7 @@ test('7. Empty active-zone DB result has zero hardcoded Tanke fallback and hones
   // Verify customer-facing components never hardcode Tanke as an active fallback
   const customerFiles = [
     'src/app/page.tsx',
+    'src/app/ride/page.tsx',
     'src/components/shells/CustomerShell.tsx',
     'src/components/customer/CustomerDiscoveryFlow.tsx',
     'src/components/customer/CustomerActiveRideFlow.tsx',
@@ -444,6 +445,7 @@ test('9. Minimal public field exposure, zero service_role, RLS active-only filte
     'src/app/api/customer/catalog/route.ts',
     'src/app/api/pilot-areas/route.ts',
     'src/app/page.tsx',
+    'src/app/ride/page.tsx',
     'src/lib/marketplace/customer-coverage.ts',
   ]) {
     const content = readSource(file);
@@ -475,9 +477,9 @@ test('10. Freshness, cache invalidation, and no-store guarantees across SSR, API
   assert.match(pilotAreasRoute, /export const dynamic = 'force-dynamic'/);
   assert.match(pilotAreasRoute, /Cache-Control.*no-store/);
 
-  const homePage = readSource('src/app/page.tsx');
-  assert.match(homePage, /export const dynamic = 'force-dynamic'/);
-  assert.match(homePage, /initialActiveZones=\{initialActiveZones\}/);
+  const ridePortalPage = readSource('src/app/ride/page.tsx');
+  assert.match(ridePortalPage, /export const dynamic = 'force-dynamic'/);
+  assert.match(ridePortalPage, /initialActiveZones=\{initialActiveZones\}/);
 
   const shellSource = readSource('src/components/shells/CustomerShell.tsx');
   assert.match(shellSource, /fetch\('\/api\/customer\/catalog',\s*\{\s*cache:\s*'no-store'\s*\}\)/);

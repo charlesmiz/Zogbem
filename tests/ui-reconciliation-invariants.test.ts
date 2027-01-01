@@ -143,6 +143,7 @@ test('UI Invariant: Public pages and routes remain intact with prospective Rider
     'src/app/privacy/page.tsx',
     'src/app/terms/page.tsx',
     'src/app/page.tsx',
+    'src/app/ride/page.tsx',
     'src/app/rider/page.tsx',
     'src/app/admin/page.tsx',
   ]) {
@@ -152,7 +153,14 @@ test('UI Invariant: Public pages and routes remain intact with prospective Rider
   const publicChrome = readSrc('components/public/PublicSiteChrome.tsx');
   const aboutPage = readSrc('app/about/page.tsx');
 
-  // Public site navigation and About page retain Rider Portal entry points
+  // Public site header omits Rider Portal while footer and About page retain Rider Portal entry points
+  const publicHeaderMatch = publicChrome.match(/<header[\s\S]*?<\/header>/);
+  assert.ok(publicHeaderMatch, 'Expected <header> in PublicSiteChrome.tsx');
+  assert.doesNotMatch(
+    publicHeaderMatch[0],
+    /Rider Portal|PUBLIC_ROUTES\.riderPortal/,
+    'Public site header must not display Rider Portal link'
+  );
   assert.match(publicChrome, /PUBLIC_ROUTES\.riderPortal/);
   assert.match(publicChrome, /Rider Portal/);
   assert.match(aboutPage, /PUBLIC_ROUTES\.riderPortal/);

@@ -73,6 +73,7 @@ export async function PATCH(
 
   try {
     revalidatePath('/');
+    revalidatePath('/ride');
     revalidatePath('/api/customer/catalog');
   } catch {
     // Non-fatal outside Next.js request context

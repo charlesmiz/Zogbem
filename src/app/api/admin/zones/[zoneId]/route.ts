@@ -102,6 +102,7 @@ export async function PATCH(
 
   try {
     revalidatePath('/');
+    revalidatePath('/ride');
     revalidatePath('/api/customer/catalog');
     revalidatePath('/api/pilot-areas');
   } catch {

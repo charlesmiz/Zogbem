@@ -49,7 +49,7 @@ export default function WelcomePage() {
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
-                href="/"
+                href="/ride"
                 className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-brand-orange px-7 text-base font-bold text-white shadow-[0_16px_36px_rgba(255,106,13,0.40)] transition-colors hover:bg-brand-orange-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber"
               >
                 Request a ride

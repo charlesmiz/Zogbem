@@ -126,6 +126,7 @@ export async function POST(request: NextRequest) {
 
   try {
     revalidatePath('/');
+    revalidatePath('/ride');
     revalidatePath('/api/customer/catalog');
     revalidatePath('/api/pilot-areas');
   } catch {
