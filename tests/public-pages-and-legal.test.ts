@@ -71,22 +71,30 @@ test('Public navigation & cross-links: PublicSiteChrome exposes zero /admin link
   assert.match(terms, /PUBLIC_ROUTES\.privacy/);
 });
 
-test('Legal placeholders: all unverified operator/contact facts use explicit bracketed placeholders', () => {
+test('Legal details: operator/contact facts are populated with real, well-formed values', () => {
   assert.equal(PUBLIC_ROUTES.about, '/about');
   assert.equal(PUBLIC_ROUTES.privacy, '/privacy');
   assert.equal(PUBLIC_ROUTES.terms, '/terms');
 
   const keys = Object.keys(LEGAL_PLACEHOLDERS) as Array<keyof typeof LEGAL_PLACEHOLDERS>;
-  assert.ok(keys.length >= 8, 'Expected comprehensive placeholder registry');
+  assert.ok(keys.length >= 8, 'Expected comprehensive legal-details registry');
 
   for (const key of keys) {
     const val = LEGAL_PLACEHOLDERS[key];
-    assert.match(
+    assert.ok(val.trim().length > 0, `Legal detail ${key} must not be empty`);
+    assert.doesNotMatch(
       val,
       /^\[[A-Z0-9_]+\]$/,
-      `Placeholder ${key} should be an explicit bracketed token, got: ${val}`
+      `Legal detail ${key} is still an unfilled bracketed placeholder`
     );
   }
+
+  assert.match(LEGAL_PLACEHOLDERS.privacyEmail, /^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+  assert.match(LEGAL_PLACEHOLDERS.supportEmail, /^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+  assert.match(LEGAL_PLACEHOLDERS.supportPhone, /^[+\d][\d\s-]*$/);
+  assert.equal(new URL(LEGAL_PLACEHOLDERS.websiteUrl).protocol, 'https:');
+  assert.ok(!Number.isNaN(Date.parse(LEGAL_PLACEHOLDERS.effectiveDate)), 'effectiveDate must be a real date');
+  assert.ok(!Number.isNaN(Date.parse(LEGAL_PLACEHOLDERS.lastUpdatedDate)), 'lastUpdatedDate must be a real date');
 
   assert.equal(
     OUTSTANDING_LEGAL_PLACEHOLDERS.length,
