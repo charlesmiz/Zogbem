@@ -14,7 +14,7 @@ export const LEGAL_PLACEHOLDERS = {
   supportPhone: '08133204861',
   dataProtectionContact: 'CHUKWUMA CHARLESMARY',
   websiteUrl: 'https://zogbem.vercel.app',
-  effectiveDate: 'FEBUARY 22, 2027',
+  effectiveDate: 'FEBRUARY 22, 2027',
   lastUpdatedDate: 'DECEMBER 28, 2026',
   governingCourts: 'KWARA STATE HIGH COURT',
 } as const;
