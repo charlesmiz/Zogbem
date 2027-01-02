@@ -123,6 +123,8 @@ export interface RiderRecord {
   location_updated_at: string | null;
   location_zone_id: string | null;
   requires_fresh_location_for_free: boolean;
+  push_notifications_confirmed_at?: string | null;
+  push_notifications_confirmed_endpoint?: string | null;
   last_seen_at: string | null;
   contact_verification_channel: RiderContactVerificationChannel;
   email_verified_at: string | null;
@@ -136,6 +138,33 @@ export interface RiderRecord {
   verification_notes: string | null;
   application_submitted_at: string;
   legacy_verification_review_required: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export type PushPortal = 'customer' | 'rider';
+
+export type PushOutboxStatus =
+  | 'pending'
+  | 'processing'
+  | 'sent'
+  | 'failed'
+  | 'dead_letter';
+
+export interface PushSubscriptionRecord {
+  id: string;
+  user_id: string;
+  portal: PushPortal;
+  endpoint: string;
+  p256dh: string;
+  auth: string;
+  user_agent: string | null;
+  device_label: string | null;
+  is_active: boolean;
+  failure_count: number;
+  last_error: string | null;
+  last_seen_at: string;
+  last_success_at: string | null;
   created_at: string;
   updated_at: string;
 }

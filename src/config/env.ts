@@ -184,3 +184,20 @@ export function getPublicSupabaseEnv(): PublicSupabaseEnv {
     isConfigured,
   };
 }
+
+const PUBLIC_VAPID_ENV_KEY = 'NEXT_PUBLIC_VAPID_PUBLIC_KEY';
+
+/**
+ * Returns the public Web Push VAPID application server key (safe for browser use).
+ * Returns an empty string when not configured.
+ */
+export function getPublicVapidKey(): string {
+  const raw =
+    typeof window === 'undefined'
+      ? readServerRuntimeEnv(PUBLIC_VAPID_ENV_KEY)
+      : process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
+  if (!isConfiguredEnvValue(raw)) {
+    return '';
+  }
+  return raw.trim();
+}

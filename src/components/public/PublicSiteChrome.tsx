@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { BRAND_CONFIG } from '@/config/brand';
 import { LEGAL_PLACEHOLDERS, PUBLIC_ROUTES } from '@/config/legal';
 import { BrandWordmark } from '@/components/ui/BrandWordmark';
+import { PWAInstallButton } from '@/components/pwa/PWAInstallButton';
 
 export type PublicNavKey = 'about' | 'privacy' | 'terms';
 
@@ -53,7 +54,8 @@ export function PublicSiteChrome({ activePage, children }: PublicSiteChromeProps
             })}
           </nav>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <PWAInstallButton variant="compact" />
             <Link
               href={PUBLIC_ROUTES.customerPortal}
               className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-amber px-5 shadow-[0_10px_24px_rgba(255,106,13,0.35)] text-sm font-semibold text-white transition-colors hover:bg-brand-amber-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber"

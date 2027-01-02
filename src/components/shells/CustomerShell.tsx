@@ -8,6 +8,7 @@ import { PUBLIC_ROUTES } from '@/config/legal';
 import { BrandWordmark } from '@/components/ui/BrandWordmark';
 import { BottomNavBar, type BottomNavItem } from '@/components/ui/BottomNavBar';
 import { Button } from '@/components/ui/Button';
+import { PWAInstallButton } from '@/components/pwa/PWAInstallButton';
 import { CustomerDiscoveryFlow } from '@/components/customer/CustomerDiscoveryFlow';
 import {
   CustomerActiveRideFlow,
@@ -730,7 +731,8 @@ export function CustomerShell({
             })}
           </nav>
 
-          <div className="shrink-0">
+          <div className="flex shrink-0 items-center gap-2">
+            <PWAInstallButton variant="compact" audienceLabel="Customer App" />
             {session.authenticated ? (
               <Button
                 variant="secondary"

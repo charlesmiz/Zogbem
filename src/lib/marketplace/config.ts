@@ -25,7 +25,7 @@ export interface MarketplaceConfig {
 
 export const DEFAULT_MARKETPLACE_CONFIG: MarketplaceConfig = Object.freeze({
   riderFreeDurationMinutes: 30,
-  riderLocationStaleMinutes: 10,
+  riderLocationStaleMinutes: 3,
   matchingRadiusStagesM: [1000, 1500, 2000] as const,
   matchingStageIntervalsS: [0, 60, 120] as const,
   matchingBatchSize: 5,

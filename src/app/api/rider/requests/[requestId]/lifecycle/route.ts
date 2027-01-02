@@ -3,6 +3,7 @@ import { requireRiderSession } from '@/lib/auth/server-auth';
 import { verifyMutationOrigin } from '@/lib/auth/csrf';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import type { RiderLifecycleAction } from '@/lib/marketplace/trip-rules';
+import { notifyRideLifecyclePush } from '@/lib/push/service';
 
 const ALLOWED_ACTIONS = new Set<RiderLifecycleAction>([
   'en_route',
@@ -103,5 +104,37 @@ export async function POST(
   }
 
   const ride = Array.isArray(data) ? data[0] : data;
+
+  if (action === 'en_route') {
+    await notifyRideLifecyclePush({
+      rideRequestId: requestId,
+      eventType: 'rider_en_route',
+      idempotencySuffix: 'en_route',
+      targetPortals: ['customer'],
+    });
+  } else if (action === 'arrived') {
+    await notifyRideLifecyclePush({
+      rideRequestId: requestId,
+      eventType: 'rider_arrived',
+      idempotencySuffix: 'arrived',
+      targetPortals: ['customer'],
+    });
+  } else if (action === 'complete_trip') {
+    await notifyRideLifecyclePush({
+      rideRequestId: requestId,
+      eventType: 'trip_completed',
+      idempotencySuffix: 'completed',
+      targetPortals: ['customer', 'rider'],
+    });
+  } else if (action === 'cancel') {
+    await notifyRideLifecyclePush({
+      rideRequestId: requestId,
+      eventType: 'ride_cancelled',
+      idempotencySuffix: 'rider_cancel',
+      targetPortals: ['customer'],
+      cancelledBy: 'rider',
+    });
+  }
+
   return NextResponse.json({ action, ride }, { status: 200 });
 }

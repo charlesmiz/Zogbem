@@ -46,6 +46,9 @@ export async function middleware(request: NextRequest) {
     pathname === '/privacy' ||
     pathname === '/terms' ||
     pathname === '/welcome' ||
+    pathname === '/offline' ||
+    pathname === '/sw.js' ||
+    pathname === '/manifest.webmanifest' ||
     pathname === '/api/auth/login' ||
     pathname === '/api/auth/logout' ||
     pathname === '/api/customer/session' ||
@@ -194,7 +197,10 @@ export async function middleware(request: NextRequest) {
     if (hasCustomerCookie) {
       await refreshCookieScope('customer');
     }
-  } else if (pathname.startsWith('/api/rides/')) {
+  } else if (
+    pathname.startsWith('/api/rides/') ||
+    pathname.startsWith('/api/push/')
+  ) {
     const portalHeader = request.headers
       .get('x-zogbem-portal')
       ?.trim()
@@ -224,6 +230,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|sw\\.js|manifest\\.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 };

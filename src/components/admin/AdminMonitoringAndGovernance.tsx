@@ -400,7 +400,7 @@ export function AdminRideMonitoringSection({
           detail="Not dispatchable"
         />
         <KpiMetricCard
-          label="Stale GPS (>10m)"
+          label="Stale GPS (>3m)"
           value={riderSupply.staleLocation}
           detail="Free with stale fix"
           tone={riderSupply.staleLocation > 0 ? 'warning' : undefined}

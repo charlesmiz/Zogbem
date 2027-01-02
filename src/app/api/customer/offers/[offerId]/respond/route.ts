@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { requireCustomerSession } from '@/lib/auth/server-auth';
 import { verifyMutationOrigin } from '@/lib/auth/csrf';
 import { createSupabaseCustomerServerClient } from '@/lib/supabase/server';
+import { notifyRideLifecyclePush } from '@/lib/push/service';
 
 /**
  * POST /api/customer/offers/[offerId]/respond
@@ -69,6 +70,22 @@ export async function POST(
     }
 
     const agreement = Array.isArray(data) ? data[0] : data;
+    if (agreement?.ride_request_id) {
+      await notifyRideLifecyclePush({
+        rideRequestId: agreement.ride_request_id as string,
+        eventType: 'customer_counteroffer_accepted',
+        idempotencySuffix: offerId,
+        targetPortals: ['rider'],
+        fareNgn:
+          typeof agreement.agreed_fare_ngn === 'number'
+            ? agreement.agreed_fare_ngn
+            : null,
+        explicitRiderId:
+          typeof agreement.matched_rider_id === 'string'
+            ? agreement.matched_rider_id
+            : null,
+      });
+    }
     return NextResponse.json({ action: 'accept', agreement }, { status: 200 });
   }
 

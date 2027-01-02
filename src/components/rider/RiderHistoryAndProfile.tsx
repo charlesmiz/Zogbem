@@ -10,6 +10,11 @@ import { SegmentedToggle } from '@/components/ui/SegmentedToggle';
 import { SlideOverDrawer } from '@/components/ui/SlideOverDrawer';
 import { StatusTag } from '@/components/ui/StatusTag';
 import { SurfaceCard } from '@/components/ui/SurfaceCard';
+import { PWAInstallButton } from '@/components/pwa/PWAInstallButton';
+import {
+  RiderNotificationSetupCard,
+  type RiderPushStatusSummary,
+} from '@/components/rider/RiderNotificationSetupCard';
 import { formatRiderNaira, type RiderHistoryItem } from '@/components/rider/types';
 import type { RiderAvailabilityStatus } from '@/types/database';
 
@@ -176,6 +181,8 @@ interface RiderProfileViewProps {
   availabilityStatus: RiderAvailabilityStatus;
   availabilityBusy?: boolean;
   availabilityError?: string | null;
+  initialPushTestChallengeId?: string | null;
+  onPushStatusChange?: (status: RiderPushStatusSummary) => void;
   onChangeAvailability: (next: RiderAvailabilityStatus) => Promise<void>;
   busy: boolean;
   onSignOut: () => void;
@@ -189,6 +196,8 @@ export function RiderProfileView({
   availabilityStatus,
   availabilityBusy = false,
   availabilityError = null,
+  initialPushTestChallengeId = null,
+  onPushStatusChange,
   onChangeAvailability,
   busy,
   onSignOut,
@@ -300,6 +309,14 @@ export function RiderProfileView({
           </NoticeBanner>
         </div>
       </SurfaceCard>
+
+      <RiderNotificationSetupCard
+        mode="settings"
+        initialChallengeId={initialPushTestChallengeId}
+        onStatusChange={onPushStatusChange}
+      />
+
+      <PWAInstallButton variant="card" audienceLabel="Rider App" />
 
       <div className="pt-1">
         <Button

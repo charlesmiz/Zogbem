@@ -3,6 +3,7 @@ import { requireRiderSession } from '@/lib/auth/server-auth';
 import { verifyMutationOrigin } from '@/lib/auth/csrf';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { validateWholeNairaFare } from '@/lib/marketplace/fares';
+import { notifyRideLifecyclePush } from '@/lib/push/service';
 
 /**
  * POST /api/rider/requests/[requestId]/respond
@@ -79,6 +80,19 @@ export async function POST(
     }
 
     const agreement = Array.isArray(data) ? data[0] : data;
+    await notifyRideLifecyclePush({
+      rideRequestId: requestId,
+      eventType: 'fare_agreement_confirmed',
+      idempotencySuffix:
+        typeof agreement?.offer_id === 'string'
+          ? agreement.offer_id
+          : 'rider-accept',
+      targetPortals: ['customer'],
+      fareNgn:
+        typeof agreement?.agreed_fare_ngn === 'number'
+          ? agreement.agreed_fare_ngn
+          : null,
+    });
     return NextResponse.json({ action: 'accept', agreement }, { status: 200 });
   }
 
@@ -116,6 +130,14 @@ export async function POST(
     }
 
     const offer = Array.isArray(data) ? data[0] : data;
+    await notifyRideLifecyclePush({
+      rideRequestId: requestId,
+      eventType: 'rider_counteroffer_received',
+      idempotencySuffix:
+        typeof offer?.id === 'string' ? offer.id : `ctr-${fareCheck.value}`,
+      targetPortals: ['customer'],
+      fareNgn: fareCheck.value,
+    });
     return NextResponse.json(
       { action: 'counteroffer', offer },
       { status: 201 }

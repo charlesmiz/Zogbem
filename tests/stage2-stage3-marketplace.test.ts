@@ -431,7 +431,7 @@ test('Matching: Constants and 3-stage radius expansion + 180s expiry schedule ma
   assert.equal(MATCHING_BATCH_SIZE, 5);
   assert.equal(REQUEST_EXPIRY_SECONDS, 180);
   assert.equal(RIDER_FREE_DURATION_MINUTES, 30);
-  assert.equal(RIDER_LOCATION_STALE_MINUTES, 10);
+  assert.equal(RIDER_LOCATION_STALE_MINUTES, 3);
   assert.deepEqual(
     MATCHING_STAGE_SCHEDULE.map((s) => [s.stage, s.elapsedSeconds, s.radiusMeters]),
     [
@@ -475,7 +475,7 @@ test('Matching: Constants and 3-stage radius expansion + 180s expiry schedule ma
   );
 });
 
-test('Matching: Rider eligibility enforces approval, verification, Free status, 30m expiry, 10m staleness, active trip, and active zone', () => {
+test('Matching: Rider eligibility enforces approval, verification, Free status, 30m expiry, 3m staleness, active trip, and active zone', () => {
   const now = Date.parse('2026-06-01T12:00:00.000Z');
   assert.deepEqual(
     evaluateRiderMatchingEligibility(makeEligibleRider(), 'ilorin_pilot', now),

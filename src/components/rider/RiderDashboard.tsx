@@ -9,9 +9,14 @@ import {
   Radio,
   RefreshCw,
   ShieldCheck,
+  Sun,
 } from 'lucide-react';
 import { BRAND_CONFIG } from '@/config/brand';
 import { PilotMapShell } from '@/components/map/PilotMapShell';
+import {
+  RiderNotificationSetupCard,
+  type RiderPushStatusSummary,
+} from '@/components/rider/RiderNotificationSetupCard';
 import { Button } from '@/components/ui/Button';
 import { KpiMetricCard } from '@/components/ui/KpiMetricCard';
 import { NoticeBanner } from '@/components/ui/NoticeBanner';
@@ -25,6 +30,7 @@ import {
   type CustomerActiveServiceZone,
 } from '@/lib/marketplace/customer-coverage';
 import type { RiderPreAgreementRequestView } from '@/lib/marketplace/projections';
+import type { ScreenWakeLockState } from '@/lib/pwa/useScreenWakeLock';
 import type { RiderAvailabilityStatus } from '@/types/database';
 
 interface RiderDashboardProps {
@@ -42,6 +48,10 @@ interface RiderDashboardProps {
   availabilityNotice: string | null;
   incomingRequests: RiderPreAgreementRequestView[];
   completedTodayCount: number;
+  pushNotificationsReady?: boolean;
+  initialPushTestChallengeId?: string | null;
+  wakeLockState?: ScreenWakeLockState;
+  onPushStatusChange?: (status: RiderPushStatusSummary) => void;
   onChangeAvailability: (next: RiderAvailabilityStatus) => Promise<void>;
   onRenewFree: () => Promise<void>;
   onRefreshLocation: () => Promise<void>;
@@ -72,20 +82,20 @@ function getLocationFreshness(locationUpdatedAt: string | null): {
   }
   const ageMs = Date.now() - new Date(locationUpdatedAt).getTime();
   const ageMins = Math.max(0, Math.floor(ageMs / 60_000));
-  if (ageMs <= 10 * 60_000) {
+  if (ageMs <= 3 * 60_000) {
     return {
       label: 'Fresh',
       tone: 'success',
       detail:
         ageMins === 0
-          ? 'Updated just now · Foreground GPS refreshes every 90s while Free.'
-          : `Updated ${ageMins} min ago · Within 10-minute matching freshness window.`,
+          ? 'Updated just now · Foreground GPS refreshes every 90s while Free (3-minute freshness window).'
+          : `Updated ${ageMins} min ago · Within 3-minute matching freshness window (90s foreground heartbeat).`,
     };
   }
   return {
-    label: 'Stale (>10m)',
+    label: 'Stale (>3m)',
     tone: 'warning',
-    detail: `Last GPS fix was ${ageMins} min ago. Refresh GPS to receive new ride matches.`,
+    detail: `Last GPS fix was ${ageMins} min ago (limit: 3 min). Refresh GPS to receive new ride matches.`,
   };
 }
 
@@ -104,6 +114,10 @@ export function RiderDashboard({
   availabilityNotice,
   incomingRequests,
   completedTodayCount,
+  pushNotificationsReady = true,
+  initialPushTestChallengeId = null,
+  wakeLockState,
+  onPushStatusChange,
   onChangeAvailability,
   onRenewFree,
   onRefreshLocation,
@@ -156,6 +170,12 @@ export function RiderDashboard({
           <StatusTag tone={statusTagTone}>{statusTagLabel}</StatusTag>
         </div>
       </section>
+
+      <RiderNotificationSetupCard
+        mode="dashboard"
+        initialChallengeId={initialPushTestChallengeId}
+        onStatusChange={onPushStatusChange}
+      />
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
         <div className="space-y-5 lg:col-span-7">
@@ -215,6 +235,43 @@ export function RiderDashboard({
                   </Button>
                 )}
               </div>
+
+              {!pushNotificationsReady && availabilityStatus !== 'free' && (
+                <NoticeBanner
+                  tone="warning"
+                  title="Verify push alerts before going Free"
+                >
+                  Complete the push notification setup and confirm a test alert
+                  above before switching to Free mode.
+                </NoticeBanner>
+              )}
+
+              {availabilityStatus === 'free' && wakeLockState && (
+                <div className="flex items-start gap-2 rounded-xl border border-hairline bg-canvas px-3 py-2.5 text-xs text-ink-muted">
+                  <Sun
+                    className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
+                      wakeLockState.active
+                        ? 'text-brand-amber'
+                        : 'text-ink-muted'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <div className="space-y-0.5">
+                    <p className="font-semibold text-brand-navy">
+                      {wakeLockState.active
+                        ? 'Screen wake lock active while Free'
+                        : wakeLockState.status === 'unsupported'
+                          ? 'Screen wake lock unavailable on this browser'
+                          : 'Screen wake lock paused'}
+                    </p>
+                    <p className="leading-relaxed">
+                      {wakeLockState.active
+                        ? 'Helps keep your screen awake while this page stays visible so foreground GPS can refresh every 90s. Wake lock releases automatically if you switch apps, lock your screen, or go Busy/Offline.'
+                        : 'Screen wake lock only works on supported browsers while the Rider Portal remains open and visible. Background ride alerts still arrive via Web Push.'}
+                    </p>
+                  </div>
+                </div>
+              )}
 
               {requiresFreshLocationForFree && availabilityStatus !== 'free' && (
                 <NoticeBanner tone="info" title="Fresh GPS required before going Free">

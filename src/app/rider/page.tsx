@@ -134,6 +134,13 @@ export default async function RiderPage({
 
   const applicationParam = readSingleQueryParam(resolvedParams.application);
   const rawAuthError = readSingleQueryParam(resolvedParams.auth_error);
+  const rawPushChallenge = readSingleQueryParam(
+    resolvedParams.pushTestChallenge
+  );
+  const initialPushTestChallengeId =
+    rawPushChallenge && /^[a-f0-9-]{16,64}$/i.test(rawPushChallenge)
+      ? rawPushChallenge
+      : null;
   const authCallbackError =
     rawAuthError && ALLOWED_CALLBACK_ERRORS.has(rawAuthError)
       ? rawAuthError
@@ -172,6 +179,9 @@ export default async function RiderPage({
         freeExpiresAt: initialFreeExpiresAt,
         locationUpdatedAt: initialLocationUpdatedAt,
         requiresFreshLocationForFree: initialRequiresFreshLocation,
+        pushNotificationsConfirmedAt:
+          auth.rider?.push_notifications_confirmed_at ?? null,
+        initialPushTestChallengeId,
         activePilotAreas: pilotAreasResult.activePilotAreas,
         pilotAreaStatus: pilotAreasResult.status,
         autoSelectedPilotAreaCode: pilotAreasResult.autoSelectedCode,

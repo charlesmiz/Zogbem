@@ -1,5 +1,6 @@
 import {
   getPublicSupabaseEnv,
+  getPublicVapidKey,
   isConfiguredEnvValue,
   type PublicSupabaseEnv,
 } from '@/config/env';
@@ -7,6 +8,13 @@ import {
 export interface ServerSupabaseEnv extends PublicSupabaseEnv {
   serviceRoleKey: string;
   isServiceRoleConfigured: boolean;
+}
+
+export interface ServerVapidEnv {
+  publicKey: string;
+  privateKey: string;
+  subject: string;
+  isConfigured: boolean;
 }
 
 /**
@@ -62,4 +70,35 @@ export function getCronSecret(): string {
     );
   }
   return (process.env.CRON_SECRET ?? '').trim();
+}
+
+/**
+ * Server-only Web Push VAPID configuration.
+ * VAPID_PRIVATE_KEY and VAPID_SUBJECT must NEVER be exposed to browser bundles.
+ */
+export function getServerVapidEnv(): ServerVapidEnv {
+  if (typeof window !== 'undefined') {
+    throw new Error(
+      'SECURITY_BOUNDARY_VIOLATION: VAPID_PRIVATE_KEY cannot be accessed in browser code.'
+    );
+  }
+
+  const publicKey = getPublicVapidKey();
+  const privateKey = (process.env.VAPID_PRIVATE_KEY ?? '').trim();
+  const subject = (process.env.VAPID_SUBJECT ?? '').trim();
+
+  const subjectValid =
+    subject.startsWith('mailto:') || subject.startsWith('https://');
+
+  const isConfigured =
+    isConfiguredEnvValue(publicKey) &&
+    isConfiguredEnvValue(privateKey) &&
+    subjectValid;
+
+  return {
+    publicKey,
+    privateKey,
+    subject,
+    isConfigured,
+  };
 }

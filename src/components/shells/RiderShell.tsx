@@ -8,8 +8,11 @@ import { BottomNavBar, type BottomNavItem } from '@/components/ui/BottomNavBar';
 import { Button } from '@/components/ui/Button';
 import { StatusIndicator } from '@/components/ui/StatusIndicator';
 import { SurfaceCard } from '@/components/ui/SurfaceCard';
+import { PWAInstallButton } from '@/components/pwa/PWAInstallButton';
+import type { RiderPushStatusSummary } from '@/components/rider/RiderNotificationSetupCard';
 import { getSupabaseBrowserClient } from '@/lib/supabase/client';
 import { subscribeToRiderMarketplaceUpdates } from '@/lib/realtime/rider-subscriptions';
+import { useScreenWakeLock } from '@/lib/pwa/useScreenWakeLock';
 import { RiderAuthScreens } from '@/components/rider/RiderAuthScreens';
 import { RiderApplicationStatus } from '@/components/rider/RiderApplicationStatus';
 import { RiderDashboard } from '@/components/rider/RiderDashboard';
@@ -70,6 +73,8 @@ export interface RiderInitialState {
   freeExpiresAt?: string | null;
   locationUpdatedAt?: string | null;
   requiresFreshLocationForFree?: boolean;
+  pushNotificationsConfirmedAt?: string | null;
+  initialPushTestChallengeId?: string | null;
   activePilotAreas?: string[];
   pilotAreaStatus?: 'unavailable' | 'single' | 'multiple';
   autoSelectedPilotAreaCode?: string | null;
@@ -284,6 +289,19 @@ export function RiderShell({
       : baseAccessState;
 
   const isApprovedRider = accessState === 'approved_rider';
+  const [pushNotificationsReady, setPushNotificationsReady] = useState<boolean>(
+    Boolean(initialState.pushNotificationsConfirmedAt)
+  );
+  const wakeLockState = useScreenWakeLock(
+    isApprovedRider && availabilityStatus === 'free'
+  );
+
+  const handlePushStatusChange = useCallback(
+    (summary: RiderPushStatusSummary) => {
+      setPushNotificationsReady(summary.pushNotificationsReady);
+    },
+    []
+  );
 
   const applyAvailabilitySnapshot = useCallback(
     (payload: unknown): ReturnType<typeof parseRiderAvailabilityFromPayload> => {
@@ -399,10 +417,29 @@ export function RiderShell({
       }
     }, 10_000);
 
+    const handleSwMessage = (event: MessageEvent) => {
+      const msg = event.data as { type?: string } | null;
+      if (
+        !unsubscribed &&
+        (msg?.type === 'GBEMIDEBE_PUSH_RECEIVED' ||
+          msg?.type === 'GBEMIDEBE_NOTIFICATION_CLICK')
+      ) {
+        void refreshMarketplace();
+        void refreshAvailability();
+      }
+    };
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', handleSwMessage);
+    }
+
     return () => {
       unsubscribed = true;
       clearInterval(pollInterval);
       cleanupRealtime?.();
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.removeEventListener('message', handleSwMessage);
+      }
     };
   }, [isApprovedRider, initialState.profileId, refreshMarketplace, refreshAvailability]);
 
@@ -495,6 +532,13 @@ export function RiderShell({
       let coords:
         | { latitude: number; longitude: number; accuracyMeters: number | null }
         | undefined;
+
+      if (next === 'free' && !pushNotificationsReady) {
+        setAvailabilityError(
+          'Complete push notification setup and confirm a test alert above before switching to Free mode.'
+        );
+        return;
+      }
 
       if (next === 'free') {
         coords = await captureBrowserPosition();
@@ -880,7 +924,8 @@ export function RiderShell({
             )}
           </nav>
 
-          <div className="shrink-0">
+          <div className="flex shrink-0 items-center gap-2">
+            <PWAInstallButton variant="compact" audienceLabel="Rider App" />
             {initialState.isAuthenticated ? (
               <Button
                 variant="secondary"
@@ -1102,6 +1147,12 @@ export function RiderShell({
                   availabilityNotice={availabilityNotice}
                   incomingRequests={incomingRequests}
                   completedTodayCount={completedTodayCount}
+                  pushNotificationsReady={pushNotificationsReady}
+                  initialPushTestChallengeId={
+                    initialState.initialPushTestChallengeId ?? null
+                  }
+                  wakeLockState={wakeLockState}
+                  onPushStatusChange={handlePushStatusChange}
                   onChangeAvailability={(next) => handleChangeAvailability(next)}
                   onRenewFree={() => handleChangeAvailability('free', true)}
                   onRefreshLocation={async () => {
@@ -1133,6 +1184,10 @@ export function RiderShell({
                 availabilityStatus={availabilityStatus}
                 availabilityBusy={availabilityBusy}
                 availabilityError={availabilityError}
+                initialPushTestChallengeId={
+                  initialState.initialPushTestChallengeId ?? null
+                }
+                onPushStatusChange={handlePushStatusChange}
                 onChangeAvailability={(next) => handleChangeAvailability(next)}
                 busy={busy}
                 onSignOut={handleSignOut}

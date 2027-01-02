@@ -19,6 +19,12 @@ import type {
   RiderAvailabilityStatus,
   RiderVerificationStatus,
 } from '@/types/database';
+import {
+  notifyRideLifecyclePush,
+  notifyRidersOfIncomingRequest,
+  processPushOutboxBatch,
+  type ProcessOutboxSummary,
+} from '@/lib/push/service';
 
 export interface DispatchBatchSummary {
   rideRequestId: string;
@@ -37,6 +43,7 @@ export interface MaintenanceRunSummary {
   expiredRequests: number;
   expandedRequests: number;
   newNotificationsSent: number;
+  pushOutbox?: ProcessOutboxSummary;
   ranAt: string;
 }
 
@@ -491,6 +498,14 @@ export async function dispatchMatchingBatchForRequest(
       },
     });
 
+    if (insertedRiderIds.length > 0) {
+      await notifyRidersOfIncomingRequest({
+        rideRequestId,
+        stage: stageInfo.stage,
+        riderIds: insertedRiderIds,
+      });
+    }
+
     return {
       rideRequestId,
       stage: stageInfo.stage,
@@ -535,10 +550,28 @@ export async function runMarketplaceMaintenance(
   const admin = createSupabaseAdminClient();
   const config = await loadAuthoritativeMarketplaceConfig(admin);
 
+  // Capture unmatched requests about to expire so we can enqueue privacy-safe expiry push alerts
+  const { data: expiringRequests } = await admin
+    .from('ride_requests')
+    .select('id')
+    .in('status', ['open', 'negotiating'])
+    .is('matched_rider_id', null)
+    .lte('expires_at', now.toISOString())
+    .limit(50);
+
   const { data: maintData } = await admin.rpc(
     'process_marketplace_maintenance'
   );
   const counts = Array.isArray(maintData) ? maintData[0] : maintData;
+
+  for (const expReq of expiringRequests ?? []) {
+    await notifyRideLifecyclePush({
+      rideRequestId: expReq.id as string,
+      eventType: 'ride_expired',
+      idempotencySuffix: 'expired',
+      targetPortals: ['customer'],
+    });
+  }
 
   const { data: activeRequests } = await admin
     .from('ride_requests')
@@ -575,6 +608,8 @@ export async function runMarketplaceMaintenance(
     }
   }
 
+  const pushOutbox = await processPushOutboxBatch({ limit: 50 });
+
   return {
     expiredFreeRiders: Number(counts?.expired_free_riders ?? 0),
     expiredStaleRiders: Number(counts?.expired_stale_riders ?? 0),
@@ -582,6 +617,7 @@ export async function runMarketplaceMaintenance(
     expiredRequests: Number(counts?.expired_requests ?? 0),
     expandedRequests,
     newNotificationsSent,
+    pushOutbox,
     ranAt: now.toISOString(),
   };
 }

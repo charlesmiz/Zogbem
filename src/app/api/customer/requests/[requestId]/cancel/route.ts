@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { requireCustomerSession } from '@/lib/auth/server-auth';
 import { verifyMutationOrigin } from '@/lib/auth/csrf';
 import { createSupabaseCustomerServerClient } from '@/lib/supabase/server';
+import { notifyRideLifecyclePush } from '@/lib/push/service';
 
 /**
  * POST /api/customer/requests/[requestId]/cancel
@@ -77,5 +78,12 @@ export async function POST(
   }
 
   const row = Array.isArray(data) ? data[0] : data;
+  await notifyRideLifecyclePush({
+    rideRequestId: requestId,
+    eventType: 'ride_cancelled',
+    idempotencySuffix: 'customer_cancel',
+    targetPortals: ['rider'],
+    cancelledBy: 'customer',
+  });
   return NextResponse.json({ ride: row }, { status: 200 });
 }

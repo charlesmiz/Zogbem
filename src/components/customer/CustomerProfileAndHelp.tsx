@@ -17,6 +17,8 @@ import { FormField } from '@/components/ui/FormField';
 import { StatusIndicator } from '@/components/ui/StatusIndicator';
 import { StatusTag } from '@/components/ui/StatusTag';
 import { SurfaceCard } from '@/components/ui/SurfaceCard';
+import { PWAInstallButton } from '@/components/pwa/PWAInstallButton';
+import { CustomerPushOptInCard } from '@/components/customer/CustomerPushOptInCard';
 import type { CustomerInitialSession } from '@/components/shells/CustomerShell';
 
 interface CustomerProfileViewProps {
@@ -124,6 +126,10 @@ export function CustomerProfileView({
               )}
             </div>
           </SurfaceCard>
+
+          <CustomerPushOptInCard sessionAuthenticated={session.authenticated} />
+
+          <PWAInstallButton variant="card" audienceLabel="Customer App" />
         </div>
 
         <div className="space-y-5 lg:col-span-5">

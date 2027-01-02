@@ -28,6 +28,8 @@ function formatExpiredReason(
       return 'Your last recorded GPS location is outside an active GBEMIDEBE service zone.';
     case 'verification_required':
       return 'Completed rider operational verification is required before going Free.';
+    case 'push_notifications_required':
+      return 'Background push notifications must be enabled and confirmed via a test alert before going Free.';
     default:
       return null;
   }
@@ -69,7 +71,7 @@ export async function GET() {
   }
 
   const freeMinutes = Number(row.free_duration_minutes ?? 30);
-  const staleMinutes = Number(row.location_stale_minutes ?? 10);
+  const staleMinutes = Number(row.location_stale_minutes ?? 3);
   const expiredReason = formatExpiredReason(
     row.expired_reason as string | null,
     freeMinutes,
@@ -172,6 +174,27 @@ export async function POST(request: NextRequest) {
   let lat: number | null = null;
   let lng: number | null = null;
   let accuracyM: number | null = null;
+
+  if (targetStatus === 'free') {
+    const confirmedAt = rider.push_notifications_confirmed_at ?? null;
+    const { count: activePushCount } = await supabase
+      .from('push_subscriptions')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', rider.profile_id)
+      .eq('portal', 'rider')
+      .eq('is_active', true);
+
+    if (!confirmedAt || !activePushCount || activePushCount < 1) {
+      return NextResponse.json(
+        {
+          error:
+            'Complete push notification setup and confirm a test alert before going Free.',
+          code: 'PUSH_SETUP_REQUIRED',
+        },
+        { status: 403 }
+      );
+    }
+  }
 
   const [config, zonesRes] = await Promise.all([
     loadAuthoritativeMarketplaceConfig(supabase),

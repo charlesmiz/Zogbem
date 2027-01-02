@@ -125,6 +125,6 @@ export function parseRiderAvailabilityFromPayload(
       typeof source.locationStaleMinutes === 'number' &&
       Number.isFinite(source.locationStaleMinutes)
         ? source.locationStaleMinutes
-        : 10,
+        : 3,
   };
 }

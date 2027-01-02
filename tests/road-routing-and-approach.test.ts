@@ -765,6 +765,6 @@ test('13. keeps route preview non-blocking and preserves existing Migration 0016
   );
   assert.equal(
     migrations[migrations.length - 1],
-    '0017_fix_marketplace_rpc_column_ambiguity.sql'
+    '0019_web_push_subscriptions_and_outbox.sql'
   );
 });
